@@ -21,7 +21,7 @@ export const reelTitles={
 }
 export const olderTitles={
  '13-quest':'Dragon Quest III','13-pin':'Pinocchio','13-bass':'Bass Fishing No. 1','13-dkk':'Super Donkey Kong 3',
- '13-mini':'Shining Scorpion','13-bomb':'Super Bomberman 5','13-bida':'Bomberman B-Daman','13-train':'Momotaro Dentetsu Happy',
+ '13-mini':'Shining Scorpion','13-bomb':'Super Bomberman 5','13-bida':'Bomberman B-Daman','13-train':'Momotaro Dentetsu HAPPY',
  '13-kirby':'Kirby no Kirakira Kids','13-gallery':'Game Boy Gallery','13-dk':'Donkey Kong Land','13-bgb':'Bomberman GB 3','13-gege':'GeGeGe no Kitarō'
 }
 export function titleFor(id){
@@ -44,7 +44,8 @@ export const publisherDisplays={
  13:[[536,'video','64 Ōzumō','sumo']],
  14:[['17-hex','n64','Hexen']],
  15:[['17-sam','sfc','Jissen Pachi-Slot Twin']],
- 16:[['17-compile','gb','Pocket Puyo Puyo Tsū']],
+ 16:['fam12-92-puyo2','fam12-92-puyo3','fam12-92-puyo4','fam12-92-puyo5','17-compile','fam12-92-puyo6','fam12-92-puyo1','fam12-92-puyo8']
+   .map(id=>[id,'gb','Pocket Puyo Puyo Tsū']),
  17:[['16-dora','n64','Doraemon']],
  18:[['17-coco','gb','Pachio-kun Game Gallery']],
  19:[['18-conan','gb','Detective Conan'],['swguide-18-shin1','gb','Crayon Shin-chan']],

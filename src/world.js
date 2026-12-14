@@ -91,7 +91,7 @@ export function createWorld(){
  for(let x=-45;x<=45;x+=15)for(const z of [-35,-7,4,19,37]){
  if((x===15||x===-45)&&z>10)continue
  local(x,0,z,half,()=>{
- for(const s of [0,pi])panel(0,7.95,0,2.3,4.32,banner(true),s)
+ for(const s of [0,pi])panel(0,7.95,0,2.3,4.32,banner('vertical'),s)
  box(0,10.16,0,2.5,.09,.1,dark)
  for(const d of [-1,1])pole(d,11.7,0,.025,3.1,steel)
  })
@@ -347,14 +347,14 @@ export function createWorld(){
  panel(0,4.35,.74,11.2,6.3,sign('',charcoal))
  surface(0,4.35,.75,8.4,stageStill)
  truss(0,9.25,0,24)
- panel(0,8.34,.56,14,1.25,sign('NINTENDO ⁶⁴   スペースワールド ’96',white,ink,10))
+ panel(0,8.34,.56,14,1.25,banner('stage'))
  for(let i=-5;i<=5;i++){
  pole(i*2,8.95,.7,.44,.58,dark,.4)
  halo(i*2,8.68,.86,1.62)
  }
  for(const s of [-1,1]){
  box(s*8,4.3,.71,3.1,7.8,.3,white)
- panel(s*8,4.26,.9,2.95,5.53,banner(true))
+ panel(s*8,4.26,.9,2.95,5.53,banner('vertical'))
  box(s*10,2.9,2.8,1.48,4.2,1.3,charcoal)
  for(let i=0;i<3;i++)pole(s*10,1.57+i*1.29,3.46,1.09,.09,'#353847',half)
  for(let flag=0;flag<2;flag++){

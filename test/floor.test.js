@@ -25,7 +25,7 @@ test('all jump points clear the scenery and face the intended exhibit',()=>{
  if(!clear(x,z,obstacles))failures.push(name+' inside object')
  const target=nearest(targets,{x,z},yaw)
  if(i>=6&&i<33&&target?.id!==i-5)failures.push(name+' facing '+target?.name)
- if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel'][i-33])failures.push(name+' wrong demo')
+ if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc','sfc'][i-33])failures.push(name+' wrong demo')
  if([1,2,5].includes(i)&&target?.key!==({1:'dd',2:'stage',5:'reel'})[i])failures.push(name+' not in range')
  }
  assert.deepEqual(failures,[])

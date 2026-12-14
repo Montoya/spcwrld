@@ -6,6 +6,8 @@ import reels from './reels.json' with {type:'json'}
 const archive='https://archive.org/details/'
 const french='https://www.abandonware-magazines.org/affiche_mag.php?'
 export const magazines={
+ cc63:['Compile Club · Japan','Feb 1997',archive+'compile-club-1997-02-vol-63-game-magazine-scan-jp'],
+ next26:['Next Generation · US','Feb 1997',archive+'nextgen-issue-26'],
  swguide:['Official guide','Nov 1996',guide],
  edge:['Edge · UK','Jan 1997',archive+'edge-1997-01'],
  nms53:['Nintendo Magazine System · UK','Feb 1997',archive+'nintendo-magazine-system-53-february-1997-uk'],
@@ -28,7 +30,7 @@ export function stamp(seconds){
 export function pageRef(key,leaf,caption='',id){
  const [name,date,base]=magazines[key]
  const french=key==='joy'||key==='plus'
- const printed=((key==='fam13'&&leaf>=107)||key==='fam14'||(key==='fam11'&&leaf>=86))?leaf+2:leaf-({mex97:2,vg01:1,vg02:1,nms53:42}[key]||0)
+ const printed=((key==='fam13'&&leaf>=107)||key==='fam14'||(key==='fam11'&&leaf>=86))?leaf+2:leaf-({cc63:2,next26:2,mex97:2,vg01:1,vg02:1,nms53:42}[key]||0)
  const ref=key==='swguide'||key==='egm'?'scan '+leaf:key==='nms53'?'pull-out p. '+printed:'p. '+printed
  const num=String(leaf).padStart(3,'0')
  const downloads='https://download.abandonware.org/magazines/'
@@ -66,13 +68,15 @@ function previewFilm(key,still,caption,duration){
  return {id:'clip-'+key,poster:still,video:key+'.mp4',demo:true,duration,caption,
  name:entry.credit,date:'1996',ref:'Promotional footage',url:entry.url}
 }
+const nextReport=pageRef('next26',20,'Despite the headline year, page 18 describes 22–24 November 1996. The reporters saw both Mother 3 and Zelda 64 briefly on tape.')
+const awards=pageRef('cc63',12,'Look behind the prizewinners on the right. Two Game Boy marquees sit above high screens and angled play stations. The photograph ends there.')
 const collections={
  hall:[plan,pageRef('fam11',7,'The advance map adds a return bank of monitors on the right. This recreation follows the foldout distributed at the show.'),pageRef('fam11',6,'The preview announces Hall 1 and the public hours of 9 a.m. to 5 p.m. The inset hall photo is from the previous show.'),rows,hall,finView,stage,drive,gb],
  upright:[pod,drive,pageRef('edge',7,'A separate upright kiosk is visible on the right of this page.','edge-pods'),rumble],
- dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),drive,pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
+ dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),drive,pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
  rumble:[rumble,pod,pageRef('vg01',31,'The January issue shows the accessory under glass and several of the games displayed in the hall.'),pageRef('mex97',14,'The Mexican report pairs the press discussion with close-ups of the vibration pack.')],
  stage:[stage,noa(8,'The tournament stage seen from the audience.'),hall,panels,pageRef('mex97',13,'The November 22 discussion and photographs from the digital camera demonstration.')],
- press:[panels,pageRef('mex97',13,'The Mexican visitors photographed the panel from the audience.'),pageRef('mex97',14,'The second half of the table and the large projection screen behind it.'),pageRef('nms53',45,'A page from the British pull-out with the press panel and the Dual Heroes station.')],
+ press:[panels,pageRef('next26',12,'In an interview at the show, Miyamoto explains Nintendo’s decision to emphasize cartridge games.'),pageRef('next26',21,'The magazine reports on the press discussion and the 64DD. A SETA time trial is pictured at the top left.'),pageRef('mex97',13,'The Mexican visitors photographed the panel from the audience.'),pageRef('mex97',14,'The second half of the table and the large projection screen behind it.'),pageRef('nms53',45,'A page from the British pull-out with the press panel and the Dual Heroes station.')],
  kart:[noa(10,'Separate pedestals, covered consoles, a tubular rail and chains between queue posts in the Mario Kart 64 row.'),rows,finView,tv(97.5,'The camera looks across the main Nintendo 64 aisle on the public day.'),pageRef('fg',28,'A wide-angle view of the queue lanes beneath the kart preview.'),stage,hall],
  baseball:[cabinets,noa(11,'The same title on the four-panel installation at Imagineer’s own booth.'),pageRef('fg',26,'The baseball and soccer stations appeared on the opening page of the German report.')],
  star:[pod,rumble,rows,pageRef('nms53',44,'The British report includes several close views of the Nintendo 64 rows.'),pageRef('fam12',14,'The Japanese report pairs the flight demo with the vibration pack.')],
@@ -101,7 +105,7 @@ const collections={
  13:[pageRef('vg02',14,'The German report includes a screenshot of the sumo preview.')],
  14:[pageRef('mex97',28,'Hexen appears below Blade & Barrel in this show report.'),pageRef('mex97',29,'More images continue at the top of the following page.')],
  15:[pageRef('swguide',19,'The dedicated slot-machine controller is pictured in the peripherals section.'),pageRef('mex97',34,'The Mexican team included the slot machine demo in its Super Famicom coverage.')],
- 16:[pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.')],
+ 16:[awards,pageRef('fam12',92,'The Japanese preview shows a two-player match and the decorated Super Game Boy frame. The top right image resembles the upper monitor in Compile’s photograph.'),pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.')],
  17:[pageRef('vg02',13,'Screens from the German team’s look at Doraemon.'),pageRef('mex97',30,'The same project photographed in the Mexican report.')],
  18:[pageRef('fam11',94,'The stamp at the top right identifies this as a Space World exhibit. The page covers the four games in the collection.'),pageRef('mex97',34,'A different Coconuts Japan title, the baseball puzzle game, appears in this report.')],
  19:[pageRef('mex97',37,'The Game Boy roundup includes the Bandai titles.')],
@@ -160,6 +164,12 @@ export function evidenceFor(t){
      caption:recording.note,duration:Number(filmSeconds(recording).toFixed(1)),
      url:recording.url+'?start='+Math.floor(start)})
  }
+ if(t.id===16)items.unshift(awards)
+ if(chapter==='mother'||chapter==='zelda'||t.key==='reel')items.push(nextReport)
+ if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){
+   items.push(pageRef('next26',22,'The accompanying column reproduces five games including Zelda, Star Fox and Wild Choppers. The list on the right is a release schedule, not a floor plan.'))
+ }
+ if(chapter==='timetrial'||t.id===1)items.push(pageRef('next26',21,'The report covers the panel and time trials. Compare the sloping bank of screens in the lower left photograph.'))
  if(t.still==='17-goemon')items.unshift(pageRef('fam11',20,'The Japanese preview identifies Goemon as a video exhibit. The hardware used to show it is unconfirmed.'))
  if(t.still==='16-mrc')items.unshift(pageRef('swguide',16,'The Imagineer entry lists Multi Racing Championship without the green video mark.'))
  if(['kart','star','blast','baseball','soccer','golf','wonder'].includes(t.key))items.push(pageRef('swguide',12,'The original listing supplies the illustrated card on the reconstructed pedestal. The actual cards are too small to read in photographs.'))

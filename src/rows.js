@@ -59,11 +59,11 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    const info={...(isSfc&&title==='Bass Fishing No. 1'?feature('bass'):game),title,still:id,platform,...stream(id)}
    if(info.chapter==='mother'){
      info.jp='マザー3   /   EarthBound 64'
-     info.refs=['m96','tv','fam','vg','egm']
+     info.refs=['m96','tv','fam','next','rediscovery','timeline','vg','egm']
      info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
    }else if(info.chapter==='zelda'){
      info.jp='ゼルダの伝説64   /   Video preview'
-     info.refs=['z96','report','tv','fam','nms','vg2']
+     info.refs=['z96','report','tv','fam','next','nms','vg2']
      info.text='Dan Owsen reported that Zelda was shown only on video. Watch the shield, the sword fight and the glowing Triforce. The November 1996 preview shows a much earlier design than the game released as Ocarina of Time in 1998.'
    }
    // A high bank of CRT receivers. The fascia names the platform.

@@ -22,13 +22,15 @@ export const places=[
  ['Upright kiosk',[48.23,25.34,-Math.PI/2,-.047],'64'],
  ['Bass Fishing No. 1',[-32.25,-24.32,0,-.078],'SF'],
  ['Mother 3 / EarthBound 64',[13.34,35.53,Math.PI,.033],'V'],
- ['Zelda 64',[6.14,35.53,Math.PI,.033],'V']
+ ['Zelda 64',[6.14,35.53,Math.PI,.033],'V'],
+ ['Shining Scorpion',[-28.53,-24.32,0,-.076],'SF'],
+ ['Momotaro Dentetsu HAPPY',[-22.95,-24.32,0,-.076],'SF']
 ]
 // Stable links open the same poses as the map, with no automatic dialog
 // or unrequested YouTube connection. Regular visits still begin in the aisle.
 export const landmarks={
  'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,
- '64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43
+ momotaro:47,'shining-scorpion':46,compile:21,'rev-limit':6,'64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43
 }
 export function arrival(hash){
  const key=hash.slice(1).toLowerCase()

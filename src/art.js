@@ -58,30 +58,55 @@ export function portableCard(title){
    label(c,issuer,w/2,266,31,'#222333',w-88)
  })
 }
-export function banner(vertical=false){
- return paint('flag'+vertical,vertical?384:1536,vertical?720:384,(c,w,h)=>{
- rect(c,white,0,0,w,h)
- if(vertical){
- rect(c,ink,0,0,w,115);rect(c,ink,0,h-135,w,135)
- label(c,'任天堂',192,54,42,white,310)
- label(c,'NINTENDO',159,221,70,ink,282);label(c,'64',334,198,51,red,61)
- label(c,'スペースワールド',192,313,60,ink,360)
- label(c,'スペースワールド',192,309,58,'#fb5419',358)
- label(c,'’96',183,452,205,ink,344,'900')
- colors.forEach((v,i)=>rect(c,v,85+55*i,642,47,20))
- }else{
- checks(c,0,0,192,h);checks(c,w-192,0,192,h)
- label(c,'N I N T E N D O',716,101,109,ink,665)
- label(c,'64',1096,72,81,red,88)
- c.font='900 132px "Hiragino Kaku Gothic ProN",sans-serif'
- c.textAlign='center';c.textBaseline='middle'
- c.lineWidth=15;c.strokeStyle='#1a1e35';c.lineJoin='round'
- c.strokeText('スペースワールド',667,248,854)
- c.fillStyle='#f34815';c.fillText('スペースワールド',667,248,854)
- label(c,'’96',1211,240,173,ink,194)
- colors.forEach((v,i)=>rect(c,v,192+288*i,368,288,16))
- }
+// ZZT32's transcription of the cover lettering. The NOA archive shows
+// it stacked on tall flags (photo 7) and in one line at the stage (9).
+const eventImages = new Map()
+export function banner(layout='rig'){
+ const [w,h]=layout==='vertical'?[576,1080]:layout==='stage'?[2016,180]:[1776,444]
+ const mat=paint('show-'+layout,w,h,c=>{
+   if(layout==='stage'){
+     poly(c,white,0,h/2,91,0,w-91,0,w,h/2,w-91,h,91,h)
+   }else{
+     rect(c,white,0,0,w,h)
+     if(layout==='vertical'){
+       rect(c,ink,54,0,w-108,268)
+       rect(c,ink,54,h-246,w-108,246)
+       label(c,'任天堂',w/2,128,53,white,330)
+     }
+   }
  })
+ if(layout==='stage')mat.alphaTest=.45
+ if(mat.name||typeof Image==='undefined')return mat
+ mat.name='event-'+layout
+ const key=layout==='rig'?'spaceworld96':'lettering'
+ if(!eventImages.has(key)){
+   const image=new Image()
+   image.src=(import.meta.env.BASE_URL||'./')+'signs/'+key+'.svg'
+   eventImages.set(key,image)
+ }
+ const image=eventImages.get(key)
+ const draw=()=>{
+   const c=mat.map.image.getContext('2d')
+   c.imageSmoothingQuality='high'
+   if(layout==='rig')c.drawImage(image,57,27,w-114,390)
+   else{
+     const drawPart=([x,y,a,b],left,top,width)=>c.drawImage(image,x*6,y*6,a*6,b*6,left,top,width,width*b/a)
+     const nintendo=[0,0,239,36],kana=[0,40,248,60],year=[57,105,133,74]
+     if(layout==='vertical'){
+       drawPart(nintendo,35,329,506)
+       drawPart(kana,29,418,518)
+       drawPart(year,81,563,414)
+     }else{
+       drawPart(nintendo,173,29,846)
+       drawPart(kana,1026,42,600)
+       drawPart(year,1633,34,198)
+     }
+   }
+   mat.map.needsUpdate=true
+ }
+ if(image.complete&&image.naturalWidth)draw()
+ else image.addEventListener('load',draw,{once:true})
+ return mat
 }
 // The blue wedge, gold text and white wings follow the NOA 64DD photograph.
 export function driveBackdrop(){

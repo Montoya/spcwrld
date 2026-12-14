@@ -19,10 +19,13 @@ svg{width:21px;height:21px;stroke-width:2.1;flex-shrink:0}
 #hud{pointer-events:none;user-select:none;background:linear-gradient(#060a1dd4,transparent 22%,transparent 78%,#02071b8a)}
 #hud button,#stick{pointer-events:auto}
 header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(var(--pad),env(safe-area-inset-top));left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))}
-.brand{display:flex;align-items:center;gap:13px;filter:drop-shadow(0 3px 3px #040920a1)}
-h1,#load strong{font-weight:900;font-style:italic;letter-spacing:-.04em;font-size:clamp(27px,2.4vw,40px);line-height:1}
+.brand{filter:drop-shadow(0 3px 4px #040920a1);max-width:calc(100% - 204px)}
+.brand h1{line-height:0}
+.brand img,#load img{height:auto;display:block;filter:drop-shadow(1px 0 #fffef6) drop-shadow(-1px 0 #fffef6) drop-shadow(0 1px #fffef6) drop-shadow(0 -1px #fffef6)}
+.brand img{width:clamp(203px,16vw,274px);max-width:100%}
+#load img{width:min(76vw,410px)}
 em,.date span{color:var(--gold)}
-.date{font:500 clamp(9px,.78vw,13px) var(--mono);letter-spacing:.105em;margin-top:6px}
+.date{font:500 clamp(9px,.74vw,12px) var(--mono);letter-spacing:.075em;margin-top:9px;white-space:nowrap;text-shadow:0 1px 3px #111}
 nav,#bar div,#bar,.row{display:flex;gap:10px;align-items:center}
 nav button,#mini,#hints,#action,#bar button,#bar a,.close,#swipe{background:var(--glass);border:var(--border);box-shadow:0 4px 15px #0002;backdrop-filter:blur(12px)}
 nav button,.close{width:46px;height:46px;border-radius:13px}
@@ -97,7 +100,7 @@ main a{color:#a5cbff}
  #hints span{padding:0 10px}
  #hints{left:auto;right:var(--pad);transform:none}
  #map kbd{display:none}
- .brand img{width:36px}
+ .brand img{width:183px}
  .map-layout{grid-template-columns:1fr}
  .map-layout .list{max-height:none;overflow:visible}
 }
@@ -117,18 +120,18 @@ main a{color:#a5cbff}
 @media(max-width:600px){
  :root{--pad:14px}
  .date{font-size:8px;letter-spacing:0}
- .brand{gap:6px}
- .brand img{width:27px}
- h1{font-size:clamp(16px,4.9vw,24px)}
+ .brand{max-width:calc(100% - 190px)}
+ .brand img{width:155px}
+ .date{margin-top:6px}
  #full{display:none}
- .touch #mini,#mini{top:calc(53px + max(var(--pad),env(safe-area-inset-top)))}
+ .touch #mini,#mini{top:calc(59px + max(var(--pad),env(safe-area-inset-top)))}
  .list button{flex-wrap:wrap}
 }
 @media(max-height:500px){
  :root{--pad:12px}
  #mini canvas{display:none}
  #stick{width:106px;height:106px;bottom:17px}
- .touch #mini,#mini{top:66px;bottom:auto;padding:0 10px}
+ .touch #mini,#mini{top:74px;bottom:auto;padding:0 10px}
  #swipe{bottom:16px}
  #action{bottom:19%}
 }
@@ -222,12 +225,13 @@ figure+.row, figure+.note{margin-top:0}
  .credit p,#viewer .credit p{font-size:14px}
 }
 @media(max-width:390px){
- .brand img{display:none}
+ .brand{max-width:calc(100% - 179px)}
  nav{gap:5px}
  nav button,#map{width:38px;height:39px}
 }
 @media(max-width:350px){
  .date{display:none}
+ .brand{max-width:calc(100% - 168px)}
  .archive-label{letter-spacing:0;font-size:10px}
  #viewer [data-dismiss]{margin-left:4px}
  #viewer{padding:10px}
