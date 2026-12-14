@@ -1,0 +1,177 @@
+import {sign,white,ink,blue,yellow,red,rankings,timeTrial} from './art.js'
+import {printed,wordmark} from './graphics.js'
+import {plants} from './plants.js'
+import {publisherDisplays,setaUpper} from './displays.js'
+const half=Math.PI/2
+
+// These exceptions to the common stand follow photographs. The miniature
+// control layouts, rigging and measurements are approximate.
+export function exhibitionStands(b,kit,surface,stream,halo){
+ const {box,pole,round,rod,local,block,stop,panel,shadow}=b
+ function stool(x,z,y=.52){
+ pole(x,.04,z,.49,.064,'#848e9b')
+ pole(x,y/2,z,.06,y,'#e1e4ed')
+ pole(x,y,z,.485,.088,'#e3dcd1')
+ pole(x,y+.044,z,.461,.046,'#fcf2d6')
+ shadow(x,z,.86,.86)
+ }
+ function counter(x,y,z,id,w=1,platform='n64'){
+ // Keep the contact shadow on the floor, outside the raised CRT's frame.
+ shadow(x,z,w*2.1,2)
+ local(x,y,z,0,()=>{
+  // The plinth must finish below the sloping glass, including the
+  // shallower handheld cabinets. Keep its front behind the bezel.
+  const baseHeight=y-.325
+  box(0,baseHeight/2-y,-.208,w*1.13,baseHeight,w*.74,'#a6abb7')
+  box(0,.063-y,-.185,w*1.16,.115,w*.81,'#586071')
+  local(0,0,0,0,()=>{
+   round(0,0,-.27,w*1.25,w*1.01,.505,'#c9cbd2')
+   box(0,0,-.011,w*1.047,w*.796,.048,'#262837')
+   surface(0,0,.016,w,id)
+   for(const s of [-1,1])for(let i=0;i<7;i++)box(s*w*.43+i*.011-.035,-w*.445,-.013,.006,.054,.014,'#656b77')
+  },1,-.735)
+  const lip=w*.38
+  box(0,-.329,lip,w*1.23,.066,.255,'#d2d4dd')
+  if(platform!=='video'){
+   const wire=[[.052,-.328,lip-.062],[.114,-.271,lip-.10],[.084,-.238,lip-.148],[.034,-.197,lip-.144],[0,-.221,lip-.074]]
+   for(let i=1;i<wire.length;i++)rod(wire[i-1],wire[i],.009,'#1a1c26')
+   if(platform==='gb')kit.sfcPad(0,-.248,lip+.02)
+   else{
+    round(0,-.272,lip+.027,.125,.075,.165,'#646573')
+    kit.pad(0,-.203,lip+.034,.062,-1.21)
+   }
+  }
+ })
+ }
+ const {ivyCurtain}=plants(b)
+ function column(x,y,z,height,spread){
+   box(x,y+height/2,z,spread*.73,height,.36,'#203825')
+   ivyCurtain(x,y+height,z+.18,spread*.64,height*.78,height*.97,.179,.15)
+   ivyCurtain(x,y+height,z+.25,spread*.52,height*.23,height*.73,.142,.285)
+ }
+ function exhibit(p,i,x,z,range=4.6){
+ const [id,platform,displayTitle]=publisherDisplays[p.id][i]
+ stop(x,z,{...p,still:id,platform,displayTitle,...stream(id)},range)
+ }
+ function acclaim(p){
+ // Consoles+ 61 p. 36 shows the foliage wall, a white suspended cube
+ // and a large TV at one side. Edge 40 p. 7 shows the raked monitors.
+ const dark='#182d23'
+ box(0,2.024,-3.66,p.w,4.05,2.09,dark)
+ box(0,1.946,-2.565,p.w-.09,3.892,.22,'#223d2b')
+ box(0,3.875,-2.369,p.w-.3,.314,.46,'#292c23')
+ for(const s of [-1,1]){
+  box(s*(p.w/2-.065),2.03,-3.28,.13,4.06,2.74,dark)
+  column(s*4.88,.16,-2.06,3.93,.672)
+ }
+ ivyCurtain(.04,4.002,-2.216,p.w-.4,.227,.475,.185,.365)
+ // Dense overlapping strands on the back wall, completely behind the sign.
+ ivyCurtain(1.35,3.68,-2.378,6.083,1.687,3.18,.158,.104)
+ // The guide specifies eight stations and one 60-inch (4:3) monitor.
+ const screenX=-3.447
+ box(screenX,1.854,-2.04,2.69,3.58,.815,'#19261e')
+ box(screenX,1.876,-1.604,1.633,1.305,.09,'#111a14')
+ surface(screenX,1.876,-1.545,1.36,publisherDisplays[9][8][0])
+ box(screenX,3.43,-1.377,2.364,.637,.43,white)
+ panel(screenX,3.43,-1.145,2.318,.612,printed('turok',3.79))
+ for(const x of [screenX-1.133,screenX+1.133])column(x,.069,-1.53,3.16,.478)
+ ivyCurtain(screenX,3.085,-1.441,1.641,.177,.425,.164,.27)
+ ivyCurtain(screenX,1.267,-1.465,1.819,.479,1.003,.173,.17)
+ ivyCurtain(screenX,3.831,-1.582,2.15,.35,.481,.147,.23)
+ for(const x of [-1.86,4.539])column(x,.13,-2.041,3.63,.31)
+ column(1.326,.13,-2.041,2.51,.31)
+ box(1.29,3.188,-2.026,3.208,.803,.775,'#161618')
+ panel(1.29,3.188,-1.625,3.157,.785,printed('acclaim',4.02,'#161618'))
+ for(let i=0;i<8;i++){
+  const a=1.33+(i-3.5)*.806
+  counter(a,1.137,-.871,publisherDisplays[9][i][0],.629)
+  exhibit(p,i,a,-.355)
+ }
+ // Small sign in front of the video wall. The wording is from the ad.
+ box(-2.63,.535,-.855,.602,.925,.041,'#14150f',-.18)
+ panel(-2.63,.752,-.791,.563,.226,printed('turok-word',2.49,'#14150f'),0,-.18)
+ panel(-2.63,.527,-.824,.54,.098,sign('1日3回','#14150f',white,4.2),0,-.18)
+ for(let i=0;i<4;i++)box(-2.63,.391-i*.043,-.856-i*.008,.42,.006,.008,'#a2b8ab')
+ exhibit(p,8,screenX,-.33)
+ local(.764,5.577,-.685,.254,()=>{
+  box(0,0,0,2.12,1.956,2.12,'!#fffef1')
+  for(let i=0;i<4;i++)local(0,0,0,i*half,()=>{
+    panel(0,0,1.071,2.07,1.925,printed(i%2?'n64':'turok',2.07/1.925))
+  })
+  for(const s of [-1,1])for(const t of [-1,1]){
+    pole(.89*s,3.674,.89*t,.012,5.44,'#6b7278')
+    rod([s*.995,-.95,t*.968],[s*1.707,-1.641,-1.507],.013,'#c2c6b1')
+  }
+ })
+ block(0,-2.49,p.w,4.46)
+ shadow(0,-1,p.w*1.5,4.7)
+ }
+ function seta(p){
+ const silver='#b7b8bf',purple='#373c91'
+ box(0,2.084,-3.683,p.w,4.17,2.047,silver)
+ box(0,3.465,-2.232,p.w,.328,1.13,purple)
+ box(0,3.983,-2.205,p.w,.778,1.45,white)
+ panel(0,4.007,-1.464,1.702,.735,printed('seta',2.316))
+ for(let i=0;i<8;i++){
+  pole((i-3.5)*1.335,3.278,-1.91,.182,.049,'!#fff8e3')
+  halo((i-3.5)*1.335,3.19,-1.91,.748)
+ }
+ for(const i of [0,1,3,4]){
+  const a=(i<2?-1:1)*(i===0||i===4?4.48:2.937)
+  const [id,platform,title]=publisherDisplays[1][i]
+  round(a,1.572,-2.384,1.526,3.11,.71,'#d3cfc7')
+  box(a,2.155,-2.034,1.13,.897,.082,'#22212e')
+  surface(a,2.156,-1.986,1.042,setaUpper[i])
+  panel(a,1.613,-1.982,1.187,.181,sign(title,white,ink,6.25))
+  counter(a,1.11,-1.294,id,.822,platform)
+  exhibit(p,i,a,-.44)
+ }
+ box(0,1.723,-2.225,3.948,3.279,1.644,silver)
+ panel(0,1.711,-1.391,3.911,3.277,timeTrial())
+ box(0,1.981,-1.372,2.012,1.606,.082,'#222333')
+ surface(0,1.981,-1.319,1.93,publisherDisplays[1][2][0])
+ box(0,.121,-.997,3.934,.238,2.17,'#2648a1')
+ for(let i=0;i<8;i++)box((i-3.5)*.492,.157,.098,.492,.097,.022,i%2===0?red:white)
+ panel(-1.443,2.332,-1.364,.672,.886,rankings())
+ for(const s of [-1,1])box(s*1.11,3.155,-1.308,.293,.242,.363,'#252843')
+ pole(-1.182,.681,-.823,.077,.933,silver)
+ round(-1.182,1.123,-.86,.654,.111,.483,blue)
+ kit.pad(-1.023,1.206,-.775,.061,-1.292)
+ rod([-1.02,1.22,-.858],[-1.173,1.155,-1.447],.012,'#1d2030')
+ stool(-1.495,-.383,.826)
+ exhibit(p,2,0,.1)
+ block(0,-2.41,p.w,4.6)
+ block(0,-.312,3.934,.893)
+ shadow(0,-1,p.w*1.6,5.1)
+ }
+ function konami(p){
+ const col='#d9dbe0'
+ box(0,1.873,-3.24,p.w,3.74,2.861,col)
+ box(0,3.333,-1.789,p.w,.972,.89,'!#f7f5ed')
+ panel(0,3.343,-1.331,4.077,.852,printed('konami-word',4.785,'#f7f5ed'))
+ for(const s of [-1,1]){
+   box(s*(p.w/2-.219),1.812,-1.579,.38,3.623,.648,'#bec0ca')
+   box(s*(p.w/2-.22),1.463,-1.244,.259,2.793,.064,'!#d4f9ff')
+   for(let i=0;i<4;i++)pole(s*(i+.5)*1.019,2.843,-1.506,.155,.044,'!#fffce9')
+ }
+ for(let i=0;i<4;i++){
+   const [id,platform,title]=publisherDisplays[2][i]
+   const a=(i-1.5)*2.081
+   box(a,1.394,-1.752,2.04,2.789,.495,'#e7e7e3')
+   box(a,1.991,-1.497,1.237,1.019,.083,'#171b25')
+   surface(a,1.991,-1.444,1.143,id)
+   panel(a,2.645,-1.474,1.502,.189,sign(title,white,ink,7))
+   panel(a,1.323,-1.498,1.246,.16,platform==='video'?sign('ビデオ放映中',white,ink,7.8):wordmark(7.8))
+   // The guide identifies Goemon as a film. Keep its covered hardware
+   // display without a controller, and make the inference clear in the note.
+   local(a,0,-2.133,0,()=>{
+    box(0,.519,1.535,.832,1.038,.683,col)
+    kit.display(0,1.057,1.426,false,platform!=='video')
+   })
+   exhibit(p,i,a,-.26,4.9)
+ }
+ block(0,-2.482,p.w,4.512)
+ shadow(0,-1,p.w*1.5,4.7)
+ }
+ return {acclaim,konami,seta,counter,stool}
+}

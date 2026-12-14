@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101423">
+<meta name="description" content="Walk the 1996 Nintendo Space World show floor at Makuhari Messe, explore 27 publisher booths and watch preserved footage.">
+<link rel="icon" href="./mark.svg">
+<title>Space World ’96 — Makuhari Messe</title>
+</head>
+<body>
+<canvas id="world" aria-label="3D exhibition hall. Click to capture the mouse. Walk with WASD or arrows, turn with the left and right arrows." tabindex="0"></canvas>
+<div id="hud">
+ <header>
+  <div class="brand"><img src="./mark.svg" width="46" alt=""><div><h1>SPACE WORLD <em>’96</em></h1><div class="date">MAKUHARI MESSE <span>•</span> NOV 22–24, 1996</div></div></div>
+  <nav>
+   <button id="map" title="Floor map (M)" aria-label="Floor map"><i data-lucide="map"></i><span>Floor map</span><kbd>M</kbd></button>
+   <button id="sound" title="Mute sound (V)" aria-label="Mute sound (V)" aria-pressed="true"><i data-lucide="volume-2"></i></button>
+   <button id="hideUi" title="Hide interface (I)" aria-label="Hide interface"><i data-lucide="eye-off"></i></button>
+   <button id="help" title="Visitor guide and sources (H)" aria-label="Visitor guide"><i data-lucide="circle-question-mark"></i></button>
+   <button id="full" title="Toggle full screen (F)" aria-label="Toggle full screen"><i data-lucide="maximize"></i></button>
+  </nav>
+ </header>
+ <button id="action" hidden><kbd>E</kbd><span></span><i data-lucide="chevron-right"></i></button>
+ <button id="mini" aria-label="Location and floor map"><canvas width="380" height="240"></canvas><span><i data-lucide="map-pin"></i><b></b></span></button>
+ <div id="hints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span id="look"><i data-lucide="mouse"></i> Click to look</span><span><kbd>E</kbd> Exhibit notes</span></div>
+ <div id="stick"><div></div></div>
+ <div id="swipe"><i data-lucide="move"></i> Swipe to look</div>
+</div>
+<dialog id="dialog"><button class="close" aria-label="Close"><i data-lucide="x"></i></button><main></main></dialog>
+<dialog id="viewer" class="archive" aria-label="Archive viewer"></dialog>
+<div id="lockTip" role="status" aria-live="polite" hidden></div>
+<div id="viewTip" hidden role="status"></div>
+<section id="theater" hidden>
+ <div id="projection"></div>
+ <div id="bar"><span></span><div><button id="program">Program</button><a target="_blank" rel="noopener">Source ↗</a><button id="leave">Stand up <kbd>Esc</kbd></button></div></div>
+</section>
+<div id="load"><img src="./mark.svg" alt="" width="54"><strong>SPACE WORLD <em>’96</em></strong><span>Opening the hall…</span><noscript>Please enable JavaScript to explore the hall.</noscript></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

@@ -1,0 +1,169 @@
+import {TorusGeometry,CylinderGeometry} from 'three'
+import {bannerRun} from './banners.js'
+import {rowAssignments,titleFor} from './displays.js'
+import {portablePairs,olderBanks} from './paper.js'
+import {wordmark,railCard} from './graphics.js'
+import {feature} from './archive.js'
+import {sign,white,ink,portableCard} from './art.js'
+const pi=Math.PI,half=pi/2
+const bend=.116,diameter=.052
+const postBase=new CylinderGeometry(.47,.5,1,40)
+const chainLink=new TorusGeometry(.0154,.0043,4,8)
+chainLink.name='Queue link'
+const elbow=new TorusGeometry(bend,diameter/2,10,16,half)
+const black='#252427',silver='#c1c2c3',edge='#e9e7df',rail='#ecede4'
+
+// Traced from the official foldout. The illustrations indicate cabinet
+// counts and direction, not precise spacing, hardware or game allocations.
+export const banks=[
+ // center, angle, pitch between cabinets, sequence, initial color, banner direction
+ [11.9,19.7,0,1.44,rowAssignments[0],0,1],
+ [37,19.7,0,1.44,rowAssignments[1],2,-1],
+ [11.9,39.1,pi,1.44,rowAssignments[2],1,-1],
+ [37.72,39.1,pi,1.44,rowAssignments[3],3,1],
+ [14.78,18.49,pi,1.44,rowAssignments[4],0,0],
+ ...olderBanks.map((bank,i)=>[-27.6,(i<2?-27.85:-10.05)-(i%2)*1.21,(i%2)*pi,1.86,bank.map(id=>['sfc',id]),i,i%2?0:-1])
+]
+export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
+ const {local,item,box,pole,rod,block,panel,stop,shadow}=b
+ // In the overhead shot at 1:37 queues run along the cabinets. Leave
+ // crosswalks at the ends and center so every stool has a clear approach.
+ function queue(left,right,z){
+   const span=right-left
+   const bays=Math.ceil(span/2.15)
+   const step=span/bays
+   for(let n=0;n<=bays;n++){
+     const x=left+n*step
+     shadow(x,z,.878,.79)
+     item(postBase,x,.054,z,.364,.071,.364,'#d7d9d4')
+     pole(x,.103,z,.103,.078,'#d0d2d0')
+     pole(x,.493,z,.048,.81,rail)
+     pole(x,.87,z,.065,.101,'#d9dad8')
+     pole(x,.934,z,.075,.029,white)
+     if(!n)continue
+     const count=Math.ceil(step/.039)
+     for(let i=0;i<count;i++){
+       const t=(i+.5)/count
+       const angle=Math.atan2((2*t-1)*.65,step)
+       const px=x-step+step*t,y=.877-.65*t*(1-t)
+       item(chainLink,px,y,z,1.56,1,1,rail,i%2?.33:1.19,0,angle)
+     }
+   }
+   block((left+right)/2,z,span+.205,.123)
+ }
+ function station(key,id,i,stride){
+   const isSfc=key==='sfc',video=key==='reel'
+   const platform=video?'video':isSfc?'sfc':'n64'
+   const label=isSfc?'SUPER FAMICOM':'NINTENDO 64'
+   const game=feature(key),title=titleFor(id)||game.title
+   const info={...(isSfc&&title==='Bass Fishing No. 1'?feature('bass'):game),title,still:id,platform,...stream(id)}
+   if(info.chapter==='mother'){
+     info.jp='マザー3   /   EarthBound 64'
+     info.refs=['m96','tv','fam','vg','egm']
+     info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
+   }else if(info.chapter==='zelda'){
+     info.jp='ゼルダの伝説64   /   Video preview'
+     info.refs=['z96','report','tv','fam','nms','vg2']
+     info.text='Dan Owsen reported that Zelda was shown only on video. Watch the shield, the sword fight and the glowing Triforce. The November 1996 preview shows a much earlier design than the game released as Ocarina of Time in 1998.'
+   }
+   // A high bank of CRT receivers. The fascia names the platform.
+   // Smaller strips carry each title, as in the Japanese broadcast.
+   box(0,1.168,0,stride-.005,2.336,1.202,'#363638')
+   box(0,.62,.62,stride-.012,1.204,.081,'#484749')
+   box(0,.084,.664,stride,.135,.009,'#201f24')
+   box(0,1.211,.633,stride,.043,.266,silver)
+   for(const s of [-1,1]){
+     box(s*(stride/2-.009),1.15,.646,.019,2.3,.087,silver)
+     rod([s*(stride/2-.047),1.234,.722],[s*(stride/2-.012),1.428,.645],.013,silver)
+   }
+   crt(0,1.694,.801,.977,id)
+   box(0,2.447,.058,stride,.208,1.371,white)
+   box(0,2.573,.053,stride,.043,1.41,edge)
+   if(i%2===0)panel(.13,2.441,.748,1.178,.143,isSfc?sign(label,white,ink,8.2):wordmark(8.2))
+   box(0,2.264,.735,1.045,.159,.078,edge)
+   panel(0,2.262,.777,1.039,.146,sign(video?'ビデオ放映中':title,white,video?'#23242d':ink,7.6,!video))
+   panel(.353,1.116,.669,.596,.107,isSfc?sign(label,white,ink,6):wordmark())
+   if(!video){
+    pedestal(platform,id,title,i,key)
+    box(0,.984,2.001,.24,.082,.13,'#1a1a20')
+    panel(0,.871,2.096,.315,.184,railCard(key,title),0,-.246)
+    // The count and seat locations are inferred from individual bays.
+    const z=i%2?2.574:2.48
+    stands.stool(-.064,z)
+    block(-.064,z,.413,.42)
+   }
+   shadow(0,.5,2.57,2.74)
+   stop(0,2.04,info,video?4.4:3.4)
+ }
+ for(const [index,[x,z,r,stride,contents,offset,along]] of banks.entries()){
+  const count=contents.length,w=count*stride
+  local(x,0,z,r,()=>{
+   shadow(0,0,w*1.22,5)
+   for(let i=0;i<count;i++){
+    const [key,id]=contents[i]
+    local((i-(count-1)/2)*stride,0,0,0,()=>station(key,id,i,stride))
+   }
+   // In the Nintendo photo and at 03:14 in the TV report, one continuous
+   // tube wraps around each end of the row and returns to the cabinet.
+   // Its span must not depend on which TVs have controller stands.
+   const edgeX=w/2-.046,front=1.961,y=.982
+   const reach=edgeX-bend
+   rod([-reach,y,front],[reach,y,front],diameter,rail)
+   for(const side of [-1,1]){
+    const a=side*edgeX
+    box(side*(w/2-.006),1.301,.063,.068,2.565,1.381,edge)
+    item(elbow,side*reach,y,front-bend,1,1,1,rail,half,side>0?0:-half)
+    rod([a,y,.638],[a,y,front-bend],diameter,rail)
+    pole(a,y,.666,.092,.039,silver,half)
+   }
+   block(0,.686,w,2.65)
+   // Only one set of panels where cabinets are back to back. The separate
+   // short video row backs onto the long bank for its last eleven bays.
+   if(along){
+    if(index===0){
+     local(-stride*5.5,0,.04,0,()=>bannerRun(b,halo,{count:4,stride,height:2.595,depth:1.38,offset:2,along}))
+     local(stride*2,0,-.605,0,()=>bannerRun(b,halo,{count:11,stride,height:2.595,depth:2.433,offset,along}))
+    }else{
+     const shared=index>4
+     local(0,0,shared?-.605:.054,0,()=>bannerRun(b,halo,{count,stride,height:2.595,depth:shared?2.43:1.394,offset,along}))
+    }
+   }
+   if(index>4){
+    box(0,2.73,.72,2.9,.39,.062,white)
+    panel(0,2.73,.755,2.848,.382,sign('SUPER FAMICOM',white,ink,7))
+   }
+   if(index<4){
+     plant(-w/2-.37,1.968)
+     for(const side of [-1,1]){
+       const a=side*(w/2-1.178),b=side*1.381
+       queue(Math.min(a,b),Math.max(a,b),4.69)
+     }
+   }
+  })
+ }
+ // The 20 Game Boy symbols occupy the short wall of the Symbolic Zone.
+ // Each is a pair of screens, not a handheld mounted on a Nintendo 64 desk.
+ local(-45.94,0,-19.4,half,()=>{
+  const stride=1.65,w=portablePairs.length*stride
+  box(0,1.488,0,w,2.976,1.205,'#babac0')
+  box(0,2.852,.684,w,.244,.189,'#f6f5ed')
+  box(0,3.133,.762,3.04,.51,.11,edge)
+  panel(0,3.131,.823,2.97,.482,sign('GAME BOY',white,ink,5.67,true))
+  portablePairs.forEach(([upper,lower],i)=>{
+   local((i-(portablePairs.length-1)/2)*stride,0,0,0,()=>{
+    const title=titleFor(lower)
+    const info={...feature('gb'),title,platform:'gb',still:lower,partner:upper,...stream(lower)}
+    box(.818,1.4,.608,.012,2.737,.028,'#9796a0')
+    box(0,2.216,.619,.879,.69,.061,black)
+    for(const side of [-1,1])box(side*.523,2.216,.625,.073,.692,.051,'#33353e')
+    surface(0,2.217,.653,.817,upper)
+    box(0,1.55,.621,.826,.52,.032,'#cdc9c4')
+    panel(0,1.55,.643,.816,.51,portableCard(title))
+    if(i%4===1)panel(0,2.852,.783,1.2,.164,sign('GAME BOY',white,ink,7,true))
+    stands.counter(0,1.039,1.073,lower,.843,'gb')
+    stop(0,1.517,info,3.78)
+   })
+  })
+  block(0,.543,w,2.128)
+ })
+}

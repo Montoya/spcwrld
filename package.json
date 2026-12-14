@@ -1,0 +1,35 @@
+{
+  "name": "spcwrld",
+  "version": "1.0.0",
+  "description": "Relive the experience",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./ --target es2022",
+    "preview": "vite preview",
+    "deploy": "gh workflow run deploy.yml --ref main",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Montoya/spcwrld.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Montoya/spcwrld/issues"
+  },
+  "homepage": "https://github.com/Montoya/spcwrld#readme",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide": "^1.91.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "vite": "^6.4.6"
+  }
+}

@@ -1,0 +1,110 @@
+// Visual inspection against the Vite development server. These views use the
+// same camera, movement, collision checks and renderer as a regular visit.
+// No camera controls or debug hooks are exposed in the production build.
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import assert from 'node:assert/strict'
+import {places} from '../src/navigation.js'
+import {booths} from '../src/archive.js'
+
+const half=Math.PI/2
+const spotChecks={
+ entry:[29.5,29.5,-half,.157],
+ plant:[1.128,24.24,.082,-.209],
+ branch:[-.691,22.794,-.936,-.02],
+ vista:[-.703,27.79,-1.321,.044],
+ queue:[24.78,29.68,.356,-.075],
+ corner:[27.967,33.529,-3.442,-.08],
+ diagonal:[21.97,26.541,1.021,-.121],
+ consoles:[9.01,23.35,.237,-.283],
+ drive:[44.751,29.4,-half,.23],
+ upright:[47.601,23.77,-1.695,-.032],
+ north:[46.2,5.057,-1.04,.11],
+ south:[-37.298,4.92,1.341,.092],
+ aisle:[45.32,6.335,1.688,.092],
+ backdrop:[23.15,-15.35,.923,.129],
+ acclaim:[42.91,-16.741,Math.PI,.433],
+ ivyside:[46.43,-15.505,3.348,.152],
+ ivy:[42.89,-14.636,3.331,.213],
+ cube:[39.374,-16.713,3.608,.643],
+ konami:[33.605,2.022,-.053,-.003],
+ goemon:[34.84,2.31,0,-.112],
+ racing:[10.585,2.381,.15,-.137],
+ imagineer:[.861,4.36,-.625,.183],
+ opposite:[44.85,-28.172,1.684,.111],
+ seam:[51.172,-22.92,.687,.114],
+ rumble:[48.63,26.865,-half,-.214],
+ press:[-49.623,33.322,.064,.075],
+ gb:[-40.139,-15.086,1.005,-.068],
+ kart:[14.78,35.66,Math.PI,-.206],
+ bass:[-32.25,-24.32,0,-.078],
+ mother:[13.34,36.613,Math.PI,.021],
+ zelda:[6.14,36.613,Math.PI,.021],
+ sfc:[-15.223,-17.73,2.012,.072],
+ stage:[-14.987,25.94,half,.11],
+ long:[40.77,28.332,half,.084],
+ theater:[-31.238,23.02,1.883,.109]
+}
+export async function walkthrough(browser,url){
+ const base=join(tmpdir(),'sw-tour')
+ mkdirSync(base,{recursive:true})
+ const page=await browser.newPage({viewport:{width:1060,height:600}})
+ const failures=[]
+ page.on('pageerror',e=>failures.push(e.message))
+ page.on('response',r=>{if(r.status()>=400)failures.push(r.status()+' '+r.url())})
+ await page.route('https://**/*',r=>r.abort())
+ await page.route('**/src/main.js*',async r=>{
+   const res=await r.fetch()
+   const body=await res.text()
+   await r.fulfill({response:res,body:body+'\n'+`
+    window.auditVisit=async pose=>{
+       if(!clear(pose[0],pose[1],obstacles))return false
+       visit(pose)
+       tv.activate()
+       hud.hidden=true
+       for(let i=0;i<3;i++)await new Promise(requestAnimationFrame)
+       return {position:pos.toArray(),current:current?.displayTitle||current?.title,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls}
+    }`})
+ })
+ await page.goto(url)
+ await page.waitForFunction(()=>!!window.auditVisit)
+ await page.waitForLoadState('networkidle')
+ const entries=[...Object.entries(spotChecks),...booths.map(b=>[String(b.id)+' '+b.name,places[b.id+5][1]])]
+ const group=process.argv.slice(process.argv.indexOf('--tour')+1)
+ const captures=[]
+ for(const [name,pose] of entries){
+   if(group.length&&!group.includes(name.split(' ')[0]))continue
+   const result=await page.evaluate(p=>window.auditVisit(p),pose)
+   if(!result){console.warn('Position blocked',name);continue}
+   await page.waitForTimeout(250)
+   const frame=await page.screenshot({type:'jpeg',quality:94,path:join(base,name.split(' ')[0]+'.jpg')})
+   console.log(name,result.current||'walkway',result.triangles,'triangles',result.calls,'calls')
+   captures.push([name,frame.toString('base64')])
+ }
+ assert.ok(captures.length)
+ await page.close()
+ const sheet=await browser.newPage()
+ for(let i=0;i<captures.length;i+=12){
+   const out=await sheet.evaluate(async views=>{
+     const canvas=document.createElement('canvas')
+     canvas.width=1200; canvas.height=250*Math.ceil(views.length/3)
+     const ctx=canvas.getContext('2d')
+     ctx.fillStyle='#131720';ctx.fillRect(0,0,canvas.width,canvas.height)
+     ctx.fillStyle='white';ctx.font='16px system-ui'
+     for(const [n,[name,jpeg]] of views.entries()){
+       const image=new Image()
+       image.src='data:image/jpeg;base64,'+jpeg
+       await image.decode()
+       const x=n%3*400,y=Math.floor(n/3)*250
+       ctx.drawImage(image,x,y,400,226)
+       ctx.fillText(name,x+7,y+244)
+     }
+     return canvas.toDataURL('image/jpeg',.9).split(',')[1]
+   },captures.slice(i,i+12))
+   writeFileSync(join(base,'sheet-'+(i/12)+'.jpg'),Buffer.from(out,'base64'))
+ }
+ await sheet.close()
+ console.log(captures.length+' views saved to '+base)
+ assert.deepEqual(failures,[])
+}

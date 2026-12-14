@@ -1,0 +1,102 @@
+import reels from './reels.json' with {type:'json'}
+import {sequenceFor,olderBanks,portablePairs} from './paper.js'
+// Each entry identifies one documentary still. Numbers are VHS timecodes in
+// seconds. The guidebook uses scan leaf and crop name. EGM uses print page.
+export const stations={
+ kart:[49,52,55,58,61,64,67,70,73,76,79,82,88,91,94,97,100,103,107,110],
+ star:[133,140,148,155,162,171,177,186,195,208],
+ blast:[256,259,263,267,271,276,282,287,291,295],
+ soccer:[312,315,319,323,329,334,338,344,350,354],
+ wonder:[369,371,373,375,377,379,381,383,385,387],
+ golf:[394,396,398,399,401,402,404,406,408,410],
+ baseball:[413,415,417,419,421,423,425,427,429,431],
+ reel:[465,560,562,519,524,491,565,514,529,535,539,545,550,499],
+ sfc:olderBanks.flat(),gb:portablePairs.flat()
+}
+// The names used at the time of the exhibition.
+export const reelTitles={
+ 465:'Shadows of the Empire',491:'GoldenEye 007',499:'Yoshi’s Island 64',519:'Trouble Makers',
+ 524:'Dual Heroes',562:'Zelda 64',565:'Nintendo promo',514:'Kirby’s Air Ride',529:'Rev Limit',
+ 535:'64 Ōzumō',539:'Turok',545:'Goemon 5',550:'Blade & Barrel',560:'Mother 3'
+}
+export const olderTitles={
+ '13-quest':'Dragon Quest III','13-pin':'Pinocchio','13-bass':'Bass Fishing No. 1','13-dkk':'Super Donkey Kong 3',
+ '13-mini':'Shining Scorpion','13-bomb':'Super Bomberman 5','13-bida':'Bomberman B-Daman','13-train':'Momotaro Dentetsu Happy',
+ '13-kirby':'Kirby no Kirakira Kids','13-gallery':'Game Boy Gallery','13-dk':'Donkey Kong Land','13-bgb':'Bomberman GB 3','13-gege':'GeGeGe no Kitarō'
+}
+export function titleFor(id){
+ if(String(id).startsWith('tv-'))return olderTitles['13-'+id.split('-')[1]]
+ return olderTitles[sequenceFor(id)[0]]||reelTitles[id]
+}
+export const publisherDisplays={
+ 1:[['17-ika','n64','Ikazuchi no Gotoku'],['17-shogi','n64','Morita Shogi 64'],[530,'n64','Rev Limit'],['17-seta','n64','St Andrews'],['17-wild','n64','Wild Choppers']],
+ 2:[['17-konb','n64','Powerful Pro Yakyuu 4'],[358,'n64','Perfect Striker','soccer'],[450,'n64','Mahjong Master'],['17-goemon','video','Goemon 5']],
+ 3:[['17-tom','video','Macross'],['17-tomgb','gb','Midori no Makibaō']],
+ 4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','n64','Multi Racing Championship']],
+ 5:[['18-mission','video','Mission: Impossible'],['18-fish','sfc','Fune Tarō']],
+ 6:[['18-knight','sfc','Dragon Knight 4']],
+ 7:[['egm-116-human','n64','Human Grand Prix']],
+ 8:[['17-jal','gb','Tetris Plus']],
+ 9:[...[539.35,539.75,540.5,541,541.5,542,542.5,543].map(id=>[id,'n64','Turok']),[540,'video','Turok','turok']],
+ 10:[['17-koei','video','Mahjong 64']],
+ 11:[['16-street','sfc','Street Fighter Zero 2'],['16-sfc2','sfc','Donald Duck in Maui Mallard']],
+ 12:[['18-bomb2','sfc','Super Bomberman 5'],[527,'n64','Dual Heroes'],['swguide-18-soccer1','video','Soccer 64']],
+ 13:[[536,'video','64 Ōzumō','sumo']],
+ 14:[['17-hex','n64','Hexen']],
+ 15:[['17-sam','sfc','Jissen Pachi-Slot Twin']],
+ 16:[['17-compile','gb','Pocket Puyo Puyo Tsū']],
+ 17:[['16-dora','n64','Doraemon']],
+ 18:[['17-coco','gb','Pachio-kun Game Gallery']],
+ 19:[['18-conan','gb','Detective Conan'],['swguide-18-shin1','gb','Crayon Shin-chan']],
+ 20:[['17-cham','video','Chameleon Twist'],['17-cav','video','Cavalry Battle 3000']],
+ 21:[[389,'n64','Wonder Project J2','wonder']],
+ 22:[['16-ima-mah','video','Pro Mahjong Kiwame 64']],
+ 23:[['19-shoot','video','3D Shooting']],
+ 24:[['16-mini2','sfc','Shining Scorpion']],
+ 25:[[549,'video','Blade & Barrel','blade'],[552,'video','Blade & Barrel']],
+ 26:[['17-jwing','gb','Mini 4 Boy']],
+ 27:[['16-nintama','sfc','Nintama Rantarō 3']]
+}
+export const fileFor=id=>(typeof id==='number'?'vhs-':/^\d+-/.test(id)?'guide-':'')+id+'.jpg'
+export const pathFor=id=>(import.meta.env?.BASE_URL||'./')+'screens/'+fileFor(id)
+export const stageStill=85,kemcoStill=553
+export const setaUpper=['fam13-126-ika1','mex97-26-shogi1',null,410,'mex97-24-wild2']
+export const uprightBank=[['star',177],['blast',291],['star',186],['blast',295],['star',195],['star',208]]
+export const nintendoRows=[
+ ['star','star','star','star','star','star','golf','golf','golf','golf','golf','baseball','baseball','baseball','baseball'],
+ ['blast','blast','blast','blast','blast','blast','blast','blast','soccer','soccer','soccer','soccer','soccer','soccer','soccer'],
+ // The 10:41 pan shows a preview CRT amid Mario Kart stations.
+ // Spacing and exact title order are estimated. Keep both ends playable.
+ Array.from({length:15},(_,i)=>[1,6,11].includes(i)?'reel':'kart'),
+ ['wonder','wonder','wonder','wonder','wonder','wonder','baseball','baseball','baseball','baseball','golf','golf','golf','golf'],
+ Array(11).fill('reel')
+]
+const indexes={}
+export const rowAssignments=nintendoRows.map(keys=>keys.map(key=>{
+ const index=indexes[key]??0
+ indexes[key]=index+1
+ return [key,stations[key][index]]
+}))
+export const allStills=[...rowAssignments.flat().map(a=>a[1]),...uprightBank.map(a=>a[1]),...setaUpper.filter(Boolean),...stations.sfc,...stations.gb,...Object.values(publisherDisplays).flat().map(a=>a[0]),stageStill,kemcoStill]
+
+// One primary frame per tube. Reels are grouped by title, including copies
+// of a game in a Nintendo row and its publisher's booth.
+const assignments = new Map()
+for (const key of ['kart','star','blast','soccer','wonder','golf','baseball']){
+ for(const id of stations[key])assignments.set(id,key)
+}
+for(const [key,ids] of Object.entries({
+ stage:[stageStill], soccer:[358], wonder:[389], baseball:[433], golf:['17-seta'], mahjong:[450],
+ shadows:[465], bond:[491], yoshi:[499], kirby:[514], trouble:[519], dual:[524,527],
+ rev:[529], timetrial:[530], sumo:[535,536], turok:[539,...publisherDisplays[9].map(d=>d[0])],
+ goemon:[545,'17-goemon'], blade:[549,550,552,kemcoStill], mother:[560], zelda:[562], promo:[565],
+ bomb:['13-bomb','18-bomb2'], gallery:['13-gallery']
+}))for(const id of ids)assignments.set(id,key)
+// A later capture is tied to the documented print set. This keeps the
+// original sources available and gives every copy a separate phase.
+for(const [key,reel] of Object.entries(reels)){
+ if(reel.primary)for(const id of reel.ids??sequenceFor(reel.primary))assignments.set(id,key)
+}
+export const reelFor=id=>assignments.get(id)??(String(id).startsWith('tv-')?id.split('-')[1]:undefined)
+export const filmCuts=r=>[r.excerpt,...(r.additional||[])]
+export const filmSeconds=r=>filmCuts(r).reduce((total,[begin,end])=>total+(end-begin),0)

@@ -1,0 +1,439 @@
+import './style.css'
+import * as T from 'three'
+import {createIcons,Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight} from 'lucide'
+import {gallery} from './gallery.js'
+import {stamp,printSources,posterCredit,cutTimes} from './evidence.js'
+import {createWorld} from './world.js'
+import {rooms,seatPose} from './theater.js'
+import {archiveScreen} from './projection.js'
+import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
+import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,shopChapters,shopURL} from './archive.js'
+import {pathFor} from './displays.js'
+import {sequenceFor} from './paper.js'
+import reels from './reels.json' with {type:'json'}
+import {sequences} from './motion.js'
+import {soundscape,crowdGain} from './sound.js'
+import {televisionBank,clips} from './crt.js'
+
+const $=sel=>document.querySelector(sel)
+const canvas=$('#world'),dialog=$('dialog'),main=$('main'),hud=$('#hud'),stick=$('#stick')
+const icons=()=>createIcons({icons:{Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight}})
+icons()
+const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||innerWidth<=650
+document.body.classList.toggle('touch',touch)
+if(!document.fullscreenEnabled)$('#full').hidden=true
+let renderer
+try{
+ renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
+}catch(e){
+ $('#load span').textContent='This exhibition needs WebGL 2. Try a browser with hardware acceleration turned on.'
+ throw e
+}
+await Promise.all(['900 22px Barlow','italic 900 22px Barlow','700 22px Barlow'].map(v=>document.fonts.load(v)))
+const {scene,cube,drawCube,screens,obstacles,targets}=createWorld()
+const camera=new T.PerspectiveCamera(68,1,.045,158)
+const audio=soundscape()
+const tv=televisionBank(camera,screens,touch,audio)
+const animateScreens=sequences(screens)
+const mini=$('#mini canvas').getContext('2d')
+const pos=camera.position
+let redraw=true,room='stage',stopStream
+let yaw,pitch,current,watching=false,seat=2,film=panelFilm,returnTo,ambient=true,photo
+let quiet=false,hideTimer
+function interfaceMode(hide){
+ quiet=hide
+ hud.classList.toggle('quiet',hide)
+ hud.inert=hide
+ const tip=$('#viewTip')
+ clearTimeout(hideTimer)
+ tip.textContent=touch?'Tap to show the interface':'Press I or click to show the interface'
+ tip.hidden=!hide
+ if(hide)hideTimer=setTimeout(()=>tip.hidden=true,2200)
+}
+$('#hideUi').onclick=()=>{interfaceMode(true);canvas.focus({preventScroll:true})}
+const keys=new Set(),joy={x:0,y:0}
+const locked=()=>document.pointerLockElement===canvas
+let fallbackLook=false,pendingLock=false,tipTimer
+function resetLook(){
+ pendingLock=false
+ fallbackLook=false
+ clearTimeout(tipTimer)
+ $('#lockTip').hidden=true
+ hud.classList.remove('captured','walking')
+}
+function release(){
+ resetLook()
+ if(locked())document.exitPointerLock()
+ keys.clear()
+ joy.x=joy.y=0;stick.firstElementChild.style.transform=''
+ drag=null;thumb=null
+}
+function visit([x,z,a,p]){
+ pos.set(x,1.67,z);yaw=a;pitch=p
+}
+function resize(){
+ redraw=true
+ const w=innerWidth,h=innerHeight
+ renderer.setPixelRatio(Math.min(devicePixelRatio,touch?1.45:1.75))
+ renderer.setSize(w,h,false)
+ camera.aspect=w/h
+ camera.fov=w<h?Math.min(101,Math.max(75,T.MathUtils.radToDeg(2*Math.atan(.465*h/w)))):65
+ if(watching){
+ const pose=seatPose(room,seat)
+ const width=Math.min(w*(.96-seat*.017),h*(1.315-seat*.056)),height=width*9/16
+ const dist=pose.distance
+ const f=width*dist/pose.width
+ camera.fov=T.MathUtils.radToDeg(2*Math.atan(.5*h/f))
+ const top=(h-height)/2-(h<500?15:0)
+ Object.assign($('#projection').style,{width:width+'px',height:height+'px',left:(w-width)/2+'px',top:top+'px'})
+ camera.updateProjectionMatrix()
+ // Shift the lens vertically so the screen stays rectangular from each seat.
+ camera.projectionMatrix.elements[9]=((pose.height-pos.y)*f/dist+top+height/2-h/2)*2/h
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+ }else camera.updateProjectionMatrix()
+}
+visit(arrival(location.hash));resize()
+window.addEventListener('hashchange',()=>{
+ if(!watching&&!dialog.open)visit(arrival(location.hash))
+})
+window.addEventListener('resize',resize)
+function show(html,cls=''){
+ release();interfaceMode(false);dialog.className=cls;main.innerHTML=html
+ dialog.onkeydown=null
+ for(const el of main.querySelectorAll('[data-subject]'))gallery(el,{key:el.dataset.subject})
+ if(!dialog.open)dialog.showModal()
+ document.body.classList.toggle('reading-note',cls==='exhibit')
+ dialog.scrollTop=0
+}
+function close(){dialog.close();canvas.focus({preventScroll:true})}
+dialog.addEventListener('close',()=>document.body.classList.remove('reading-note'))
+$('.close').onclick=close
+dialog.onclick=e=>{
+ if(e.target!==dialog)return
+ const r=dialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
+}
+const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`
+const refs=ids=>'<div class="references">'+ids.map(id=>link(sources[id][1],sources[id][0])).join('')+'</div>'
+function comparison(key){
+ return '<div class="evidence" data-subject="'+key+'"></div>'
+}
+const title=(label,name)=>`<small class="eyebrow">${label}</small><h2>${name}</h2>`
+function go(n){
+ close();visit(places[n][1]);tv.activate()
+}
+function openMap(){
+ show(title('Makuhari Messe  /  Chiba, Japan','Floor map')+`
+ <div class="map-layout"><div>${floorMap(pos,yaw)}
+ <p>Select a zone or booth to move there. The yellow arrow marks your position. North is on the right, as in the ${link(sources.guide[1],'1996 guide')}.</p>
+ </div><div class="list">${places.map(([name,,num],i)=>`<button data-go="${i}"><span>${num}</span>${name}</button>`).join('')}</div></div>`,'map')
+ main.querySelectorAll('[data-go]').forEach(el=>{
+ el.onclick=()=>go(+el.dataset.go)
+ if(el.tagName==='g')el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();go(+el.dataset.go)}}
+ })
+}
+$('#map').onclick=$('#mini').onclick=openMap
+function help(){
+ show(title('Visitor guide  /  22–24 November 1996','Space World ’96')+`
+ <p>Welcome to Makuhari Messe in Chiba. The Nintendo 64 had already made its debut the previous year. At the eighth Shoshinkai exhibition, visitors queued to race four at a time and tried a controller that could shake.</p>
+ <h3>Exploring the hall</h3>
+ <p>Click once inside the hall to lock the mouse. Move the mouse to look around and press Esc to free your cursor. Walk with WASD, hold Shift to move faster, or use the arrow keys to walk and turn. On touchscreens, use the left stick and swipe to look.</p>
+ <p>Face a nearby station and press E or tap its prompt. M opens the map, H this guide and F full screen. Sound starts automatically or on your first interaction. Use the speaker (V) to mute or restore the crowd and nearby videos. The Zelda transfer is silent. Press I or use the crossed eye to hide the interface. Click or tap to restore it. Approach a theater row to take a seat.</p>
+ <div class="row"><button class="btn primary" id="tour">Floor map</button><button class="btn" id="visitStage">Event theater</button><button class="btn" id="visitPress">Press room</button></div>
+ <h3>What the evidence shows</h3>
+ <p>The guidebook places the zones, 27 exhibitors and stage. Contemporary photos show the colored fins, hanging banners, separate covered console stands and the truss-mounted giant controller. The public guide calls the event Space World ’96. Nintendo also used Shoshinkai for the trade show.</p>
+ <p>Dimensions, the exact game at each station, the 64DD location, seating and lighting are interpretations. The empty hall combines three days. Hardware sizes are enlarged for legibility. We apply the covered pedestal design to playable N64 stations, though few publisher stands were photographed. The illustrated cards on Nintendo 64 pedestals use the corresponding guide listings. Prints on the booths come from the exhibition guide where available. The CRTs use footage and frames from the preview tape, Japanese television, the official guide and contemporary press. Some also show later gameplay recordings. The individual station notes identify them and link to the original sources. After interaction, nearby CRTs play short local excerpts from these recordings. Other sets run sampled sequences or show a documented still. Exact screen assignments are interpretive. The screening program is curated for this reconstruction.</p>
+ <p>The crowd ambience is a later field recording by ${link('https://freesound.org/people/gchase/sounds/144045/','gchase · Freesound 144045')} (CC0). It evokes a trade show. The original sound from the 1996 clips comes through as you approach.</p>
+ ${comparison('hall')}${refs(Object.keys(sources))}
+ <div class="references">${films.filter(f=>f.type!=='Reading').map(f=>link(f.url||'https://www.youtube.com/watch?v='+f.id,f.name)).join('')}</div>`)
+ $('#tour').onclick=openMap;$('#visitStage').onclick=()=>go(2);$('#visitPress').onclick=()=>go(40)
+}
+$('#help').onclick=help
+function inspect(){
+ if(!current)return
+ const t=current
+ if(t.key==='stage'||t.key==='press'){
+ room=t.key;seat=t.row;film=room==='press'?panelFilm:tvFilm
+ program();return
+ }
+ const cue=t.chapter
+ const shopTime=shopChapters[sequenceFor(t.still)[0]]
+ const headline=t.displayTitle||t.title
+ const label=t.id?'Booth '+String(t.id).padStart(2,'0')+'  /  '+t.name:t.jp
+ const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Video display'}[t.platform]
+ const chip=platform?'<span class="format">'+platform+'</span>':''
+ let detail='',actions=''
+ if(t.key==='dd'){
+   detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">This interactive approximation replaces the archival photograph with a rotating cube. Your picture stays in this tab until you reset it or reload.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore archival picture</button></div></details>`
+ }
+ if(t.key==='dd'||t.key==='rumble'||t.id===1||t.key==='star'||t.key==='blast'){
+   actions+='<button class="btn primary" id="recording">'+(t.id===1?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
+ }
+ if(t.still){
+   const chapter=chapters[cue]
+   const [,,,which=0]=chapter||[]
+   const print=printSources(t)
+   const still=posterCredit(t.still,headline)
+   const length=sequenceFor(t.still).length
+   const source=reels[cue]
+   const later=source?.source==='capture'
+   const type=later?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
+   const seconds=chapter?reels[cue].excerpt[0]:null
+   const credit=source?.credit?link(source.url,source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
+   const pages=print.slice(later?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
+   detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
+   if(later){
+     detail+='<p class="note">The CRT plays '+cutTimes(source)+' from this recording. The exact game build shown here in 1996 is unverified.</p>'
+   }else if(chapter){
+     actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
+     const note=cue==='mother'?'The CRT plays the surviving promo at its recorded speed, then holds five pictures from Famimaga 64 for closer study. This sequence is curated. The theater shows the television coverage.':cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':source.silent&&which?'The CRT uses only pictures without broadcast captions. The theater plays the complete segment with narration.':which?'The Japanese broadcast includes the original television captions.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
+     detail+='<p class="note">'+note+'</p>'
+   }else{
+     detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
+   }
+   if(shopTime){
+     actions+='<button class="btn primary" id="shop-tape">Watch the 1996 shop tape · '+stamp(shopTime)+'</button>'
+     detail+='<p class="note">A separate '+link(shopURL+'&t='+shopTime+'s','in-store preview')+' shows this game that same season. Its use at the show is unconfirmed.</p>'
+   }
+   if(pages)detail+='<div class="paper-links">'+pages+'</div>'
+ }
+ const origin=t.displayTitle&&t.displayTitle!==t.title&&t.id?'<small class="context">At the booth</small>':''
+ const text=t.still==='17-goemon'?'Both the official guide and Famimaga 64 list Goemon 5 as a video exhibit. No controls are offered. The console under glass is a reconstruction based on other stations. The surviving sources do not identify what played the tape.':t.still==='16-mrc'?'Imagineer listed Multi Racing Championship without the green video designation. The console and controller here follow photographs of other playable stations. The exact setup for this title is uncertain.':t.upright?'The television crew filmed an upright with the console under a curved cover and a tethered controller to the right. The number and order of these kiosks are estimates.':t.text||''
+ const extra=detail+(actions?'<div class="row">'+actions+'</div>':'')
+ show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(t.refs)+'</details>','exhibit')
+ gallery($('.evidence'),t)
+ if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=2;sit(t.id===1?402:0)}
+ if($('#shop-tape'))$('#shop-tape').onclick=()=>{room='stage';film=shopFilm;seat=2;sit(shopTime)}
+ if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=2;sit(reels[cue].reportStart??chapters[cue][1],cue)}
+ if($('#photo')){
+ $('#photo').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{
+ const pic=await createImageBitmap(file,{imageOrientation:'from-image'})
+ const size=Math.min(pic.width,pic.height)
+ const face=photo||document.createElement('canvas')
+ face.width=face.height=512
+ face.getContext('2d').drawImage(pic,(pic.width-size)/2,(pic.height-size)/2,size,size,0,0,512,512)
+ pic.close();photo=face
+ if(!original){original=cube.material;cube.material=new T.MeshBasicMaterial()}
+ else cube.material.map.dispose()
+ cube.material.map=new T.CanvasTexture(face)
+ cube.material.map.colorSpace=T.SRGBColorSpace
+ cube.material.needsUpdate=true
+ close()
+ }catch{e.target.insertAdjacentHTML('afterend','<p>Choose a JPEG, PNG or WebP picture.</p>')}
+ }
+ $('#reset').onclick=()=>{
+ if(original){cube.material.map.dispose();cube.material.dispose();cube.material=original;original=null;photo=null}
+ close()
+ }
+ }
+}
+let original=null
+$('#action').onclick=inspect
+function program(){
+ const press=room==='press'
+ const order=press?[panelFilm,3,tvFilm,floorFilm,0,1,2,shopFilm]:[tvFilm,0,shopFilm,1,2,floorFilm,panelFilm,3]
+ show(title(rooms[room].name+'  /  Curated screenings','Take a seat')+`
+ <div class="list">${order.map(i=>`<button data-film="${i}" class="${film===i?'active':''}">${films[i].name}<small>${films[i].type} · ${films[i].duration}</small></button>`).join('')}</div>
+ <p id="synopsis">${films[film].desc}</p>
+ <h3>Row</h3><div class="seats">${[0,1,2,3,4].map(n=>`<button class="${n===seat?'selected':''}" data-seat="${n}">${'ABCDE'[n]}</button>`).join('')}</div>
+ <div class="row"><button class="btn primary" id="sit">${films[film].type==='Reading'?'Read panel notes':'Watch from row '+'ABCDE'[seat]}</button></div>
+ <p class="note">${press?'The six places at the table follow the press photographs. The room location and seating are estimated.':'This stage hosted the public tournament. The film program and audience seating are additions to the reconstruction.'} Full videos require a connection to the host.</p>${comparison(room)}`)
+ main.querySelectorAll('[data-film]').forEach(el=>el.onclick=()=>{film=+el.dataset.film;program()})
+ main.querySelectorAll('[data-seat]').forEach(el=>el.onclick=()=>{seat=+el.dataset.seat;program()})
+ $('#sit').onclick=()=>sit()
+}
+function slide(i){
+ const [who,subject,body]=slides[i]
+ $('#projection').innerHTML=`<div class="slide"><small>${i+1} / ${slides.length} · ${who}</small><h2>${subject}</h2><p>${body}</p><div class="row">${i?'<button class="btn" id="prev">← Back</button>':''}<button class="btn primary" id="next">${i+1<slides.length?'Next →':'Return to program'}</button></div></div>`
+ if(i)$('#prev').onclick=()=>slide(i-1)
+ $('#next').onclick=()=>i+1<slides.length?slide(i+1):changeFilm()
+}
+function sit(from=0,chapter=null){
+ close();release()
+ returnTo=[pos.x,pos.z,yaw,pitch]
+ watching=true;hud.hidden=true;$('#theater').hidden=false
+ audio.mix(0)
+ const pose=seatPose(room,seat)
+ pos.set(pose.x,1.24,pose.z);yaw=pose.yaw;pitch=0;resize()
+ const f=films[film]
+ const describe=label=>$('#bar span').textContent='Row '+ 'ABCDE'[seat]+'  /  '+label
+ describe(f.name)
+ const start=Math.floor(from||f.start||0)
+ const url=f.url||'https://www.youtube.com/watch?v='+f.id
+ $('#bar a').href=f.stream&&from?url+'?start='+start:f.id&&from?url+'&t='+start+'s':url
+ if(f.stream){
+ stopStream=archiveScreen($('#projection'),f,from,chapter,describe)
+ }else if(f.id){
+ $('#projection').innerHTML=`<iframe title="${f.name}" src="https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&playsinline=1&rel=0${start?'&start='+start:''}${f.end?'&end='+f.end:''}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+ }else slide(0)
+}
+function stand(){
+ stopStream?.();stopStream=null
+ $('#projection').replaceChildren()
+ watching=false;hud.hidden=false;$('#theater').hidden=true
+ visit(returnTo);resize()
+}
+function changeFilm(){stand();program()}
+$('#leave').onclick=stand;$('#program').onclick=changeFilm
+$('#sound').onclick=()=>{
+ ambient=!ambient
+ if(ambient){audio.unlock();tv.activate()}
+ else{audio.mix(0);tv.update(false,false)}
+ const el=$('#sound')
+ el.title=ambient?'Mute sound (V)':'Enable sound (V)'
+ el.setAttribute('aria-pressed',String(ambient))
+ el.setAttribute('aria-label',el.title)
+ el.innerHTML='<i data-lucide="'+(ambient?'volume-2':'volume-x')+'"></i>';icons()
+}
+function fullscreen(){
+ if(document.fullscreenElement)document.exitFullscreen()
+ else document.documentElement.requestFullscreen?.().catch(()=>{})
+}
+$('#full').onclick=fullscreen
+let drag=null,thumb=null
+const turn=(x,y,s)=>{
+ yaw-=x*s;pitch=T.MathUtils.clamp(pitch-y*s,-1.36,1.36)
+}
+function lookTip(message){
+ const el=$('#lockTip')
+ clearTimeout(tipTimer)
+ el.textContent=message
+ el.hidden=false
+ tipTimer=setTimeout(()=>el.hidden=true,2300)
+}
+function unavailable(){
+ if(!pendingLock||locked()||watching||dialog.open)return
+ pendingLock=false
+ // A browser or embedding frame can disallow native pointer lock. Use
+ // button-free movement inside the viewport, still released with Escape.
+ fallbackLook=true
+ hud.classList.add('captured','walking')
+ lookTip('Mouse lock unavailable here. Move to look. Press ESC to stop.')
+}
+canvas.onpointerdown=e=>{
+ if(e.button!==0||watching||dialog.open||drag)return
+ tv.activate()
+ if(e.pointerType==='mouse'){
+   if(quiet){interfaceMode(false);return}
+   if(locked()||fallbackLook||pendingLock)return
+   canvas.focus({preventScroll:true})
+   pendingLock=true
+   if(!canvas.requestPointerLock){unavailable();return}
+   // Request capture on press, before release or any mouse movement.
+   try{canvas.requestPointerLock()?.catch(unavailable)}catch{unavailable()}
+   return
+ }
+ $('#swipe').hidden=true
+ drag={x:e.clientX,y:e.clientY,id:e.pointerId,travel:0}
+ canvas.setPointerCapture(e.pointerId)
+}
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ drag.travel+=Math.abs(dx)+Math.abs(dy)
+ turn(dx,dy,.005)
+ drag.x=e.clientX;drag.y=e.clientY
+}
+canvas.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ if(drag.travel<6&&quiet)interfaceMode(false)
+ drag=null
+}
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+document.addEventListener('mousemove',e=>{
+ if((locked()||fallbackLook)&&!watching&&!dialog.open)turn(e.movementX,e.movementY,.00215)
+})
+document.addEventListener('pointerlockchange',()=>{
+ if(locked()){
+   if(!pendingLock||watching||dialog.open){document.exitPointerLock();return}
+   pendingLock=false
+   fallbackLook=false
+   hud.classList.add('captured','walking')
+   lookTip('Press ESC to exit mouse lock')
+ }else{
+   resetLook()
+   keys.clear()
+ }
+})
+document.addEventListener('pointerlockerror',unavailable)
+stick.onpointerdown=e=>{
+ if(thumb!==null)return
+ tv.activate();thumb=e.pointerId;stick.setPointerCapture(thumb);stick.onpointermove(e)
+}
+stick.onpointermove=e=>{
+ if(thumb!==e.pointerId)return
+ const r=stick.getBoundingClientRect(),radius=r.width*.33
+ const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2
+ const scale=Math.max(radius,Math.hypot(dx,dy))
+ joy.x=dx/scale;joy.y=dy/scale
+ stick.firstElementChild.style.transform='translate('+joy.x*radius+'px,'+joy.y*radius+'px)'
+}
+stick.onlostpointercapture=()=>{thumb=null;joy.x=joy.y=0;stick.firstElementChild.style.transform=''}
+window.addEventListener('blur',release)
+window.addEventListener('keydown',e=>{
+ if(e.code==='Escape'&&(locked()||fallbackLook||pendingLock)){
+   release()
+   return
+ }
+ if($('#viewer').open)return
+ if(dialog.open){
+   if(!e.repeat&&((e.code==='KeyM'&&dialog.className==='map')||(e.code==='KeyE'&&dialog.className==='exhibit')))close()
+   return
+ }
+ if(watching){if(e.code==='Escape'&&!document.fullscreenElement)stand();return}
+ if(e.metaKey||e.altKey||e.ctrlKey||e.repeat)return
+ if(e.code==='KeyI'){interfaceMode(!quiet);return}
+ if(quiet&&e.code==='Escape')interfaceMode(false)
+ keys.add(e.code)
+ if(e.code==='KeyM')openMap()
+ if(e.code==='KeyH')help()
+ if(e.code==='KeyF')fullscreen()
+ if(e.code==='KeyE')inspect()
+ if(e.code==='KeyV')$('#sound').click()
+ if(e.code.startsWith('Arrow')||/^Key[WASD]$/.test(e.code))tv.activate()
+})
+window.addEventListener('keyup',e=>keys.delete(e.code))
+const down=(...codes)=>Number(codes.some(c=>keys.has(c)))
+function walk(dt){
+ yaw+=dt*1.88*(down('ArrowLeft')-down('ArrowRight'))
+ const x=down('KeyD')-down('KeyA')+joy.x,z=down('KeyS','ArrowDown')-down('KeyW','ArrowUp')+joy.y
+ if(!x&&!z)return
+ hud.classList.add('walking')
+ const d=dt*(down('ShiftLeft','ShiftRight')?fastSpeed:walkSpeed)/Math.max(1,Math.hypot(x,z))
+ const dx=d*(Math.cos(yaw)*x+Math.sin(yaw)*z),dz=d*(Math.cos(yaw)*z-Math.sin(yaw)*x)
+ if(clear(pos.x+dx,pos.z,obstacles))pos.x+=dx
+ if(clear(pos.x,pos.z+dz,obstacles))pos.z+=dz
+}
+let prev=performance.now(),lastMap=''
+function frame(now){
+ const dt=Math.min(.065,(now-prev)/1000);prev=now
+ if(watching&&!redraw)return
+ redraw=false
+ if(!watching&&!dialog.open){
+ walk(dt)
+ const mapKey=[pos.x,pos.z,yaw].join(',')
+ if(lastMap!==mapKey){
+ drawMini(mini,pos.x,pos.z,yaw)
+ $('#mini b').textContent=zone(pos.x,pos.z)
+ lastMap=mapKey
+ const next=nearest(targets,pos,yaw)
+ if(current!==next){
+ current=next;$('#action').hidden=!current
+ if(current)$('#action span').textContent=['stage','press'].includes(current.key)?'Take a seat':current.displayTitle||current.title
+ }
+ }
+ }
+ camera.rotation.set(pitch,yaw,0,'YXZ')
+ camera.updateMatrixWorld()
+ if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now)}
+ const gain=tv.update(ambient&&!dialog.open,watching||document.hidden)
+ audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',gain))
+ renderer.render(scene,camera)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tv.update(false,true)})
+frame(prev)
+$('#load').hidden=true
+renderer.setAnimationLoop(frame)

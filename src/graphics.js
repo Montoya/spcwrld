@@ -1,0 +1,86 @@
+import {paint,white,ink,sign} from './art.js'
+
+// Scans of PRINTED signs and catalogue listings. See scripts/graphics.json
+// for page, rotation and crop. Never used to generate gameplay imagery.
+const sheets=new Map()
+function sheet(name){
+ if(!sheets.has(name)){
+   const photo=new Image()
+   photo.src=(import.meta.env?.BASE_URL||'./')+'signs/'+name+'.jpg'
+   sheets.set(name,photo)
+ }
+ return sheets.get(name)
+}
+// Fractional insets on the extracted page detail.
+const parts={
+ 'n64-word':['n64',.033,0,.945,.211],
+ 'konami-word':['konami',.067,.765,.869,.168],
+ 'acclaim-word':['acclaim',0,0,1,.689],
+ 'turok-word':['turok',0,.086,1,.902],
+ 'imagineer-mark':['imagineer',0,0,.167,.682]
+}
+
+function mountTurok(c,photo,w,h){
+ // The full 1996 ad is printed on black. Mat the lettering onto the white
+ // suspended sign, leaving the small line above the title off the cube.
+ c.save()
+ c.scale(w/344,h/141)
+ c.beginPath()
+ const trim=[[3,53],[43,14],[129,14],[120,23],[133,17],[174,21],[206,17],
+ [206,23],[222,15],[242,10],[265,17],[282,29],[313,19],[341,0],[341,54],
+ [335,61],[341,63],[341,137],[307,111],[279,113],[273,101],[253,114],
+ [227,116],[208,106],[207,120],[178,106],[173,104],[170,106],[85,106],[83,114],[44,137],[44,53]]
+ for(const [x,y] of trim)c.lineTo(x,y)
+ c.closePath()
+ c.clip()
+ c.drawImage(photo,0,0,344,141)
+ c.restore()
+ // The printed subtitle is white reversed out of black stock.
+ c.save()
+ c.filter='invert(1)'
+ c.drawImage(photo,photo.width*82/344,photo.height*120/141,photo.width*227/344,photo.height*16/141,
+  w*82/344,h*120/141,w*227/344,h*16/141)
+ c.restore()
+}
+
+// Retain the proportions of the printed piece even on a long fascia.
+export function printed(key,aspect,paper=white){
+ const [source,x,y,sw,sh]=parts[key]||[key,0,0,1,1]
+ const width=Math.round(Math.min(1344,Math.max(384,aspect*320)))
+ const height=Math.round(width/aspect)
+ const cacheKey='print:'+key+':'+aspect+':'+paper
+ const mat=paint(cacheKey,width,height,c=>{
+   c.fillStyle=paper
+   c.fillRect(0,0,width,height)
+ })
+ if(mat.name||typeof Image==='undefined')return mat
+ mat.name=cacheKey
+ const photo=sheet(source)
+ const draw=()=>{
+   const ctx=mat.map.image.getContext('2d')
+   const w=sw*photo.width,h=sh*photo.height
+   const factor=Math.min(width/w,height/h)
+   ctx.save()
+   ctx.translate((width-factor*w)/2,(height-factor*h)/2)
+   ctx.imageSmoothingQuality='high'
+   if(key==='turok')mountTurok(ctx,photo,factor*w,factor*h)
+   else ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
+   ctx.restore()
+   mat.map.needsUpdate=true
+ }
+ if(photo.complete&&photo.naturalWidth)draw()
+ else photo.addEventListener('load',draw,{once:true})
+ return mat
+}
+
+export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
+const headers={4:'imagineer',11:'capcom',25:'kemco'}
+export function header(id,name,color,ratio){
+ if(headers[id])return printed(headers[id],ratio)
+ return sign(name.toUpperCase(),white,color,ratio,true)
+}
+const titles={kart:'kart',baseball:'baseball',soccer:'perfect'}
+export function railCard(key,title){
+ if(titles[key])return printed(titles[key],1.72,key==='soccer'?'#111014':white)
+ return sign(title,white,ink,2.6,true)
+}

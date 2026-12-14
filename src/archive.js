@@ -1,0 +1,119 @@
+import reels from './reels.json' with {type:'json'}
+const root='https://web.archive.org/web/19961222150158/http://www.nintendo.com/newsroom/features/show/'
+export const tvURL='https://archive.org/details/game-catalogue-2-1996-12-11'
+export const guide='https://archive.org/details/nintendo-64-96-images'
+export const sources={
+  m96:['MOTHER Forever · N64 1996 promotional film',reels.mother.url],
+  z96:['Zelda 64 · Hard4Games transfer, November 1996',reels.zelda.url],
+  retro:['Retro Gamer · issue 224, retrospective','https://www.gamesradar.com/how-the-n64-confidently-signposted-our-way-into-the-3d-future/'],
+  joypad:['Joypad · January 1997, pp. 24–25','https://www.abandonware-magazines.org/affiche_mag.php?mag=84&num=1826&album=oui'],
+  plus:['Consoles+ · January 1997, pp. 34–49','https://www.abandonware-magazines.org/affiche_mag.php?mag=51&num=6971&album=oui'],
+  edge:['Edge · January 1997, show report','https://archive.org/details/edge-1997-01/page/n5/mode/2up'],
+  nms:['Nintendo Magazine System · UK, February 1997','https://archive.org/details/nintendo-magazine-system-53-february-1997-uk/page/n43/mode/2up'],
+  vg:['Video Games · January 1997, pp. 28–30','https://archive.org/details/Video_Games_1997-01_Magna_Media_DE/page/n28/mode/2up'],
+  vg2:['Video Games · February 1997, pp. 6–13','https://archive.org/details/Video_Games_1997-02_Magna_Media_DE/page/n6/mode/2up'],
+  fg:['Fun Generation · January 1997, pp. 26–31','https://archive.org/details/fun-generation-1997-01/page/n25/mode/2up'],
+  advance:['Famimaga 64 · advance map and catalogue, p. 7','https://archive.org/details/famimaga-64-issue-11-november-29th-1996/page/n6/mode/1up'],
+  fam:['Famimaga 64 · 13 December 1996, show report','https://archive.org/details/famimaga-64-issue-12-december-13th-1996-600dpi-ozidual/page/n8/mode/2up'],
+  tv:['Game Catalogue II · 11 December 1996',tvURL],
+  seta:['SETA · Rev Limit contest, guide p. 41',guide+'/page/n21/mode/1up'],
+  konami:['Konami · guide advertisement',guide+'/page/n3/mode/1up'],
+  club:['Club Nintendo México · February 1997, show report','https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n10/mode/1up'],
+  guide:['Official guidebook · map and catalogue',guide+'/page/n7/mode/1up'],
+  acclaim:['Acclaim · 1996 guide foldout',guide+'/page/n9/mode/1up'],
+  games:['Official guidebook · Nintendo zones',guide+'/page/n11/mode/1up'],
+  report:['Dan Owsen · Nintendo of America show report',root+'show.html'],
+  photos:['Nintendo of America · photo tour',root+'pics.html'],
+  panel:['Famimaga 64 · panel summary in translation',root+'panel.html'],
+  trade:['Game Machine · January 1997, p. 11','https://onitama.tv/gamemachine/pdf/19970101p.pdf#page=6'],
+  egm:['Electronic Gaming Monthly · January 1997, pp. 116–130','https://www.nintendo64ever.com/fichiers/dossiers/Nintendo64EVER-Articles_Magazines-Shoshinkai.pdf'],
+  controller:['Nintendo of America · giant controller over the 64DD',root+'image4.jpg'],
+  console:['Nintendo of America · drive and disk case',root+'image2.jpg'],
+  stations:['Nintendo of America · Mario Kart pedestals',root+'10.jpg'],
+  floorFilm:['MPEG Special vol. 4 · show floor, 3:45','https://www.youtube.com/watch?v=d9mg4KpzcpM&t=225s'],
+  clips:['Nintendo of America · original clip index',root+'avi.html'],
+}
+export const photoLink=id=>root+id+'.jpg'
+
+export const panelFilm=4, floorFilm=5, tvFilm=6, shopFilm=7
+// Chapter markers supplied by the archivist of this in-store cassette.
+export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337}
+export const shopURL='https://www.youtube.com/watch?v=NIsdzP9VHsA'
+export const films=[
+  {name:'New Software ’96–’97',type:'Internet Archive',duration:'14:19',url:'https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996',stream:'https://archive.org/download/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996/Nintendo%2064%20%2796%20~%20%2797%20Shinsaku%20Software%20Intro%20Video%20%5BVHS%20%201996%5D.ia.mp4',desc:'A preserved Japanese VHS preview. The archivist suggests it was made for the press after the show.'},
+  {name:'Nintendo 64 showreel',type:'YouTube',duration:'09:15',id:'64ocx_x6b6w',desc:'A compilation of early Nintendo 64 footage circulated as the Shoshinkai showreel.'},
+  {name:'GamesMaster report',type:'YouTube',duration:'02:33',id:'D0A2_bmQFeg',desc:'British television coverage of the new games, including racing, sports and adventure previews.'},
+  {name:'The opening panel',type:'Reading',duration:'6 slides',url:root+'panel.html',desc:'Notes on the first half of the 90-minute discussion, adapted from Nintendo’s translation of Famimaga 64. The video excerpt covers only part of the panel.'},
+  {name:'Miyamoto and the 64DD',type:'YouTube',duration:'03:38',id:'1ZXA2pzrLlo',desc:'Part of the opening discussion. Shigeru Miyamoto talks through demonstrations on the stage screen. At 2:38 the camera cuts to the giant controller, 64DD hardware and prototype vibration accessory.'},
+  {name:'On the show floor',type:'YouTube',duration:'01:03',id:'d9mg4KpzcpM',start:225,end:288,url:sources.floorFilm[1],desc:'The MPEG Special vol. 4 recording, presented by Hard4Games. Look for the stacked drive units at 3:51 and SETA’s display at 4:09. This segment ends before the promo reel.'},
+  {name:'Game Catalogue II',type:'Internet Archive',duration:'25:00',url:tvURL,stream:'https://archive.org/download/game-catalogue-2-1996-12-11/'+encodeURIComponent('ゲームカタログ２　1996年12月11日-cpTLXvHT8rE.mp4'),desc:'A Japanese TV crew visits on 24 November. The floor reports start at 1:30, 6:02 and 10:25. Look for the Mario Kart pedestals, SETA’s time trial, then the video, Super Famicom and Game Boy rows. This episode also includes unrelated studio segments.',start:90},
+  {name:'Super Famicom · Autumn/Winter ’96',type:'YouTube',duration:'4 chapters',id:'NIsdzP9VHsA',url:shopURL,desc:'A Japanese shop tape preserved by wadelyjp. Super Donkey Kong 3 starts at 0:37, Dragon Quest III at 2:18, Momotaro Dentetsu Happy at 3:58 and Shining Scorpion at 5:37. All four titles were in the exhibition guide. Use of this particular tape at the show is unconfirmed.'}
+]
+export const slides=[
+  ['22 November 1996','How would the Nintendo 64 change games?','After a promotional tape, moderator Hisakazu Hirabayashi put the question to five people building the system and its software. The conversation lasted about 90 minutes.'],
+  ['Genyo Takeda  /  Nintendo','Changing the controls','Takeda explained how the slot in the controller could do more than store saved games. An accessory could change how a game felt. He offered the vibration prototype as one example.'],
+  ['Shigeru Miyamoto  /  Nintendo','A factory in the living room','Miyamoto imagined a console as a factory. A manufacturer needs new tools to make a new toy. A console can turn the same cartridge shape into an entirely different world.'],
+  ['Katsuya Nagae  /  Konami','The sound of a soccer match','For Konami’s soccer game, the team captured 270 motions and recorded 500 commentary calls. Nagae credited fast cartridge access with getting the right movement and voice into a live match.'],
+  ['Satoshi Iwata  /  HAL Laboratory','Room to grow','Iwata explained how the machine could read large amounts of data as the game ran. More memory could be added later. At the show, the disk drive offered a glimpse of that expandable future.'],
+  ['Jun Fujimoto  /  SETA','When software becomes hardware','SETA put a modem in a cartridge. Fujimoto saw the boundary between software and hardware dissolving, and described experiments with new forms of input. Find SETA at booth 01 by the north entrance.']
+]
+// [name, left, right, front, direction, guide highlight, catalogue annotation, screen theme]
+// Coordinates traced on the 1750px-wide guidebook foldout. North is right.
+const exhibitors=[
+ ['SETA',1444,1553,645,1,'Morita Shogi 64','SETA advertised Rev Limit time trials at 11 a.m. and 1 p.m. Tickets were handed out 30 minutes before each race. Dan Owsen tried two tracks. Nearby, Morita Shogi 64 used a modem built into a cartridge.','board'],
+ ['Konami',1337,1436,645,1,'J.League Perfect Striker','Konami’s Katsuya Nagae described recording 500 commentary calls. The soccer game was one of the hits singled out by Nintendo’s Dan Owsen.','field'],
+ ['Tomy',1274,1330,645,1,'Macross','The catalogue marks Tomy’s N64 project as a video exhibit. Its other listing, a horse racing title, was for Game Boy.','sky'],
+ ['Imagineer',1025,1216,645,1,'Pro Yakyuu King','Nintendo’s photographs show a baseball diamond spread across a wall of four monitors. Owsen especially liked the camera cuts on close plays.','field'],
+ ['Victor',1048,1158,512,-1,'Mission: Impossible','The catalogue paired this N64 video preview with a Super Famicom fishing game. Look for the green video designation in the guide.','city'],
+ ['Banpresto',1166,1216,512,-1,'Dragon Knight 4','This Super Famicom title shared the catalogue with a new N64 project, Super Robot Spirits. Its listing has a “Now Printing” placeholder, so there is no reconstruction of that screen here.','sky'],
+ ['Human',1274,1384,512,-1,'Human Grand Prix','The guide’s picture was still pending. The image on this monitor comes from Electronic Gaming Monthly’s account of the show. Owsen struggled until he tried slowing down by shifting gears. He compared the controls to the gear selectors on a Formula One steering wheel.','road'],
+ ['Jaleco',1392,1447,512,-1,'Tetris Plus','The handheld puzzle game shared a catalogue spread with N64 releases. The event covered three generations of Nintendo hardware.','gb'],
+ ['Acclaim Japan',1454,1553,512,-1,'Turok','Acclaim advertised a jungle booth with eight playable units, a 60-inch monitor and three daily events. Dan Owsen tried the game and wrote about adjusting to its sensitive controls. A French photograph shows the suspended cube. Edge photographed the white sloping kiosks. Their order is estimated.','city'],
+ ['Koei',1537,1576,474,1,'Mahjong 64','The guide marks this provisional mahjong title for a video presentation. Famimaga 64 printed screenshots in December. Club Nintendo México’s reporters said they could not find the display.','board'],
+ ['Capcom',1480,1529,474,1,'Street Fighter Zero 2','The EGM team reported that Capcom was showing Super Famicom games here. The guide also lists Pinocchio.','city'],
+ ['Hudson',1398,1473,474,1,'Super Bomberman 5','The British press photographed Dual Heroes in use, though the guide lists it as a video. Club Nintendo México could not find Power League 64. The guide lists a soccer video here too.','board'],
+ ['Bottom Up',1335,1390,474,1,'64 Ōzumō','The guide lists this provisional title as a video. German and British magazines covered it, though Club Nintendo México’s reporters could not find it.','field'],
+ ['GameBank',1274,1327,474,1,'Hexen','Owsen was disappointed by the frame rate of this early port from PC, but he singled out its split-screen multiplayer mode.','city'],
+ ['Sammy',1160,1216,474,1,'Jissen Pachi-Slot Hisshōhō! Twin','Alongside its Super Famicom software, Sammy had a dedicated controller in the guide’s peripheral section.','board'],
+ ['Compile',991,1152,474,1,'Pocket Puyo Puyo Tsū','One of the widest publisher plots on the map belonged to Compile. The catalogue highlights a pocket-sized puzzle game.','gb'],
+ ['Epoch',991,1043,345,-1,'Doraemon','Dan Owsen tried an early 3D platform game here. His report questioned the camera, a new design problem in the move to 3D.','city'],
+ ['Coconuts Japan',1050,1136,345,-1,'Pachio-kun Game Gallery','The catalogue’s handheld collection sits beside a Super Famicom entry from this publisher.','gb'],
+ ['Bandai',1144,1216,345,-1,'Detective Conan','Bandai’s page focused on licensed Game Boy titles. The printed guide marked the detective adventure with a provisional name.','gb'],
+ ['Japan System Supply',1274,1334,345,-1,'Chameleon Twist','Two N64 projects, Chameleon Twist and Cavalry Battle 3000, appeared next to each other in the guide.','city'],
+ ['Enix',1342,1426,345,-1,'Wonder Project J2','Owsen described an unusual way to play. You influenced the central character’s decisions instead of steering her directly.','city'],
+ ['Athena',1433,1492,345,-1,'Pro Mahjong Kiwame 64','Famimaga 64 listed a video preview of Athena’s mahjong game. Club Nintendo México’s reporters could not locate it in the hall. This station follows the advance listing.','board'],
+ ['Video System',1499,1576,345,-1,'3D Shooting','The guide used a provisional title. Owsen called the project Sonicwings Assault in his report and described it as a video-only preview.','sky'],
+ ['ASCII',1406,1494,306,1,'Mini 4WD Shining Scorpion','ASCII’s Super Famicom miniature racers also appear in the Symbolic Zone listing. Its AV selector is pictured in the peripheral guide.','road'],
+ ['Kemco',1294,1399,306,1,'Blade & Barrel','Owsen reports that visitors could play on the first day. On the following two days the game appeared only on video. Look for the split-screen view on the CRT.','sky'],
+ ['J-Wing',1070,1143,306,1,'Mini 4 Boy','A full-page guidebook advertisement promoted this Game Boy racing game with exploded diagrams of miniature cars.','gb'],
+ ['Culture Brain',991,1063,306,1,'Nintama Rantarō 3','The guide paired Super Famicom releases with two portable games from this publisher. Look near the top left of the publisher grid.','city']
+]
+export const booths=exhibitors.map(([name,l,r,f,dir,title,text,theme],i)=>({
+  name,id:i+1,x:(l+r)/20-107,w:(r-l)/10,z:f/10-65,dir,title,text,theme,
+  refs:['guide', ...(i===6?['egm']:i===8?['acclaim','edge','plus']:i===0?['seta','tv','report']:i===1?['konami','tv']:[]), ...([1,2].includes(i+1)?['panel',...(i===0?['floorFilm']:[])]:[4,25].includes(i+1)?['photos','report']:[11].includes(i+1)?['egm']:[5,7,9,12,14,17,21,23,25].includes(i+1)?['report']:[])]
+}))
+export const games={
+ kart:['Mario Kart 64','マリオカート64','road','At peak times the wait approached an hour. Four players could race on a single television. Nintendo’s photos show separate controller stands in front of the CRTs and a tournament on the big screen.',['stations','photos','report']],
+ star:['Star Fox 64','スターフォックス64','sky','The prototype “Jolting Pack” let players feel a collision or a boost through the controller. Owsen estimated the game was only halfway finished, yet the four-player mode already worked.',['report','egm']],
+ blast:['Blast Corps','ブラストドーザー','city','The Japanese guide calls Rare’s game Blast Dozer. Along with Mario Kart and Star Fox, this was one of the three new Nintendo games EGM reported playing here.',['games','egm']],
+ baseball:['Pro Yakyuu King','超空間ナイター','field','The official guide lists this Imagineer baseball game in the Nintendo 64 Zone. Compare the publisher’s own four-monitor installation at booth 04.',['games','photos']],
+ soccer:['Perfect Striker','実況Jリーグ','field','Konami’s soccer players drew on motion capture. The team had to deliver animation and commentary quickly enough to keep up with the match.',['games','panel']],
+ wonder:['Wonder Project J2','ワンダープロジェクトJ2','city','The guide put this Enix adventure in the same zone as three sports games. Its indirect controls made a distinctive contrast with the racing and flight stations.',['games','report']],
+ golf:['St Andrews','栄光のセントアンドリュース','field','SETA brought the Scottish links to this hall. A separate publisher stand near the north gate showed how far the company hoped to extend cartridge technology.',['games','panel']],
+ bass:['Bass Fishing No. 1','糸井重里のバス釣りNo.1','sfc','The show guide listed this fishing simulation among eight Super Famicom titles. The overhead map, lure, hooked fish and catch record come from the official guide, Famimaga 64 and Club Nintendo México. The TV report below shows the display as the camera crew saw it.',['guide','fam','club','tv']],
+ sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['games']],
+ gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['games']],
+ rumble:['Prototype vibration pack','振動パック','hardware','An early vibration accessory fitted into the expansion socket behind the controller. Visitors could feel it in Star Fox 64 and Blast Dozer. Nintendo of America called it the Jolting Pack. The display here is based on the close-up at 2:55 in the panel film. Its position beside the drive is approximate.',['report','panel','floorFilm']],
+ dd:['64DD demonstration','体験コーナー','cube','Staff took digital photographs and mapped them onto a rotating cube. The screen shows a still of the four-part display photographed by Club Nintendo México. At other times, it showed a diagram of the system. Try the effect with a photo of your own.',['report','controller','console','floorFilm','edge','club','egm','trade','retro']],
+ reel:['Video previews','ビデオ出展','sky','The label above the CRT in the TV report reads “Video playing.” This selection brings together clips from Nintendo’s 1996 preview material. Some titles, including Zelda 64, were only shown on video. Others also had playable demos in the hall.',['clips','report']]
+}
+export function feature(key){
+ const [title,jp,theme,text,refs]=games[key]
+ return {key,title,jp,theme,text,refs}
+}
+
+// [title, source in, source out, transfer]. Excerpt bounds and sampled
+// frame timecodes are maintained with them in the source manifest.
+export const chapters=Object.fromEntries(Object.entries(reels).map(
+  ([name,entry])=>[name,[entry.title,entry.from,entry.to,entry.source==='tv'||entry.reportStart?1:0]]
+))
