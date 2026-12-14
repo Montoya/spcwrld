@@ -27,7 +27,9 @@ npm run deploy   # Manually trigger Pages deployment of GitHub's main branch
 
 The manual deploy command requires the GitHub CLI (`gh`) and `gh auth login`. Commit and push the workflow and project files to `main` first. It rebuilds the pushed code on GitHub; local uncommitted or unpushed changes are not included. You can also trigger the workflow from the repository's Actions tab.
 
-The site will be available at https://montoya.github.io/spcwrld/ after a successful deployment. The build uses relative asset paths so it can run under the repository's `/spcwrld/` path.
+The production site is https://spaceworld.homerow.club/. In **Settings → Pages**, keep **Custom domain** set to `spaceworld.homerow.club` and enable **Enforce HTTPS**. The DNS CNAME for `spaceworld` points to `montoya.github.io` (without a repository path).
+
+The build uses `/` as its asset base because the site is served at the custom domain's root. The Actions workflow deploys using the repository's Pages domain setting and reports the resulting URL automatically. A repository `CNAME` file is not required for Actions deployments.
 
 ## Visit
 

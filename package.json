@@ -5,7 +5,7 @@
   "scripts": {
     "test": "node --test",
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build --base=./ --target es2022",
+    "build": "vite build --base=/ --target es2022",
     "preview": "vite preview",
     "deploy": "gh workflow run deploy.yml --ref main",
     "smoke": "node scripts/smoke.mjs"
@@ -21,7 +21,7 @@
   "bugs": {
     "url": "https://github.com/Montoya/spcwrld/issues"
   },
-  "homepage": "https://github.com/Montoya/spcwrld#readme",
+  "homepage": "https://spaceworld.homerow.club/",
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
