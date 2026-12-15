@@ -3,6 +3,7 @@
 // FFMPEG=/path/to/ffmpeg node scripts/mobile-media.mjs [reel names...]
 import {execFileSync} from 'node:child_process'
 import {copyFileSync,mkdirSync,statSync} from 'node:fs'
+import {mobileSheet} from './samples.mjs'
 import reels from '../src/reels.json' with {type:'json'}
 
 const run=(...args)=>execFileSync(process.env.FFMPEG||'ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-y',...args])
@@ -12,9 +13,7 @@ for(const [name,reel] of Object.entries(reels)){
  if(selected.length&&!selected.includes(name))continue
  const original='public/demos/'+name+'.mp4'
  const dest='public/demos/mobile/'+name+'.mp4'
- const sheet='public/reels/mobile/'+name+'.jpg'
- // Each 224 x 168 source cell becomes exactly 96 x 72. Keep the 8-column layout.
- run('-i','public/reels/'+name+'.jpg','-vf','scale=768:-1:flags=area','-q:v','5','-frames:v','1',sheet)
+ const sheet=mobileSheet(name)
  const maximum=name==='zelda'?448:352
  const rate=name==='zelda'?'640k':'400k'
  // Preserve the source timing and avoid 60 Hz texture uploads on phones.

@@ -18,6 +18,24 @@ import scans from '../scripts/scans.json' with {type:'json'}
 import photos from '../scripts/photographs.json' with {type:'json'}
 const bytes=path=>readFileSync('public/'+path)
 const sha=path=>createHash('sha256').update(bytes(path)).digest('hex')
+test('link previews use the published entrance image at its actual size',()=>{
+ const {homepage}=JSON.parse(readFileSync('package.json','utf8'))
+ const html=readFileSync('index.html','utf8')
+ const meta=Object.fromEntries([...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)"/g)].map(m=>[m[1],m[2]]))
+ assert.ok(html.includes('<link rel="canonical" href="'+homepage+'">'))
+ assert.equal(meta['og:url'],homepage)
+ assert.equal(meta['twitter:card'],'summary_large_image')
+ assert.equal(meta['og:image'],new URL('space-world-96.jpg',homepage).href)
+ assert.equal(meta['twitter:image'],meta['og:image'])
+ assert.ok(meta['og:image:alt']&&meta['og:image:alt']===meta['twitter:image:alt'])
+ const photo=bytes('space-world-96.jpg')
+ assert.equal(photo.readUInt16BE(0),0xffd8)
+ const frame=photo.indexOf(Buffer.from([0xff,0xc0]))
+ assert.ok(frame>0,'expected a baseline JPEG from the entrance capture')
+ const size=[photo.readUInt16BE(frame+7),photo.readUInt16BE(frame+5)]
+ assert.deepEqual(size,[1200,630])
+ assert.deepEqual(size,[Number(meta['og:image:width']),Number(meta['og:image:height'])])
+})
 test('every documentary image is available and all starting pictures are distinct',()=>{
  const primary=new Set(allStills)
  assert.equal(primary.size,allStills.length)

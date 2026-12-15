@@ -4,6 +4,7 @@
 // Virtual Gaming Library cuts stop 0.2 s before the next cover change.
 // Their galleries include a complete frame to identify the cartridge.
 import {execFileSync} from 'node:child_process'
+import {sampleClip} from './samples.mjs'
 import reels from '../src/reels.json' with {type:'json'}
 
 const run=(...args)=>execFileSync(process.env.FFMPEG||'ffmpeg',['-v','error','-y','-nostdin',...args.map(String)])
@@ -12,7 +13,7 @@ if(!['vgl','tetris','vgl-sfc'].includes(input))throw Error('Expected vgl, vgl-sf
 for(const [key,r] of Object.entries(reels)){
  if(r.input!==input || (process.argv[4] && key!==process.argv[4]))continue
  const file=process.argv[2]||r.filename
- const [a,b]=r.excerpt,[x,y,w,h]=r.matte,[[start,count]]=r.runs
+ const [a,b]=r.excerpt,[x,y,w,h]=r.matte
  const clip='public/demos/'+key+'.mp4'
  // Preserve the 160:144 LCD aspect on a 4:3 television. For the native
  // lossless recording an integer scale keeps each Game Boy pixel sharp.
@@ -25,9 +26,7 @@ for(const [key,r] of Object.entries(reels)){
    // This compilation measures −31 LUFS in mono. Leave 4 dB of peak headroom.
    '-af',(input==='vgl-sfc'?'volume=10dB,':'')+'afade=t=in:d=0.04,afade=t=out:st='+(b-a-.045).toFixed(3)+':d=0.04',
    '-c:a','aac','-ac','1',...(input==='tetris'?['-ar','44100']:[]),'-b:a','80k',clip)
- run('-ss',(start-a).toFixed(3),'-i',clip,'-vf',
-   'fps='+r.fps+',trim=end_frame='+count+',scale=224:168:flags=lanczos,tile=8x'+Math.ceil(count/8),
-   '-frames:v',1,'-q:v',3,'public/reels/'+key+'.jpg')
+ const count=sampleClip(key)
  if(input.startsWith('vgl'))run('-ss',a+6,'-i',file,'-frames:v',1,'-q:v',2,'public/references/vgl-'+key+'.jpg')
  console.log(key,a,b,count)
 }

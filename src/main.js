@@ -265,8 +265,9 @@ function inspect(){
      detail+='<p class="note">On request, this CRT plays '+link(watchURL(retail),retail.author+'’s recording')+' of the Japanese Game Boy release on YouTube. Choose 1996 stills to return to the printed images.</p>'
    }
    if(shopTime){
-     actions+='<button class="btn primary" id="shop-tape">Watch shop tape on this CRT · '+stamp(shopTime)+'</button>'
-     detail+='<p class="note">The '+link(shopURL+'&t='+shopTime+'s','autumn/winter 1996 shop tape')+' shows this game in a four-title program. Open the YouTube chapter above or see the '+link(sources.shopMirror[1],'Niconico transfer')+'. If playback stalls, choose '+(source?'Local clip':'1996 stills')+' below the player. The show’s exact edit is unknown.</p>'
+     actions+='<button class="btn primary" id="shop-tape">Shop tape on CRT · '+stamp(shopTime)+'</button>'+
+       '<button class="btn" id="shop-full" aria-label="Play the full shop tape from the beginning on this CRT">Full tape</button>'
+     detail+='<p class="note">This game appears at '+stamp(shopTime)+' in a four-game '+link(shopURL+'&t='+shopTime+'s','shop tape from 1996')+'. If the YouTube chapter stalls, try Full tape or choose '+(source?'Local clip':'1996 stills')+' below the player. There’s also a '+link(sources.shopMirror[1],'Niconico transfer')+'. The show’s exact edit is unknown.</p>'
    }
    if(pages)detail+='<div class="paper-links">'+pages+'</div>'
  }
@@ -286,9 +287,11 @@ function inspect(){
    else sit(episode,stadiumExcerpt(t))
  }
  if(retail)$('#retail-tape').onclick=()=>sit(0,null,screens.find(s=>s.id===t.still),retail)
- if($('#shop-tape'))$('#shop-tape').onclick=()=>{
-   room='stage';film=shopFilm
-   sit(shopTime,null,screens.find(s=>s.id===t.still),{...films[shopFilm],name:headline+' · 1996 shop tape',end:shopEnds[gameID]})
+ if($('#shop-tape')){
+   const screen=screens.find(s=>s.id===t.still)
+   const tape=films[shopFilm]
+   $('#shop-tape').onclick=()=>sit(shopTime,null,screen,{...tape,name:headline+' · 1996 shop tape',end:shopEnds[gameID]})
+   $('#shop-full').onclick=()=>sit(0,null,screen,tape)
  }
  if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=defaultSeat;sit(reels[cue].reportStart??chapters[cue][1],cue)}
  if($('#photo')){
@@ -574,9 +577,9 @@ function frame(now){
  camera.rotation.set(pitch,yaw,0,'YXZ')
  camera.updateMatrixWorld()
  updateBatches(camera)
- const gain=tv.update(ambient&&!dialog.open,watching||document.hidden,narration)
+ const proximity=tv.update(ambient&&!dialog.open,watching||document.hidden,narration)
  if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now,tv.buffering())}
- audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',gain))
+ audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',proximity))
  renderer.render(scene,camera)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tv.update(false,true)})

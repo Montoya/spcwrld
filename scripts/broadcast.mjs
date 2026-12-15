@@ -4,6 +4,7 @@
 import {execFileSync} from 'node:child_process'
 import {existsSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
+import {sampleClip} from './samples.mjs'
 import reels from '../src/reels.json' with {type:'json'}
 
 const [, ,dir='/tmp',only]=process.argv
@@ -23,29 +24,42 @@ const audio=['-c:a','aac','-b:a','80k']
 // including joins inside a loop, without shifting the source timecodes.
 const fade=seconds=>'afade=t=in:d=0.045,afade=t=out:st='+(seconds-.085).toFixed(3)+':d=0.08'
 if(only==='sound'){
- // Replace a soundtrack from its original transfer without re-encoding a
- // single picture. The mobile and desktop edits have the same timing.
+ // Copy the existing picture for a continuous clip. An edit list in a
+ // multi-shot export can expose trimmed frames during stream copy, so cut
+ // those pictures from the same source times as their sound.
+ const selected=process.argv.slice(4)
  for(const [key,r] of Object.entries(reels)){
-   if(!r.source||(!r.narrated&&key!=='mother'))continue
+   if(selected.length&&!selected.includes(key))continue
+   if(!r.source||(!r.narrated&&!r.silent))continue
    const input=r.silent?null:r.source==='stadium'?stadium:r.source==='tv'?
      (existsSync(catalogue)?catalogue:join(dir,'show96.mp4')):file(r.filename,r.input+'.mp4')
-   const inputs=[],filters=[],pads=[]
+   const inputs=[],filters=[],pads=[],shots=[]
    if(r.narrated){
      for(const [a,b] of [r.excerpt,...(r.additional||[])]){
        const n=pads.length+1
        inputs.push('-ss',a,'-t',(b-a).toFixed(3),'-i',input)
        filters.push('['+n+':a:0]asetpts=PTS-STARTPTS,'+fade(b-a)+'[cut'+n+']')
        pads.push('[cut'+n+']')
+       if(r.additional){
+         filters.push('['+n+':v:0]setpts=PTS-STARTPTS[shot'+n+']')
+         shots.push('[shot'+n+']')
+       }
      }
      filters.push(pads.join('')+'concat=n='+pads.length+':v=0:a=1[mix]')
    }
    for(const mobile of [false,true]){
      const path='public/demos/'+(mobile?'mobile/':'')+key+'.mp4'
      const next=path+'.mix.mp4'
-     // The Mother 3 transfer has an AAC track whose samples are all zero.
-     const mix=r.narrated?['-filter_complex',filters.join(';'),'-map','[mix]',
+     const graph=filters.slice()
+     if(shots.length){
+       const width=mobile?352:r.source==='tv'?480:640
+       graph.push(shots.join('')+'concat=n='+shots.length+':v=1:a=0,scale='+width+':-2:flags=lanczos,setsar=1[picture]')
+     }
+     const picture=shots.length?['-map','[picture]',...movie]:['-map','0:v:0','-c:v','copy']
+     // The Mother 3 transfer has a blank AAC track. Zelda has no track.
+     const mix=r.narrated?['-filter_complex',graph.join(';'),'-map','[mix]',
        '-c:a','aac','-ac',mobile?1:2,'-b:a',mobile?'64k':'96k']:['-an']
-     run('-i',path,...inputs,'-map','0:v:0','-c:v','copy',...mix,
+     run('-i',path,...inputs,...picture,...mix,
        '-map_metadata','-1','-movflags','+faststart',next)
      renameSync(next,path)
    }
@@ -68,16 +82,12 @@ if(!only||only==='clips'){
    if(r.input!=='stadium96')continue
    const [a,b]=r.excerpt
    const [x,y,w,h]=r.matte
-   const [first,count]=r.runs[0]
    const clip='public/demos/'+key+'.mp4'
    // Leave the composition intact, only trim the edge of the transfer.
    // Macross retains the letterbox within the 4:3 broadcast.
    run('-ss',a,'-i',stadium,'-t',(b-a).toFixed(3),'-af',fade(b-a),...audio,'-vf',
      'crop='+[w,h,x,y].join(':')+',scale=480:360:flags=lanczos,setsar=1',...movie,clip)
-   run('-ss',(first-a).toFixed(3),'-i',clip,'-vf',
-     'fps='+r.fps+',trim=end_frame='+count+',scale=224:168:flags=lanczos,tile=8x'+Math.ceil(count/8),
-     '-frames:v',1,'-q:v',3,'public/reels/'+key+'.jpg')
-   console.log(key,a,b,count)
+   console.log(key,a,b,sampleClip(key))
  }
  // Keep the original sales cards, presenters and sound in the archive only.
  reference(stadium,108.52,125.52,'stadium-floor')

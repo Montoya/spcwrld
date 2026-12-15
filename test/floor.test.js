@@ -2,7 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {clear,nearest,places,start} from '../src/navigation.js'
 import {booths,sources} from '../src/archive.js'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
+import {showingFor} from '../src/showings.js'
+import {releaseFor} from '../src/releases.js'
+import {evidenceFor,imageURL,showingEvidence,stamp} from '../src/evidence.js'
 import * as T from 'three'
 import {behindWall,builder} from '../src/model.js'
 import {loadFloor} from '../scripts/floor-model.mjs'
@@ -108,6 +111,32 @@ test('one index entry per title across the hall, with both print and search alia
    assert.equal(screens.filter(s=>s.chapter===key).length,count,key)
  }
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
+})
+
+test('real station overlays connect their release notes and 1996 evidence to the right gallery',()=>{
+ const titles=new Set()
+ for(const {info:t} of targets){
+   if(!t.still||t.chapter==='promo')continue
+   const title=t.displayTitle||t.title
+   titles.add(title)
+   assert.ok(releaseFor(t)?.note,title)
+   const record=showingFor(t)
+   assert.ok(record?.note&&record.sources.length,title)
+   const items=evidenceFor(t)
+   const ids=new Set(items.map(item=>item.id))
+   assert.equal(ids.size,items.length,title)
+   for(const proof of showingEvidence(record)){
+     assert.equal(new URL(proof.url).protocol,'https:',title)
+     if(proof.id)assert.ok(ids.has(proof.id),title+' lacks '+proof.id)
+   }
+   for(const item of items){
+     assert.ok(existsSync('public/'+imageURL(item)),title+' '+item.id)
+     if(item.video)assert.ok(existsSync('public/'+(item.demo?'demos/':'references/')+item.video),item.video)
+   }
+ }
+ assert.equal(titles.size,directory.length)
+ assert.equal(stamp(8543.2),'2:22:23.2')
+ assert.equal(stamp(337),'5:37')
 })
 
 test('published game list distinguishes 62 catalogue entries from six extra previews',()=>{

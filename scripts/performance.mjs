@@ -113,7 +113,7 @@ export async function performanceCheck(browser) {
     }
     await page.screenshot({path:'/tmp/sw-perf-entry.jpg',quality:90})
     await page.touchscreen.tap(200,389)
-    for(const [slug,key] of [['star-fox-64','star'],['zelda-64','zelda'],['momotaro-dentetsu-happy','happy'],['game-boy-gallery','gallery'],['street-fighter-zero-2','zero2']]){
+    for(const [slug,key] of [['star-fox-64','star'],['zelda-64','zelda'],['momotaro-dentetsu-happy','happy'],['shining-scorpion','scorpion'],['game-boy-gallery','gallery'],['street-fighter-zero-2','zero2']]){
       const start=await page.evaluate(slug=>{
         const start=performance.now()
         location.hash='game/'+slug

@@ -100,7 +100,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     box(0, 3.994, front + .552, 2.845, .526, .065, glass)
     panel(0, 3.994, front + .593, 2.416, .35, wordmark(6.9))
     box(-2.503, 3.515, front + .219, .675, .535, .514, '#222024', .13, .245)
-    for (const x of [-2.737, -2.272]) pole(x, 3.817, front + .264, .037, .256, charcoal)
+    for (const x of [-2.737, -2.272]) pole(x, 3.72, front + .161, .037, .217, charcoal)
     for (const s of [-1, 1]) {
       box(s * 4.39, 1.89, front + .043, 2.196, 3.752, .101, '#dedbd6')
       tower(s * 3.17, .018, 3.721, front + .331, .169, 9, .042)
@@ -194,9 +194,9 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     // supplied SVG has a centered 757.5685 by 150 view in a 1200 by 800 page.
     const bounds = [.109, .394, .782, .212]
     const raised = transfer('hudson-sign', '#fff8ed', bounds)
-    panel(.028, 5.012, front + .232, 5.704, 1.031, raised)
-    panel(.013, 5.055, front + .268, 5.704, 1.031, raised)
-    panel(0, 5.089, front + .294, 5.704, 1.031, transfer('hudson-sign', '', bounds))
+    panel(.028, 5.012, front + .194, 5.704, 1.031, raised)
+    panel(.013, 5.055, front + .211, 5.704, 1.031, raised)
+    panel(0, 5.089, front + .226, 5.704, 1.031, transfer('hudson-sign', '', bounds))
     box(0, 3.455, front - .145, p.w - .197, .05, .719, frame)
     // The broadcast shows the upper tier obliquely. Count and feeds inferred.
     hudsonUpper.forEach((id, i) => {
@@ -283,10 +283,10 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     station(p, 0, -2.131)
     monitor(-.617, 2.012, 1.103, publisherDisplays[p.id][1][0])
     station(p, 1, -.617)
-    panel(-.641, 1.014, front + .046, 1.185, .472, printed('jss', 2.51, yellow))
-    panel(-.641, 2.783, front + .046, 1.07, .189, wordmark(5.66))
+    panel(-.641, 1.014, front + .016, 1.185, .472, printed('jss', 2.51, yellow))
+    panel(-.641, 2.783, front + .016, 1.07, .189, wordmark(5.66))
     for (const [i, art] of ['cham-card','cav-card'].entries()) {
-      panel(-.976 + .652 * i, .455, front + .041, .618, .643, printed(art, .961))
+      panel(-.976 + .652 * i, .455, front + .016, .618, .643, printed(art, .961))
     }
     portable(p, 2, .896, yellow)
     portable(p, 3, 2.295, yellow)

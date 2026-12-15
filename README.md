@@ -8,13 +8,15 @@ Space World ’96 is a first-person, browser-based reconstruction of Nintendo’
 
 Walk between **27 publisher booths** and look at **68 games** across Nintendo 64, Super Famicom and Game Boy. Move close to a CRT to hear it, open the exhibit notes to see the evidence, or take a seat in the theater to watch contemporary reports. The hall is deliberately free of simulated visitors. All game screens show recordings or still images. No game software runs here.
 
-There are some good reasons to stop along the way.
+## Where to start
 
-- Visit [Mother 3](https://spaceworld.homerow.club/#game/mother-3) and [Zelda 64](https://spaceworld.homerow.club/#game/zelda-64) to see how much could be communicated in a few seconds of preview footage.
+- Visit [Mother 3](https://spaceworld.homerow.club/#game/mother-3) to see four shots in under two seconds. In [Zelda 64](https://spaceworld.homerow.club/#game/zelda-64), watch the chest in the final second. The scene never made it into *Ocarina of Time*.
 - Look up at the [Mario Kart tournament](https://spaceworld.homerow.club/#tournament) and compare the overhead signs with the opening of [64 Mario Stadium](https://archive.org/details/64-19961128?start=76).
 - At [SETA’s golf station](https://spaceworld.homerow.club/#seta-golf), compare the abbreviated name with the catalogue and the final Japanese release. At [Kirby’s Air Ride](https://spaceworld.homerow.club/#game/kirbys-air-ride), follow the story of a project that never shipped on the N64.
 
 ## How it was made
+
+The project grew out of a question about what visitors could actually see and try in November 1996. The reconstruction was built with OpenAI Codex, Three.js and Vite. Each pass compared a walk through the model against contemporary sources, then used those differences to revise the layout, objects and stories.
 
 **Mapping the hall.** The starting point was the [foldout map in the 1996 visitor guide](https://archive.org/details/nintendo-64-96-images/page/n7/mode/1up). Its zones, numbered stands and aisles were translated into coordinates for a walkable Three.js scene. The guide puts north on the right, and so does the in-app map.
 
@@ -24,7 +26,7 @@ There are some good reasons to stop along the way.
 
 **Putting the games back on screen.** Each [monitor assignment](src/displays.js) points to a [timed film excerpt](src/reels.json) or [sequence of published pictures](src/paper.js). Local clips and sampled frames let several screens move at once. Mobile devices buffer a smaller movie and decode one at a time. Nearby audio fades with distance. The crowd is a [later trade-show recording](https://freesound.org/people/gchase/sounds/144045/).
 
-**Documenting the gaps.** This is an interpretation of three days of activity. The surviving material does not settle every dimension, seat, sign position or screen assignment. Some displays use identified retail captures when show footage is missing. An announced game may never have reached the floor. The notes distinguish these cases and describe what happened to each title after the show.
+**Documenting the gaps.** This is an interpretation of three days of activity. The surviving material does not settle every dimension, seat, sign position or screen assignment. Some displays use identified retail captures when show footage is missing. An announced game may never have reached the floor. Filter the [game index](https://spaceworld.homerow.club/#games) by exhibit format. Open **In 1996** at a station to see the evidence for hands-on play, a planned demo, a video showing or an uncertain display. The [release notes](src/releases.js) trace each game’s final name, release regions or cancellation.
 
 [Games and release records](GAMES.md) · [Publisher signs](LOGOS.md) · [Artwork references and prompts](REDRAWS.md) · [Catalogue cross-check](RESEARCH.md#catalogue-cross-check) · [Sources and methods](RESEARCH.md)
 
@@ -44,7 +46,9 @@ This independent educational project is unaffiliated with Nintendo and the other
 | Watch a program | Approach a seat, choose a row and start a program. | Tap a program to start in row A. |
 | Sound, help and interface | V toggles sound, H opens the guide, F requests full screen and I hides the interface. | Use the toolbar. Tap to restore the interface. |
 
-Sound is enabled by default. A browser may wait for your first interaction. The [64DD photo cube](https://spaceworld.homerow.club/#64dd) keeps any photo you choose in the current tab until reset or reload.
+Sound is enabled by default. A browser may wait for your first interaction. The closest screen you face plays its own soundtrack, including commentary on the broadcast excerpts. Playback levels are matched across the hall so voices stay at a similar volume when you move between screens. Open **Visitor guide → Hall sound** to turn off sound for narrated clips. This mutes their entire recorded mix for the visit. Other CRTs, the crowd, the gallery and the theater are independent.
+
+The [64DD photo cube](https://spaceworld.homerow.club/#64dd) keeps any photo you choose in the current tab until reset or reload.
 
 You can explore without contacting a video host. The [theater](https://spaceworld.homerow.club/#theater) can play Internet Archive streams, on-demand YouTube embeds, local excerpts and a reading based on the panel record. External players may receive network information and their availability can change. **Stand up** returns you to your previous position.
 
@@ -85,11 +89,12 @@ npm run smoke -- --programs
 npm run smoke -- --approach
 npm run smoke -- --performance --slow --budget
 npm run smoke -- --cuts
+npm run smoke -- --sound
 npm run smoke -- --tour
 npm run smoke -- --tour --edges
 MEDIA=1 npm run smoke
 ```
 
-The default run blocks external requests. The index and marks checks exercise desktop and emulated phone layouts. The approach check walks toward a monitor on a slow connection. The performance check starts its own preview server for the latest build in `dist/`. Its emulated phone measurements depend on the host computer. The other checks use the development server. The cuts check examines both versions of each local clip.
+The default run blocks external requests. The index and marks checks exercise desktop and emulated phone layouts. The approach check walks toward a monitor on a slow connection. The performance check starts its own preview server for the latest build in `dist/`. Its emulated phone measurements depend on the host computer. The other checks use the development server. The cuts check examines both versions of each local clip. The sound check decodes the actual audio samples, then tries the hall controls on desktop and an emulated phone. Use `npm run smoke -- --exhibits --online` to check the external players separately.
 
 Add `--online` to the programs command to play and seek through 64 Mario Stadium, or to the exhibits command to inspect live YouTube playback. `MEDIA=1` enables live theater checks. Set `BASE_URL` to test another server or `CHROME_CHANNEL` to select a Playwright Chrome channel.

@@ -2,6 +2,7 @@
 // This is a later trade-show field recording. Never pass it off as audio
 // from Makuhari. No generated noise, artificial voices or kiosk beeps.
 import {device} from './quality.js'
+import levels from './crt-levels.json' with {type:'json'}
 const url=(import.meta.env?.BASE_URL||'./')+'audio/trade-show'+(device.compact?'-mobile':'')+'.mp3'
 
 // Remove the lead-in and tail of the recording. Crossfade the tail into
@@ -22,12 +23,20 @@ export function crowdLoop(buffer){
  return [(start+overlap)/rate,end/rate]
 }
 
+// Integrated LUFS from scripts/levels.mjs, measured separately for each
+// delivered file. Turn down louder recordings to -22 LUFS at the cabinet.
+// Never amplify a quiet source or change the dynamics within a clip.
+export function crtTrim(chapter,compact){
+ const lufs=levels[chapter]?.[compact?1:0]
+ return lufs===undefined?0:Math.min(1,10**((-22-lufs)/20))
+}
+
 // Mixing levels are relative to the stereo source (about -36 dBFS RMS).
 export function crowdGain(enabled,reading,press,nearby){
  if(!enabled)return 0
  if(reading)return .04
  const base=press?.14:.7
- return base*(1-.63*Math.min(1,nearby/.36))
+ return base*(1-.63*Math.min(1,nearby/.49))
 }
 
 export function soundscape(){

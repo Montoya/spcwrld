@@ -14,6 +14,19 @@ function licenseNotices(root) {
 }
 
 export default {
+  // Cache the engine separately across changes to exhibits and recordings.
+  // Both modules are statically preloaded for the first view of the hall.
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) {
+            return id.endsWith('/three.core.js') ? 'three-core' : 'three-renderer'
+          }
+        },
+      },
+    },
+  },
   plugins: [{
     name: 'license-notices',
     configureServer(server) {

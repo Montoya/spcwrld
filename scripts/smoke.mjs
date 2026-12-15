@@ -34,6 +34,9 @@ try{
  }else if(process.argv.includes('--exhibits')){
    const {exhibits}=await import('./exhibits.mjs')
    await exhibits(browser,base,process.argv.includes('--online'))
+ }else if(process.argv.includes('--sound')){
+   const {soundCheck}=await import('./sound-check.mjs')
+   await soundCheck(browser,base)
  }else if(process.argv.includes('--cuts')){
    const {cuts}=await import('./cuts.mjs')
    await cuts(browser,base)
@@ -407,9 +410,9 @@ try{
  await jump(29)
  await page.locator('#action').click()
  assert.match(await page.locator('#dialog h2').innerText(),/Shining Scorpion/)
- assert.match(await page.locator('figure small').innerText(),/13 printed frames/i)
+ assert.match(await page.locator('figure small').innerText(),/Japanese retail gameplay/i)
  await page.waitForFunction(()=>document.querySelector('#dialog .original img')?.naturalWidth>0)
- await capture('printed')
+ await capture('scorpion')
  await page.locator('#dialog .close').click()
  if(process.env.MEDIA){
   await jump(1)

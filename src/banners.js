@@ -34,7 +34,7 @@ export function bannerRun(b,halo,{count,stride,height,depth,offset=0,along=1}){
    for(const side of [-1,1]){
      pole(side*(width/2-.058),top/2,stretch*end,.023,top,steel)
      const sideX=side*width*.28
-     pole(sideX,.061,.052,.144,.083,'#69615b')
+     pole(sideX,.049,.052,.144,.108,'#69615b')
      pole(sideX,.108,.052,.129,.023,'!#fffbde')
      halo(sideX,.146,.052,.644)
    }

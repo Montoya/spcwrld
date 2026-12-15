@@ -2,6 +2,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mediaLimits, frameBudget } from '../src/quality.js'
 import { clipBuffer } from '../src/clip-buffer.js'
+import { crtTrim, crowdGain } from '../src/sound.js'
+import levels from '../src/crt-levels.json' with {type:'json'}
+import reels from '../src/reels.json' with {type:'json'}
+
+test('cabinet audio has consistent loudness without boosting the quieter source files', () => {
+  const audible = Object.keys(reels).filter(key => !reels[key].silent)
+  assert.deepEqual(Object.keys(levels).sort(), audible.sort())
+  for (const [key, reel] of Object.entries(reels)) {
+    for (const compact of [false, true]) {
+      const trim = crtTrim(key, compact)
+      if (reel.silent) {
+        assert.equal(trim, 0, key)
+        continue
+      }
+      assert.ok(trim > 0 && trim <= 1, key)
+      const result = levels[key][compact ? 1 : 0] + 20 * Math.log10(trim)
+      assert.ok(result >= -24 && result <= -21.99, key + ' ' + result)
+    }
+  }
+  assert.ok(crowdGain(true, false, false, 1) < crowdGain(true, false, false, 0))
+  assert.equal(crowdGain(false, false, false, 1), 0)
+})
 
 test('device limits reserve one stream for phones and preserve multiple streams on desktop', () => {
   for (const hints of [{ mobile: true }, { memory: 2 }, { cores: 2 }, { saveData: true }]) {

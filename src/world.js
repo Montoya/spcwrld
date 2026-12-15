@@ -34,6 +34,11 @@ export function createWorld(){
  const riggingKit=rigging(b)
  const {truss}=riggingKit
  const {tree:plant}=plants(b)
+ // Hanging hardware is inferred. The ceiling underside is at 14.15 m.
+ function hanger(x,from,gauge,color,base=0){
+   const top=14.18-base
+   pole(x,(top+from)/2,0,gauge,top-from,color)
+ }
  function hall(){
  floor(0,0,112,88,'#979fad',-.008)
  floor(26,26.6,52,26.5,'#536f8c',.01)
@@ -49,7 +54,7 @@ export function createWorld(){
  for(let k=-w/2;k<w/2;k+=4){
  box(k+2,4.5,.03,3.96,8.9,.12,'#bac0c7')
  box(k+2,11,.03,3.8,2.8,.2,'#566886')
- for(let i=0;i<4;i++)box(k+i+.5,11,.16,.92,2.55,.04,'!#b3d5f4')
+ for(let i=0;i<4;i++)box(k+i+.5,11,.148,.92,2.55,.04,'!#b3d5f4')
  if(k%8===0)box(k,6.9,.38,.62,13.8,.74,'#929cad')
  }
  box(0,9.35,.38,w,.45,.9,'#465168')
@@ -71,7 +76,9 @@ export function createWorld(){
  for(let x=-54;x<=54;x+=9){
  truss(x,12.6,0,88,half,.11)
  for(let z=-40;z<=40;z+=10){
- pole(x,12,z,.085,1.6,dark)
+ // Crosspiece spans both lower rails, with the stem bolted underneath.
+ box(x,12.34,z,.474,.085,.106,steel)
+ pole(x,11.91,z,.085,.886,dark)
  item('cone',x,11.42,z,1.14,.46,1.14,'#353743')
  pole(x,11.17,z,1.03,.08,'!#fffef4')
  halo(x,11.05,z,3.8)
@@ -86,7 +93,7 @@ export function createWorld(){
  local(x,0,z,half,()=>{
  for(const s of [0,pi])panel(0,7.95,0,2.3,4.32,banner('vertical'),s)
  box(0,10.16,0,2.5,.09,.1,dark)
- for(const d of [-1,1])pole(d,11.7,0,.025,3.1,steel)
+ for(const d of [-1,1])hanger(d,10.16,.025,steel)
  })
  }
  }
@@ -132,7 +139,7 @@ export function createWorld(){
      box(0,0,0,.26,.335,.015,white)
      panel(0,0,.011,.252,.326,printed('card-'+card,.773))
    },1,-.31)
-   for(const s of [-1,1])pole(s*.102,1.132,1.221,.011,.262,steel)
+   for(const x of [-.102,.102])rod([x,.99,1.27],[x,1.196,1.217],.012,steel)
  }
  // Captive wiring from the console to the TV cabinet.
  rod([0,.89,1.273],[0,.68,.49],.026,blackCable)
@@ -183,7 +190,7 @@ export function createWorld(){
  box(0,2.76,0,17.59,5.52,1.6,white)
  panel(0,2.76,.812,11,5.52,driveBackdrop())
  panel(.875,4.797,.826,2.715,.393,transfer('n64-word','#ffe68e'))
- box(0,2.67,.93,3.62,2.77,.24,charcoal)
+ box(0,2.67,.919,3.62,2.77,.262,charcoal)
  panel(0,2.67,1.061,3.36,2.52,surface)
  // The giant pad straddles a braced goalpost truss at the top of the wall.
  truss(0,7.26,.39,8.65,0,.07)
@@ -228,14 +235,17 @@ export function createWorld(){
  return {cube,drawCube}
  }
  function rig(x,z){
- local(x,z>18?1.14:0,z,half,()=>{
+ const base=z>18?1.14:0
+ local(x,base,z,half,()=>{
  box(0,8.25,0,13.2,3.4,.23,ink)
  for(const s of [-1,1]){
  panel(0,8.25,s*.123,13,3.24,banner(),s===1?0:pi)
- pole(s*5.7,11,0,.05,3.5,dark)
+ hanger(s*5.7,9.88,.05,dark,base)
+ box(s*5.7,10.45,0,.094,.056,.41,steel)
  }
  truss(0,10.19,0,14)
  for(const i of [-6,-3,0,3,6]){
+ rod([i,9.93,.17],[i,10.025,.37],.062,dark)
  pole(i,9.89,.37,.36,.36,dark)
  pole(i,9.7,.37,.31,.026,'!#fffde3')
  halo(i,9.63,.37,1.42)
@@ -277,7 +287,7 @@ export function createWorld(){
  const headerH=id===4?.72:id===25?.81:.92
  const logo=id===25?printed('kemco-front',3.69,'#ffffff'):header(id,(w-1.26)/headerH)
  panel(.55,h-(id===4?.43:id===25?.424:.49),-1.63,id===25?2.99:w-1.26,headerH,logo)
- panel(-w/2+.57,h-.49,-1.61,1,1,sign(String(id).padStart(2,'0'),col,white,1))
+ panel(-w/2+.57,h-.49,frontFace+.024,1,1,sign(String(id).padStart(2,'0'),col,white,1))
  const lineup=publisherDisplays[id]
  for(let i=0;i<lineup.length;i++){
  if(id===25&&i>=2){
@@ -295,7 +305,13 @@ export function createWorld(){
  box(0,(5.27+1.276)/2,-1.51,5.76,5.27-1.276,.66,'#1b2343')
  box(0,.638,-1.51,5.76,1.276,.66,'#d04928')
  surface(0,3.056,picture,4.48,idImage)
- box(0,3.056,bezel,4.48,.026,.028,dark)
+ // The thin dividers meet at the middle and terminate at the frame.
+ // Avoid overlapping coplanar faces over the moving picture.
+ for(const s of [-1,1]){
+   box(s*2.257,3.056,front+.03,.038,3.424,.082,dark)
+   box(0,3.056+s*1.696,front+.03,4.476,.034,.082,dark)
+   box(s*1.1265,3.056,bezel,2.227,.026,.028,dark)
+ }
  box(0,3.056,bezel,.026,3.36,.028,dark)
  }else if(id===25){
  crt(a,2.016,-1.081,1.56,idImage)
@@ -358,14 +374,16 @@ export function createWorld(){
  truss(0,9.25,0,24)
  panel(0,8.34,.56,14,1.25,banner('stage'))
  for(let i=-5;i<=5;i++){
- pole(i*2,8.95,.7,.44,.58,dark,.4)
- halo(i*2,8.68,.86,1.62)
+ rod([i*2,9.51,.17],[i*2,9.17,1.015],.084,steel)
+ pole(i*2,8.95,.92,.44,.58,dark,.4)
+ halo(i*2,8.66,.806,1.62)
  }
  for(const s of [-1,1]){
- box(s*8,4.3,.71,3.1,7.8,.3,white)
- panel(s*8,4.26,.9,2.95,5.53,banner('vertical'))
+ box(s*8,4.3,.67,3.1,7.8,.38,white)
+ panel(s*8,4.26,.875,2.95,5.53,banner('vertical'))
  box(s*10,2.9,2.8,1.48,4.2,1.3,charcoal)
  for(let i=0;i<3;i++)pole(s*10,1.57+i*1.29,3.46,1.09,.09,'#353847',half)
+ rod([s*8.95,4.39,.82],[s*8.95,4.39,1.25],.124,steel)
  for(let flag=0;flag<2;flag++){
  const offset=flag===0?.17:-.18
  rod([s*8.95,4.39,1.211],[s*(9.423+offset*8),7.741,1.225],.043,silver)
@@ -397,7 +415,7 @@ export function createWorld(){
  // Overhead directories at both gaps in the display banks.
  function directory(x,z,a,front,back){
  local(x,0,z,a,()=>{
- for(const s of [-1,1])pole(s*3.8,8.7,0,.043,8.2,steel)
+ for(const s of [-1,1])hanger(s*3.8,5.38,.043,steel)
  box(0,4.9,0,9,1.06,.18,dark)
  panel(0,4.9,.1,8.9,.97,sign(front,ink,white,9))
  panel(0,4.9,-.1,8.9,.97,sign(back,ink,white,9),pi)

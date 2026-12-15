@@ -169,6 +169,19 @@ export async function exhibits(browser, base, online = false) {
       await page.waitForFunction(() => document.querySelector('#theater').hidden)
       assert.deepEqual(await page.evaluate(() => window.eye()), before)
       assert.equal(await page.locator('iframe').count(), 0)
+      if (id === '13-mini') {
+        await click('#action')
+        await click('#shop-full')
+        const full = new URL(await page.locator('#projection iframe').getAttribute('src'))
+        assert.equal(full.pathname, url.pathname)
+        assert.equal(full.searchParams.get('rel'), '0')
+        assert.ok(!full.searchParams.has('start') && !full.searchParams.has('end'))
+        await checkOnline('full-shop-tape')
+        await click('#local-cut')
+        await page.waitForFunction(() => document.querySelector('#projection video')?.currentTime > 0.15)
+        await click('#leave')
+        assert.deepEqual(await page.evaluate(() => window.eye()), before)
+      }
       console.log(
         mobile ? 'Mobile' : 'Desktop',
         id,

@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {device} from './quality.js'
+import {crtTrim} from './sound.js'
 import {clipBuffer} from './clip-buffer.js'
 import {heldFrame,printDuration,showHeldFrame} from './motion.js'
 import reels from './reels.json' with {type:'json'}
@@ -64,6 +65,7 @@ export function televisionBank(camera,screens,budget,audio){
    reset(c)
    const {video}=c
    c.chapter=chapter
+   c.trim=crtTrim(chapter,compact)
    video.loop=!printDuration(chapter)
    video.title=chapters[chapter][0]
    if(!compact){
@@ -78,7 +80,9 @@ export function televisionBank(camera,screens,budget,audio){
      c.objectURL=URL.createObjectURL(blob)
      video.src=c.objectURL
    }).catch(()=>{
-     if(request===c.loading)video.src=demoPath(chapter)
+     if(request!==c.loading)return
+     c.trim=crtTrim(chapter,false)
+     video.src=demoPath(chapter)
    }).finally(()=>{
      if(request===c.loading)c.loading=false
    })
@@ -166,7 +170,7 @@ export function televisionBank(camera,screens,budget,audio){
      }
      if(!nearest||t.priority<nearest.choice.priority)nearest=c
    }
-   let loudest=0
+   let proximity=0
    for(const c of channels){
      const v=c.video
      let gain=0
@@ -178,13 +182,15 @@ export function televisionBank(camera,screens,budget,audio){
          c.heardAt??=now
          const ramp=Math.min(1,(now-c.heardAt)/120)
          const volume=Math.max(0,Math.min(1,(7-c.choice.dist)/5.5))
-         gain=volume*volume*.74*ramp
+         // The crowd should recede equally beside a quiet source and a
+         // loud one, regardless of the volume trim for that recording.
+         proximity=volume*volume*ramp
+         gain=proximity*c.trim
        }else c.heardAt=null
      }else c.heardAt=null
      audio.television(v,gain)
-     loudest=Math.max(loudest,gain)
    }
-   return loudest
+   return proximity
  }
  return {activate,update,buffering:()=>!!(compact&&channels[0].loading)}
 }
