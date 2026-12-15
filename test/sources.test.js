@@ -15,6 +15,7 @@ import {sailProfile} from '../src/banners.js'
 import {banks} from '../src/rows.js'
 import reels from '../src/reels.json' with {type:'json'}
 import scans from '../scripts/scans.json' with {type:'json'}
+import photos from '../scripts/photographs.json' with {type:'json'}
 const bytes=path=>readFileSync('public/'+path)
 const sha=path=>createHash('sha256').update(bytes(path)).digest('hex')
 test('every documentary image is available and all starting pictures are distinct',()=>{
@@ -31,8 +32,17 @@ test('every documentary image is available and all starting pictures are distinc
    assert.ok(page.name&&page.ref&&new URL(page.url).protocol==='https:',file)
    if(typeof id==='string'&&!/^\d|^egm|^tv-/.test(id)){
      const [pub,leaf,slug]=id.split('-')
-     const source=scans[pub+'-'+leaf]?.[1]
-     assert.ok(source?.[slug.replace(/\d+$/,'')]?.[Number(slug.match(/\d+$/)[0])-1],id)
+     const key=pub+'-'+leaf, photo=photos[key]
+     if(photo?.screens[slug]){
+       const [width,height,...points]=photo.screens[slug]
+       assert.equal(width*3,height*4)
+       assert.equal(points.length,4)
+       assert.ok(points.every(([x,y])=>x>=0&&x<photo.crop[2]&&y>=0&&y<photo.crop[3]))
+       assert.ok(existsSync('public/references/'+photo.detail+'.jpg'))
+     }else{
+       const source=scans[key]?.[1]
+       assert.ok(source?.[slug.replace(/\d+$/,'')]?.[Number(slug.match(/\d+$/)[0])-1],id)
+     }
    }
  }
 })

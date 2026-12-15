@@ -16,6 +16,13 @@ const spotChecks={
  vista:[-.703,27.79,-1.321,.044],
  queue:[24.78,29.68,.356,-.075],
  four:places[47][1],
+ trouble:[21.98,14.933,Math.PI,-.026],
+ troubleLeft:[21.98,14.933,Math.PI+.935,.086],
+ troubleWall:[29.14,12.481,Math.PI+.462,.023],
+ wallMid:[36.95,14.047,Math.PI,.089],
+ wallRight:[44.537,14.68,Math.PI-.905,.075],
+ wallFar:[48.78,12.464,Math.PI-.733,.073],
+ wallFront:[35.75,23.88,-.096,.051],
  fourSide:[5.455,11.386,Math.PI-.323,.065],
  fourBack:[-1.224,18.312,-1.276,.039],
  corner:[27.967,33.529,-3.442,-.08],
@@ -31,19 +38,23 @@ const spotChecks={
  ivyside:[46.43,-15.505,3.348,.152],
  ivy:[42.89,-14.636,3.331,.213],
  cube:[39.374,-16.713,3.608,.643],
+ humanDesk:[26.027,-15.238,Math.PI,-.246,41],
+ humanAisle:[31.368,-16.456,Math.PI-.35,.12],
+ humanSign:[26.007,-16.744,Math.PI,.278,28],
  konami:[33.605,2.022,-.053,-.003],
  konamisign:[33.605,3.52,-.053,.367,42],
  konamibend:[37.402,2.908,.715,.348],
  goemon:[34.84,2.31,0,-.112],
  racing:[10.585,2.381,.15,-.137],
  imagineer:[.861,4.36,-.625,.183],
- opposite:[44.85,-28.172,1.684,.111],
+ opposite:[44.85,-23.77,1.684,.111],
  seam:[51.172,-22.92,.687,.114],
  rumble:[48.63,26.865,-half,-.214],
  press:[-49.623,33.322,.064,.075],
  gb:[-40.139,-15.086,1.005,-.068],
  gbfront:[-38.1,-19.4,half,.087],
  gbsign:[-41.8,-19.4,half,.345,26],
+ kartEnd:[-1.02,38.431,-half-.266,.051],
  kart:[14.78,35.66,Math.PI,-.206],
  bass:[-32.25,-24.32,0,-.078],
  mother:[13.34,36.613,Math.PI,.021],
@@ -59,6 +70,13 @@ const spotChecks={
  handheld:[-43.48,-18.575,half,-.615,15,1.522],
  terminals:[9.2,-31.74,Math.PI,-.151],
  stage:[-14.987,25.94,half,.11],
+ tournament:places[48][1],
+ raceSign:[-1.93,27.2,half,.659,45],
+ raceSide:[-9.74,14.25,Math.PI+.487,.364],
+ raceAisle:[14.564,29.456,half-.093,.177],
+ raceUnder:[-13.423,28.926,half-.109,.335],
+ raceWide:[39.21,29.351,half-.068,-.035,36,5.24],
+ raceBack:[-31.18,26.43,-half,.273],
  long:[40.77,28.332,half,.084],
  theater:[-31.238,23.02,1.883,.109]
 }
@@ -98,7 +116,7 @@ export async function walkthrough(browser,url){
  for(const [name,pose] of entries){
    if(group.length&&!group.includes(name.split(' ')[0]))continue
    const result=await page.evaluate(p=>window.auditVisit(p),pose)
-   if(!result){console.warn('Position blocked',name);continue}
+   if(!result){failures.push('Position blocked: '+name);continue}
    await page.waitForTimeout(250)
    const frame=await page.screenshot({type:'jpeg',quality:94,path:join(base,name.split(' ')[0]+'.jpg')})
    console.log(name,result.current||'walkway',result.triangles,'triangles',result.calls,'calls')
@@ -129,4 +147,5 @@ export async function walkthrough(browser,url){
  await sheet.close()
  console.log(captures.length+' views saved to '+base)
  assert.deepEqual(failures,[])
+ assert.equal(captures.length,group.length?new Set(group).size:entries.length,'Missing camera views')
 }

@@ -167,6 +167,13 @@ export function builder(scene){
  targets.push({x:p.x,z:p.z,info,range})
  }
  function bake(screens=[]){
+   // A prompt sits at the rail while its screen can be a meter behind
+   // it. Keep the actual glass plane for rejecting visitors at the back.
+   const displayById=new Map(screens.map(s=>[s.id,s]))
+   for(const target of targets){
+     const screen=displayById.get(target.info.still)
+     if(screen)target.face={p:screen.p,n:screen.n}
+   }
    // Make the same conservative visibility check available to the media
    // scheduler. A 4:3 picture fits a sphere of radius 5/8 of the width.
    const pictures=screens.map(s=>{

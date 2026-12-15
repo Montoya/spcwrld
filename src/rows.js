@@ -70,6 +70,10 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      info.jp='ゼルダの伝説64   /   Video preview'
      info.refs=['z96','report','tv','fam','next','nms','vg2']
      info.text='Dan Owsen reported that Zelda was shown only on video. Watch the shield, the sword fight and the glowing Triforce. The November 1996 preview shows a much earlier design than the game released as Ocarina of Time in 1998.'
+   }else if(info.chapter==='trouble'){
+     info.jp='ゆけゆけ!! トラブルメーカーズ  /  Enix'
+     info.refs=['guide','advance','club','vg2']
+     info.text='Enix previewed the game later known as Mischief Makers. The green stamp on page 29 means “video exhibit.” Club Nintendo México reported seeing it on video only. All three scenes in the surviving clip appear in their article. The exact monitor is unknown.'
    }else if(title==='Shining Scorpion'){
      info.jp='ミニ四駆 シャイニングスコーピオン'
      info.refs=['symbolic','scorpion','club']
@@ -191,6 +195,12 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    for(const side of [-1,1]){
     const a=side*edgeX
     box(side*(w/2-.006),1.301,.063,.068,2.565,1.381,edge)
+    // Game Catalogue II at 1:59–2:01 pans from this badge around
+    // the white end of the Mario Kart bank to the controller stands.
+    if(index===2&&side===1){
+      box(w/2+.042,1.706,.064,.026,.954,1.077,'#78787b')
+      panel(w/2+.061,1.706,.064,1.054,.932,printed('n64',1.131),half)
+    }
     item(elbow,side*reach,y,front-bend,1,1,1,rail,half,side>0?0:-half)
     rod([a,y,.638],[a,y,front-bend],diameter,rail)
     pole(a,y,.666,.092,.039,silver,half)

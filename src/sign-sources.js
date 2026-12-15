@@ -1,6 +1,6 @@
 // Source of the physical sign, distinct from the source of the game on
 // the CRT. The same records feed the booth viewer and the printed index.
-import { publisherMarks } from './graphics.js'
+import { publisherMarks, redrawFor } from './graphics.js'
 import { sources, guide, tvURL, stadiumURL, photoLink } from './archive.js'
 import packaging from '../scripts/marks.json' with { type: 'json' }
 
@@ -79,5 +79,6 @@ const records = {
 
 export function signSource(id) {
   const [name, url, date, caption, comparison] = records[id]
-  return { id: 'brand-' + id, sign: publisherMarks[id], name, url, date, ref: 'Publisher mark', caption, comparison }
+  const sign = publisherMarks[id]
+  return { id: 'brand-' + id, sign, redraw: redrawFor(sign), name, url, date, ref: 'Publisher mark', caption, comparison }
 }

@@ -27,10 +27,29 @@ test('all jump points clear the scenery and face the intended exhibit',()=>{
  if(!clear(x,z,obstacles))failures.push(name+' inside object')
  const target=nearest(targets,{x,z},yaw)
  if(i>=6&&i<33&&target?.id!==i-5)failures.push(name+' facing '+target?.name)
- if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc','corner'][i-33])failures.push(name+' wrong demo')
+ if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc','corner','tournament'][i-33])failures.push(name+' wrong demo')
  if([1,2,5].includes(i)&&target?.key!==({1:'dd',2:'stage',5:'reel'})[i])failures.push(name+' not in range')
  }
  assert.deepEqual(failures,[])
+})
+
+test('the single-sided Nintendo bank has no inspection prompts through its back',()=>{
+ const row=targets.filter(t=>Math.abs(t.z-21.74)<.001&&t.x>26)
+ assert.equal(row.length,15)
+ for(const {x,info} of row){
+   assert.ok(clear(x,18.68,obstacles))
+   assert.equal(nearest(targets,{x,z:18.68},Math.PI),undefined)
+   assert.ok(clear(x,23.29,obstacles))
+   assert.equal(nearest(targets,{x,z:23.29},0),info)
+ }
+ // Check other orientations too, including the diagonal display.
+ for(const target of targets.filter(t=>t.info.still)){
+   assert.ok(target.face,target.info.title)
+   const {p,n}=target.face
+   const behind={x:p.x-.1*n.x,z:p.z-.1*n.z}
+   const look=Math.atan2(behind.x-target.x,behind.z-target.z)
+   assert.notEqual(nearest([target],behind,look),target.info)
+ }
 })
 
 test('each diagonal tube faces the outer aisle and has an accessible source panel',()=>{
@@ -80,7 +99,7 @@ test('one index entry per title across the hall, with both print and search alia
  assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['Mahjong 64','Pro Mahjong Kiwame 64'])
  assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
  assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
- for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion']]){
+ for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion'],['Mischief Makers','Trouble Makers'],['Enix Yuke','Trouble Makers'],['トラブルメーカーズ','Trouble Makers']]){
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
  assert.equal(screens.length,250)

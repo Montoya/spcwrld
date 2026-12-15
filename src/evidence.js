@@ -80,12 +80,29 @@ const floorPreviews={...tv(628.2,'The reel seen from the aisle, then close views
 function previewFilm(key,still,caption,duration){
  const entry=reels[key]
  return {id:'clip-'+key,poster:still,video:key+'.mp4',demo:true,duration,caption,
- name:entry.credit,date:'1996',ref:'Promotional footage',url:entry.url}
+ name:entry.credit||films[0].name,date:'1996',ref:entry.url?'Promotional footage':stamp(entry.excerpt[0]),
+ url:entry.url||films[0].url+'?start='+Math.floor(entry.excerpt[0])}
 }
 const nextReport=pageRef('next26',20,'Despite the headline year, page 18 describes 22–24 November 1996. The reporters saw both Mother 3 and Zelda 64 briefly on tape.')
 const awards=pageRef('cc63',12,'Look behind the prizewinners on the right. Two Game Boy signs sit above high screens and angled play stations. The report describes the crowd calling out “Fire!” together.')
-const kartPoster=pageRef('fam11',116,'Nintendo advertised Mario Kart 64 with the dates of the two public days, 23 and 24 November, at Makuhari Messe. Admission was free.')
+const kartPoster=pageRef('fam11',116,'At the foot of this ad Nintendo lists the knockout tournament for November 23 and a public recording of 64 Mario Stadium for November 24. The tire graphic appears over the aisle in Nintendo’s photograph.')
+const tournamentSign={
+ ...noa(8,'The round panel sits above the title and a white base. The lower sign reads 勝ち抜きトーナメントバトル, or “knockout tournament battle.”'),
+ redraw:'race-title',
+ redrawNote:'This redraw supplies the rectangular title panel. The circular print above it comes from the original photograph. The frame dimensions are estimates.'
+}
+const tournamentFilm={
+ ...stadium(76.2,'The flags flank a square frame. Look through to the second beam and the screen on the far stage. The camera then cuts to the players at station B.'),
+ video:'stadium-tournament.mp4',duration:11.4
+}
+const tournamentView=noa(7,'Follow the Nintendo 64 aisle to the pair of white towers. The circular sign stands in front of the screen on the far wall.')
 const wonderAd=pageRef('fam11',108,'The Enix advertisement dates the release of Wonder Project J2 to 22 November, press day at the show.')
+const aislePlans=[
+ pageRef('swguide',8,'The distributed guide shows eleven stations facing the main aisle. Across the gap, the fifteen sets on the right face only into the Nintendo 64 Zone.','swguide-rows'),
+ pageRef('fam11',7,'The advance plan shows an extra row facing the aisle on the right. The walkthrough follows the distributed guide. Neither drawing shows the finish on the backs of the cabinets.','fam11-rows')
+]
+const troubleListing=pageRef('swguide',16,'The orange 21 identifies Enix. The green ビデオ出展 stamp at lower right identifies a video exhibit. The listing credits Treasure and Enix.','swguide-trouble')
+const troubleReport=pageRef('mex97',28,'The reporters saw Go! Go! Trouble Makers on video only. The Japanese preview tape shows the scene at upper right first, followed by the lower left and lower right.','mex97-trouble')
 const collections={
  catalogue:[
    pageRef('swguide',12,'Pages 20–21. The Nintendo 64 Zone promoted seven games. Look for Blast Dozer, the Japanese title of Blast Corps.'),
@@ -100,7 +117,8 @@ const collections={
  upright:[pod,drive,pageRef('edge',7,'A separate upright kiosk is visible on the right of this page.','edge-pods'),rumble],
  dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),drive,pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
  rumble:[rumble,pod,pageRef('vg01',31,'The January issue shows the accessory under glass and several of the games displayed in the hall.'),pageRef('mex97',14,'The Mexican report pairs the press discussion with close-ups of the vibration pack.')],
- stage:[stage,noa(8,'The tournament stage seen from the audience.'),hall,panels,pageRef('mex97',13,'The November 22 discussion and photographs from the digital camera demonstration.')],
+ stage:[stage,tournamentSign,tournamentView,tournamentFilm,kartPoster,hall,panels,pageRef('mex97',13,'The November 22 discussion and photographs from the digital camera demonstration.')],
+ tournament:[tournamentSign,tournamentFilm,tournamentView,kartPoster,stadium(84.6,'A four-player race at a display marked B. Its position in relation to the overhead frame is unknown.'),stage,plan],
  press:[panels,pageRef('next26',12,'In an interview at the show, Miyamoto explains Nintendo’s decision to emphasize cartridge games.'),pageRef('next26',21,'A visitor tries an upright Nintendo 64 kiosk at the upper left. Below, a presenter holds a microphone beside the 64DD emblem.'),pageRef('mex97',13,'The Mexican visitors photographed the panel from the audience.'),pageRef('mex97',14,'The second half of the table and the large projection screen behind it.'),pageRef('nms53',45,'A page from the British pull-out with the press panel and the Dual Heroes station.')],
  kart:[noa(10,'Separate pedestals, covered consoles, a tubular rail and chains between queue posts in the Mario Kart 64 row.'),kartPoster,rows,finView,tv(97.5,'The camera looks across the main Nintendo 64 aisle on the public day.'),pageRef('fg',28,'A wide-angle view of the queue lanes beneath the kart preview.'),stage,hall],
  baseball:[cabinets,noa(11,'The same title on the four-panel installation at Imagineer’s own booth.'),pageRef('fg',26,'The baseball and soccer stations appeared on the opening page of the German report.')],
@@ -111,11 +129,20 @@ const collections={
  wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
  mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts in the promotional transfer, presented at the recorded speed with the original sound.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
  zelda:[previewFilm('zelda',562,'This silent November 1996 transfer includes the skeleton fight and the Triforce. Only the side mattes were removed.',8.5),floorPreviews,pageRef('fam12',10,'The December Japanese feature opens with a fight against two skeletons. The shield and the Triforce are visible below.'),pageRef('fam12',11,'The following page continues the sequence and describes changes of camera angle.'),pageRef('nms53',51,'The UK pull-out follows the footage from the shield close-up to the outdoor scenes.'),pageRef('vg02',9,'The German follow-up shows the dungeon, the shield and the Triforce.')],
+ trouble:[
+   troubleListing,troubleReport,
+   previewFilm('trouble',519,'Three scenes from the Japanese preview tape, starting at 8:39. The first carries the title ゆけゆけ!! トラブルメーカーズ and the name Enix.',4.5),
+   ...aislePlans,
+   pageRef('swguide',16,'The first two listings on page 29 are Trouble Makers and Wonder Project J2. Only the former carries the green video mark.'),
+   pageRef('mex97',28,'The Club Nintendo México report on the two Enix titles is near the top of page 26.'),
+   pageRef('vg02',13,'The German report calls the game Go Go! Troublemakers. The center picture shows a scene also visible at the end of the tape excerpt.'),
+   preview
+ ],
  corner:[
    pageRef('swguide',8,'The upper left of the Nintendo 64 Zone. Four diagonal bays lie between a curved edge and the first row of play stations. The plan gives no titles or dimensions.','swguide-corner'),
    pageRef('fam11',7,'The advance map shades the four rectangles black. It repeats the three outline squares on the curve. Their purpose is unknown.','fam11-corner'),
    pageRef('mex97',15,'The paragraph at the foot of the page describes Nintendo’s continuous previews throughout the exhibition. It does not assign games to this corner.'),
-   plan,
+   ...aislePlans,plan,
    pageRef('fam11',7,'Compare the advance map with the final printed plan. Both show the corner next to the Event Zone.'),
    rows,stadium(608.56,'Looking down the rows toward the stage, the colored panels largely hide the corner.'),
    preview],
@@ -143,7 +170,7 @@ const collections={
  18:[pageRef('fam11',94,'The stamp at the top right identifies this as a Space World exhibit. The page covers the four games in the collection.'),pageRef('mex97',34,'A different Coconuts Japan title, the baseball puzzle game, appears in this report.')],
  19:[pageRef('fam10',2,'Bandai advertised Detective Conan and Crayon Shin-chan together. The square Bandai mark is at the bottom right.'),pageRef('mex97',37,'The Game Boy roundup includes the Bandai titles.')],
  20:[pageRef('fam13',58,'The December advertisement shows the publisher mark below the two planned Nintendo 64 games.'),pageRef('swguide',21,'Japan System Supply promoted its two forthcoming Nintendo 64 previews.'),pageRef('mex97',29,'Several pictures from the demonstrations.')],
- 21:[wonderAd,pageRef('vg02',13,'The German reporters discuss Wonder Project J2 and Trouble Makers.'),pageRef('mex97',28,'The Mexican report describes the two projects at Enix.')],
+ 21:[wonderAd,troubleListing,troubleReport,pageRef('vg02',13,'The German reporters discuss Wonder Project J2 and Trouble Makers.'),pageRef('mex97',28,'The Mexican report describes the two projects at Enix.')],
  22:[pageRef('fam11',49,'The Japanese preview identifies booth 22 and marks the proposed display as video.'),pageRef('mex97',30,'The team lists this title among the games they had difficulty locating.')],
  23:[pageRef('nms53',57,'The lower half of the page shows the Sonic Wings Assault preview.'),pageRef('vg02',14,'The German edition also printed a view of the aircraft.')],
  24:[pageRef('fam11',2,'The Shining Scorpion advertisement supplies the ASCII mark near the foot of the page.'),pageRef('mex97',33,'The racing, tuning and shop screens in this report document the Super Famicom demo.')],
@@ -155,10 +182,12 @@ const collections={
 // identify features that are outside the frame or still uncertain.
 collections.hall.push(...collections.corner.slice(0,2),stadium(48,'The opening shot looks down an aisle between the publisher stands.'))
 collections.stage.push(
- stadium(76.2,'Checkered flags and the tournament title above the stage truss.'),
  stadium(533,'The television quiz used two semicircular sets and a square bank of screens.'),
  stadium(1239,'Four competitors share the television picture during the final.'))
-collections.kart.push(collections.stage.at(-1))
+collections.kart.push(tournamentSign,tournamentFilm,collections.stage.at(-1),
+ tv(119.1,'The square Nintendo 64 sign on the white end panel just before the camera turns down the Mario Kart row.'),
+ tv(121.2,'In the same shot, the camera clears the panel and looks down the aisle past the controller stands.'))
+collections.reel.push(...aislePlans)
 collections.sfc.push(stadium(119,'The Super Famicom bank with its long, curved fabric panels and individual title cards.'))
 collections.bass.push(
  stadium(147.4,'The placard above the set identifies Bass Fishing No. 1. The crew filmed this picture across the aisle.'),
@@ -178,15 +207,21 @@ collections[1].push(
  nico(180.6,'SETA’s blue illuminated lettering over the angled terminals.'),
  nico(195.3,'Morita Shogi 64 on the large display. The report describes text chat during a match.'))
 collections[3].unshift(
- nico(203.45,'Macross Another Dimension above the starry wall. The lettering in the reconstruction comes from this frame. Human’s sign is visible behind it.'),
- nico(201.03,'A high screen and a lower sloping monitor on the left. Look for the pale blue Game Boy section under the red TOMY letters.'),
+ {...nico(201.03,'A high screen and a lower sloping monitor on the left. Look for the pale blue Game Boy section under the red TOMY letters.'),redraw:'tomy-header',
+  redrawNote:'The reconstructed strip combines the Macross, TOMY and Makibaō marks on one surface. Its spacing and colors are approximate.'},
+ nico(203.45,'Macross Another Dimension above the starry wall. This view supplied the shape of the metallic lettering. Human’s sign is visible behind it.'),
  nico(205.38,'A small Nintendo 64 sign identifies the preview. A printed sheet hangs beside the upper screen.'),
  stadium(276.4,'The illuminated TOMY sign bridges the two sections.'),
  stadium(277.2,'Two upper Game Boy monitors and the poster separating them from the space scene.'),
  stadium(280.5,'A second camera looks up at the Macross sign.'))
 collections[5].unshift(stadium(705.5,'The quiz labels Mission: Impossible with the Japanese name Pack-In-Soft. The following sequence supplies the reconstruction’s video.'))
-collections[7].unshift(nico(201.3,'The white sign with a red outline rises above the Tomy booth across the partition.'),nico(203.45,'A closer angle shows the red dot to the left of the Human Entertainment lettering.'))
-collections[8].unshift(tv(390.7,'The JALECO name sits above the blue wave emblem on a white panel. The same shapes appear side by side on the company’s packaging.'))
+const humanPhoto=pageRef('vg01',31,'The light box offers a Nintendo 64 to the winner. The two racing pictures come from the visible parts of the display glass. The sloped white desk is partly hidden.','vg01-human')
+collections[7].unshift(humanPhoto,
+ {...humanPhoto,id:'human-prize',sign:'human-prize',redraw:'human-prize',caption:'The illuminated text above the screens, straightened from the photograph. Glare obscures the end of the second line.',
+  redrawNote:'Our reading of the two lines is “優勝者には NINTENDO64をプレゼント,” offering a Nintendo 64 to the winner. The final letters and the spacing are estimates.'},
+ nico(201.3,'The white sign with a red outline rises above the Tomy booth across the partition.'),nico(203.45,'A closer angle shows the red dot to the left of the Human Entertainment lettering.'))
+collections[8].unshift(tv(390.7,'The JALECO name sits above the blue wave emblem on a white panel. The same shapes appear side by side on the company’s packaging.'),
+ {...humanPhoto,caption:'At the far left, the number 8 and the blue wave mark appear on the side facing Human’s racing exhibit.'})
 collections[9].push(stadium(259,'The wide Turok sign and two Nintendo 64 squares sit above the large video display, framed by greenery.'))
 collections[12].unshift(
  stadium(343.6,'The Hudson name spans a truss above a second row of monitors. The count and programs of these smaller sets are estimates.'),
@@ -266,7 +301,8 @@ export function cutTimes(r){
 }
 export function evidenceFor(t){
  const chapter=t.chapter||reelFor(t.still)
- const list=collections[chapter==='mother'||chapter==='zelda'?chapter:t.key||t.id]||[]
+ const chapterGallery=['mother','zelda','trouble'].includes(chapter)
+ const list=collections[chapterGallery?chapter:t.key||t.id]||[]
  const items=[...(t.upright?collections.upright:[]),...list,...printSources(t)]
  const recording=reels[chapter]
  if(recording?.primary){
@@ -288,7 +324,7 @@ export function evidenceFor(t){
  }
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
  if(t.id===16)items.unshift(awards)
- if(chapter==='mother'||chapter==='zelda'||t.key==='reel'||t.key==='corner')items.push(nextReport)
+ if(chapter==='mother'||chapter==='zelda'||(t.key==='reel'&&chapter!=='trouble')||t.key==='corner')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){
    items.push(pageRef('next26',22,'The accompanying column reproduces five games including Zelda, Star Fox and Wild Choppers. The list on the right is a release schedule, not a floor plan.'))
  }

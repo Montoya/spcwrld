@@ -68,6 +68,7 @@ export function gameList(games) {
       let title = game.name
       if (title === 'Mother 3') title += ' / EarthBound 64'
       if (title === 'Zelda 64') title += ' / Ocarina of Time'
+      if (title === 'Trouble Makers') title += ' / Mischief Makers'
       const name = link(title, 'http://127.0.0.1:5173/#game/' + game.slug) + (game.uncertain ? ' †' : '')
       const areas = [game.location, ...game.locations.filter((x) => x !== game.location)]
       const page = guidePages.get(game.slug)

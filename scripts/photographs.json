@@ -1,0 +1,15 @@
+{
+  "vg01-31": {
+    "url": "https://archive.org/download/Video_Games_1997-01_Magna_Media_DE/Video_Games_1997-01_Magna_Media_DE.pdf",
+    "scale": 6000,
+    "crop": [2220, 3960, 1070, 1070],
+    "detail": "vg01-human",
+    "signs": {
+      "human-prize": [626, 140, [556,242], [978,173], [556,333], [982,280]]
+    },
+    "screens": {
+      "human1": [384, 288, [735,352], [978,326], [738,544], [981,528]],
+      "human2": [224, 168, [485,365], [615,347], [481,475], [616,453]]
+    }
+  }
+}

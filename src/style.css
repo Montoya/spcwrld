@@ -320,6 +320,9 @@ figure+.row, figure+.note{margin-top:0}
 .credit a{font-size:15px;font-weight:700;color:#c2dcff}
 .credit small{display:block;color:#aabada;letter-spacing:.04em;font-size:11px;margin-top:5px}
 .credit p{font-size:14px;color:#d3dff5;line-height:1.41;margin-top:8px}
+.credit [data-redraw]{display:inline-block;padding:7px 12px;min-height:36px;border:1px solid #55698a;background:#1d3252;border-radius:8px;margin-top:9px;color:#f4f7ff;font:700 14px Barlow,sans-serif}
+.credit [data-redraw]:hover,.credit [data-redraw]:focus-visible{background:#294775;border-color:#a8ccff}
+.archive-label.redrawn{color:#92d7ff}
 #viewer{max-width:100%;max-height:100%;margin:0;width:100vw;height:100dvh;box-sizing:border-box;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));border:0;background:#080e1afc;border-radius:0;overscroll-behavior:contain}
 #viewer[open]{display:grid;grid-template-rows:auto 1fr auto;justify-items:center}
 #viewer .archive-strip{width:min(100%,1000px);margin-bottom:12px}
@@ -374,6 +377,7 @@ figure+.row, figure+.note{margin-top:0}
 @media(max-width:396px){
  #viewer .archive-label{font-size:0}
  #viewer .archive-label::after{content:"Archive";font-size:11px}
+ #viewer .archive-label.redrawn::after{content:"AI redraw"}
  #viewer .archive-buttons{gap:3px}
 }
 @media(max-height:500px) and (min-aspect-ratio:1.35){

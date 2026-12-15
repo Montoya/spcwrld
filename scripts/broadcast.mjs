@@ -1,6 +1,6 @@
 // These transfers are originals from the Internet Archive. Supply a folder
-// containing the three original files, or the short aliases listed below.
-// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs]
+// containing the four original files, or the short aliases listed below.
+// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs|tournament]
 import {execFileSync} from 'node:child_process'
 import {existsSync} from 'node:fs'
 import {join} from 'node:path'
@@ -24,6 +24,11 @@ const reference=(input,start,end,name,width=480)=>{
 }
 const photo=(input,at,name,filter='null')=>{
  run('-ss',at,'-i',input,'-vf',filter,'-frames:v',1,'-q:v',2,'public/references/'+name+'.jpg')
+}
+if(!only||only==='clips'||only==='tournament'){
+ // Start at the cut to the truss and end before the television set.
+ reference(stadium,75.55,86.92,'stadium-tournament',512)
+ photo(stadium,84.6,'stadium-84.6')
 }
 if(!only||only==='clips'){
  for(const [key,r] of Object.entries(reels)){
@@ -50,7 +55,7 @@ if(!only||only==='clips'){
 }
 if(!only||only==='photos'){
  const tv=existsSync(catalogue)?catalogue:join(dir,'show96.mp4')
- if(existsSync(tv))photo(tv,390.7,'day-390.7')
+ if(existsSync(tv))for(const at of [119.1,121.2,390.7])photo(tv,at,'day-'+at)
  for(const at of [48,76.2,119,147.4,164.8,259,276.4,277.2,280.5,298.45,302.1,322.94,343.6,346.06,349.93,364.2,369.6,385.38,387.7,389.1,409.7,426.2,444.9,533,608.56,705.5,764.2,768.5,1239]){
    photo(stadium,at,'stadium-'+at)
  }

@@ -3,6 +3,7 @@ import {publisherWalls} from './publisher-walls.js'
 import {exhibitionStands} from './stands.js'
 import {buildRows} from './rows.js'
 import {rooms,seating,pressRoom} from './theater.js'
+import {tournamentGate} from './tournament.js'
 import {builder} from './model.js'
 import {colors,ink,white,red,blue,yellow,green,driveBackdrop,sign,check,banner,still,radial} from './art.js'
 import {booths,feature,chapters} from './archive.js'
@@ -353,7 +354,9 @@ export function createWorld(){
  local(x,0,z,yaw,()=>{
  box(0,4.5,0,24,9,1,'#c5bbaf')
  box(0,.4,2,23,.8,5.1,'#c3bcae')
- panel(0,.46,4.56,22,.61,sign('勝ち抜きトーナメントバトル      •      MARIO KART 64',ink,white,26))
+ // Nintendo photo 8 places the tournament wording on the freestanding
+ // frame in front of the stage. Photo 9 shows the event title here.
+ box(0,.404,4.56,22.983,.787,.031,'#1c397c')
  box(0,4.35,.5,11.61,6.72,.45,charcoal)
  panel(0,4.35,.74,11.2,6.3,sign('',charcoal))
  surface(0,4.35,.75,8.4,stageStill)
@@ -376,6 +379,7 @@ export function createWorld(){
  }
  block(0,2.05,24,5.1)
  seating(b,'stage')
+ tournamentGate(b,halo)
  stop(0,4.65,{key:'stage',title:'Event theater',row:0},6)
  for(const s of [-1,1]){
  for(let i=0;i<5;i++){
@@ -393,7 +397,8 @@ export function createWorld(){
  stage()
  pressRoom(b,halo)
  const {cube,drawCube}=demo()
- rig(10,29.4);rig(43,29.4);rig(-16,6);rig(29,6)
+ // Photo 7 shows an open sightline from the 64DD end to the flags.
+ rig(43,29.4);rig(-16,6);rig(29,6)
  // Overhead directories at both gaps in the display banks.
  function directory(x,z,a,front,back){
  local(x,0,z,a,()=>{
@@ -406,7 +411,6 @@ export function createWorld(){
  }
  directory(27,13,0,'↑   PUBLISHER BOOTHS    01 – 27','NINTENDO 64 ZONE    ↑')
  directory(-28,9,0,'↑   GAME BOY    /    SUPER FAMICOM','EVENT THEATER    ↑')
- directory(-7,26,half,'↑   EVENT THEATER    /    映像','64DD    /    NINTENDO 64    ↑')
  directory(-11,-19,half,'↑   SYMBOLIC ZONE','PUBLISHER BOOTHS    ↑')
  // Soft light around lamps on a single camera-facing instanced plane.
  const glow=radial('halo')

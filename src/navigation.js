@@ -9,7 +9,7 @@ export const places=[
  ['Symbolic Zone',[-28,-19,0,.08],'SF'],
  ['Publisher booths',[31,6,0,.11],'EX'],
  ['Video previews',[17.66,14.44,Math.PI,.03],'V'],
- ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?1.504:p.id===16?3.87:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===7?3.68:[8,12,20,25].includes(p.id)?3.51:2.48),p.id===16?.322:p.id===20?Math.PI+.116:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.075:p.id===25?.153:p.id===12?.209:p.id===7?.291:p.id===8?.163:.111],String(p.id).padStart(2,'0')]),
+ ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?1.504:p.id===16?3.87:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===7?3.68:[8,12,20,25].includes(p.id)?3.51:2.48),p.id===16?.322:p.id===20?Math.PI+.116:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.075:p.id===25?.153:p.id===12?.209:p.id===7?.239:p.id===8?.163:.111],String(p.id).padStart(2,'0')]),
  ['Mario Kart 64',[14.78,35.53,Math.PI,-.078],'MK'],
  ['Star Fox 64',[6.14,23.29,0,-.078],'SF'],
  ['Blast Corps',[32.68,23.29,0,-.078],'BC'],
@@ -24,12 +24,13 @@ export const places=[
  ['Mother 3 / EarthBound 64',[13.34,35.53,Math.PI,.033],'V'],
  ['Zelda 64',[6.14,35.53,Math.PI,.033],'V'],
  ['Momotaro Dentetsu HAPPY',[-22.95,-24.32,0,-.076],'SF'],
- ['Four-screen corner',[.693,13.013,-3*Math.PI/4,-.065],'IV']
+ ['Four-screen corner',[.693,13.013,-3*Math.PI/4,-.065],'IV'],
+ ['Mario Kart tournament',[2.52,26.93,Math.PI/2,.345],'MK']
 ]
 // Stable links open the same poses as the map, with no automatic dialog
 // or unrequested YouTube connection. Regular visits still begin in the aisle.
 export const landmarks={
- 'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,
+ 'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,'tournament':48,'tomy':8,
  momotaro:46,'shining-scorpion':36,compile:21,'rev-limit':6,'64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43,'preview-corner':47
 }
 export function arrival(hash){
@@ -51,6 +52,10 @@ export function nearest(targets,{x,z},yaw){
  for(const t of targets){
  const dx=t.x-x,dz=t.z-z,d=Math.hypot(dx,dz)
  if(d>t.range)continue
+ if(t.face){
+   const {p,n}=t.face
+   if((x-p.x)*n.x+(z-p.z)*n.z<=0)continue
+ }
  const dot=(-dx*Math.sin(yaw)-dz*Math.cos(yaw))/(d||1)
  if(dot<.53&&!['stage','press'].includes(t.info.key))continue
  const distance=d+(1-dot)*1.2
@@ -67,7 +72,8 @@ export function floorMap(pos,yaw){
  ${rect(-55,1,110,11,'#663442')+text(0,6,'MAIN AISLE',2.3)+text(45,6,'NORTH →')+text(-45,6,'← SOUTH')}
  ${group(0,rect(0,13,51,26,'#1c50b4')+text(33,21,'NINTENDO 64',3.25)+text(33,25,'ZONE'))}
  ${group(1,rect(46.9,21,5.7,16,'#d82842')+text(49.75,29,'DD'))}
- ${group(2,rect(-49,13,43,26,'#584cad')+rect(-47,18,6,16,'#302d62')+text(-26,26,'EVENT THEATER',3))}
+ ${group(2,rect(-49,13,43,26,'#584cad')+rect(-47,18,6,16,'#302d62')+text(-31,25,'EVENT',2.83)+text(-31,28,'THEATER',2.83))}
+ ${group(48,rect(-20.5,20.73,12.4,12.4,'#292659')+text(-14.3,28.2,'KART',2.34)+Array.from({length:12},(_,i)=>rect(-18.5+i%6*1.4,22.13+Math.floor(i/6)*1.4,1.42,1.42,(i+Math.floor(i/6))%2?'#fff':'#111520')).join(''))}
  ${group(40,rect(-55,15,10.9,20.5,'#725790')+text(-49.7,24.3,'PRESS',2.2)+text(-49.7,27,'ROOM',2.2))}
  ${group(3,rect(-49,-37,37,36,'#0c806f')+text(-28,-19,'SYMBOLIC ZONE',3))}
  ${group(37,rect(-47.5,-35,4.9,32,'#134753')+text(-45,-19,'GB'))}
@@ -96,6 +102,7 @@ export function drawMini(c,x,z,yaw){
  for(let i=0;i<4;i++)area(-2.92+i*1.49,-.51,1.27,1.02,'#e4e7fd')
  c.restore()
  for(let i=0;i<5;i++)area(-34+3*i,17,1.6,18,'#c5c6fa88')
+ c.strokeStyle='#d4cfff';c.lineWidth=.45;c.strokeRect(-20.5,20.73,12.4,12.4)
  c.restore()
  c.save();c.translate(190+x*3.15,120+z*2.54);c.rotate(-yaw)
  c.fillStyle='#ffed7655';c.beginPath();c.moveTo(0,0);c.arc(0,0,48,-2.28,-.86);c.fill()

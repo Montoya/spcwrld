@@ -35,7 +35,7 @@ export const publisherDisplays={
  4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','n64','Multi Racing Championship']],
  5:[['18-mission','video','Mission: Impossible'],['18-fish','sfc','Fune Tarō']],
  6:[['fam14-106-spirits1','video','Super Robot Spirits'],['18-knight','sfc','Dragon Knight 4'],['swguide-18-dokyu1','sfc','Dōkyūsei 2']],
- 7:[['egm-116-human','n64','Human Grand Prix']],
+ 7:[['vg01-31-human1','n64','Human Grand Prix']],
  8:[['17-jal','gb','Tetris Plus']],
  9:[...[539.35,539.75,540.5,541,541.5,542,542.5,543].map(id=>[id,'n64','Turok']),[540,'video','Turok','turok']],
  10:[['17-koei','video','Mahjong 64']],
@@ -72,7 +72,7 @@ export const hudsonUpper=['tv-bomb-56','fam11-86-train3','mex97-31-bida1','fam11
 export const twistWall=['mex97-29-cham1','17-cham','mex97-29-cham2']
 export const fileFor=id=>(typeof id==='number'?'vhs-':/^\d+-/.test(id)?'guide-':'')+id+'.jpg'
 export const pathFor=id=>(import.meta.env?.BASE_URL||'./')+'screens/'+fileFor(id)
-export const stageStill=85,kemcoStill=553,humanStill='mex97-30-human1'
+export const stageStill=85,kemcoStill=553,humanStill='vg01-31-human2'
 export const setaUpper=['fam13-126-ika1','mex97-26-shogi1',null,410,'mex97-24-wild2']
 export const uprightBank=[
  ['star',177],['blast',291],['star',186],['blast',270],

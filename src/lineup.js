@@ -11,7 +11,7 @@ const aliases = {
   'Yoshi’s Island 64': 'Yoshi’s Story',
   'Goemon 5': 'Mystical Ninja',
   'Blade & Barrel': 'Knife Edge',
-  'Trouble Makers': 'Mischief Makers',
+  'Trouble Makers': 'Mischief Makers Yuke Yuke!! Go! Go! ゆけゆけ!!トラブルメーカーズ Treasure Enix エニックス',
   '3D Shooting': 'AeroFighters Assault Sonicwings Sonic Wings Assault',
   Macross: 'Another Dimension マクロス',
   'Blast Corps': 'Blast Dozer',

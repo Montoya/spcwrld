@@ -25,6 +25,8 @@ const icons=()=>createIcons({icons:{Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,Ci
 icons()
 const budget=frameBudget(device)
 const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||innerWidth<=650
+// A direct screening link should land in the same row as a mobile program tap.
+const defaultSeat=touch?0:2
 document.body.classList.toggle('touch',touch)
 if(!document.fullscreenEnabled)$('#full').hidden=true
 let renderer
@@ -44,7 +46,7 @@ const animateScreens=sequences(screens)
 const mini=$('#mini canvas').getContext('2d')
 const pos=camera.position
 let redraw=true,room='stage',stopStream,closeup
-let yaw,pitch,current,watching=false,seat=2,film=panelFilm,returnTo,ambient=true,photo
+let yaw,pitch,current,watching=false,seat=defaultSeat,film=panelFilm,returnTo,ambient=true,photo
 let quiet=false,hideTimer
 function interfaceMode(hide){
  quiet=hide
@@ -242,16 +244,17 @@ function inspect(){
  const references=['13-gallery','13-dk','13-kirby','17-compile','17-jwing','17-tomgb'].includes(gameID)?[...t.refs,'boyAds']:t.refs
  show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(references)+'</details>','exhibit')
  gallery($('.evidence'),t)
- if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=2;sit(t.id===1?402:0)}
+ if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=defaultSeat;sit(t.id===1?402:0)}
  if($('#stadium-screening'))$('#stadium-screening').onclick=()=>{
-   room='stage';film=stadiumFilm;seat=touch?0:2
-   sit(episode,stadiumExcerpt(t))
+   room='stage';film=stadiumFilm;seat=defaultSeat
+   if(t.key==='tournament')sit(episode,null,null,{...films[film],excerpt:'stadium-tournament',poster:'stadium-76.2'})
+   else sit(episode,stadiumExcerpt(t))
  }
  if($('#shop-tape'))$('#shop-tape').onclick=()=>{
-   room='stage';film=shopFilm;seat=2
+   room='stage';film=shopFilm
    sit(shopTime,null,screens.find(s=>s.id===t.still),{...films[shopFilm],name:headline+' · 1996 shop tape',end:shopEnds[gameID]})
  }
- if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=2;sit(reels[cue].reportStart??chapters[cue][1],cue)}
+ if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=defaultSeat;sit(reels[cue].reportStart??chapters[cue][1],cue)}
  if($('#photo')){
  $('#photo').onchange=async e=>{
  const file=e.target.files[0]
@@ -296,7 +299,7 @@ function program(){
    // Start playback inside the tap so mobile browsers see the user gesture.
    main.querySelectorAll('[data-film]').forEach(el=>el.onclick=()=>{
      film=Number(el.dataset.film)
-     seat=0
+     seat=defaultSeat
      sit()
    })
    return

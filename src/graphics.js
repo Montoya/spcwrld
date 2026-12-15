@@ -8,15 +8,27 @@ export const signFile=key=>{
  const name=parts[key]?.[0]||key
  return 'signs/'+name+(vectorSigns.has(name)?'.svg':'.jpg')
 }
-function sheet(name){
- if(!sheets.has(name)){
+// World prints and archive plates are deliberately separate. A source
+// card must never use a reconstruction as evidence for the sign.
+export const redraws=new Set([
+ 'tomy-header','seta-front','bottom-up','kemco-front','jss-front','video-system',
+ 'race-title','race-legend','human-prize','banpresto-jp'
+])
+const crops={
+ // The small back sign uses just the central word from the front.
+ tomy:['tomy-header',.372,.271,.25,.387]
+}
+export const redrawFor=key=>crops[key]?.[0]||(redraws.has(key)?key:null)
+export const redrawFile=name=>'signs/redrawn/'+name+'.webp'
+function sheet(file){
+ if(!sheets.has(file)){
    const photo=new Image()
    photo.decoding='async'
    photo.fetchPriority='low'
-   photo.src=(import.meta.env?.BASE_URL||'./')+signFile(name)
-   sheets.set(name,photo)
+   photo.src=(import.meta.env?.BASE_URL||'./')+file
+   sheets.set(file,photo)
  }
- return sheets.get(name)
+ return sheets.get(file)
 }
 // Fractional insets on the extracted page detail.
 const parts={
@@ -54,8 +66,9 @@ function mountTurok(c,photo,w,h){
 
 // Retain the proportions of the printed piece even on a long fascia.
 export function printed(key,aspect,paper=white){
- const [source,x,y,sw,sh]=parts[key]||[key,0,0,1,1]
- const width=Math.round(Math.min(1344,Math.max(384,aspect*320)))
+ const redraw=redrawFor(key)
+ const [source,x,y,sw,sh]=crops[key]||(!redraw&&parts[key])||[key,0,0,1,1]
+ const width=key==='tomy-header'?2000:Math.round(Math.min(1344,Math.max(384,aspect*320)))
  const height=Math.round(width/aspect)
  const cacheKey='print:'+key+':'+aspect+':'+paper
  const mat=paint(cacheKey,width,height,c=>{
@@ -67,7 +80,7 @@ export function printed(key,aspect,paper=white){
  const prepare=mat.onBeforeRender
  mat.onBeforeRender=()=>{
  prepare()
- const photo=sheet(source)
+ const photo=sheet(redraw?redrawFile(redraw):signFile(source))
  const draw=()=>{
    const ctx=mat.map.image.getContext('2d')
    const w=sw*photo.width,h=sh*photo.height
@@ -75,16 +88,26 @@ export function printed(key,aspect,paper=white){
    ctx.save()
    ctx.translate((width-factor*w)/2,(height-factor*h)/2)
    ctx.imageSmoothingQuality='high'
-   if(key==='compile-word')ctx.filter='contrast(155%) saturate(180%)'
+   if(redraw&&paper===white&&key!=='tomy-header')ctx.globalCompositeOperation='multiply'
    if(key==='jaleco-word')ctx.filter='grayscale(100%) contrast(225%)'
-   if(key==='coconuts')ctx.filter='contrast(162%)'
+   // The thin, screened ink on these two scans disappears at aisle
+   // distance. Reprint the same pixels on the board, preserving the
+   // paper tone and the original letter shapes. Gallery scans stay raw.
+   const overprint=key==='coconuts'||key==='compile-word'
+   if(overprint){
+     ctx.globalCompositeOperation='multiply'
+     if(key==='compile-word')ctx.filter='contrast(118%)'
+   }
    if(key==='culture'||key==='jaleco-emblem'){
      ctx.beginPath()
      ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
      ctx.clip()
    }
    if(key==='turok')mountTurok(ctx,photo,factor*w,factor*h)
-   else ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
+   else{
+     const passes=overprint?2:1
+     for(let i=0;i<passes;i++)ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
+   }
    ctx.restore()
    mat.map.needsUpdate=true
  }

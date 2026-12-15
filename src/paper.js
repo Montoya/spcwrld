@@ -16,7 +16,8 @@ export const printSets=[
  ['swguide-18-chalvo1','chalvo-2-chalvo1','chalvo-2-chalvo2','chalvo-6-chalvo1'],
  ['swguide-18-dokyu1','fam13-60-dokyu1','fam13-60-dokyu2'],
  ['18-knight','fam13-60-knight2','mex97-33-knight1'],
- ['egm-116-human','mex97-30-human1'],
+ // Opposite offsets put the photographed Human monitors together.
+ ['egm-116-human','vg01-31-human1','mex97-30-human1','vg01-31-human2'],
  ['17-jal',...strip('mex97-36-jal',2),...strip('fam14-81-jal',4)],
  ['17-koei','fam12-15-koei1',...strip('fam13-127-koei',3)],
  ['16-street','mex97-32-street1'],

@@ -19,6 +19,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     for (const side of [-1,1]) {
       const x = (p.w / 2 - .023) * side
       box(x, (height - .91) / 2, front + .023, .046, height - .91, .06, silver)
+      if (p.id === 8 && side > 0) continue // Jaleco has its own vertical number board.
       panel(side * (p.w / 2 + .01), height - .47, -2.546, .8, .8,
         sign(String(p.id).padStart(2, '0'), ink, white, 1), side * Math.PI / 2)
     }
@@ -62,9 +63,9 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     for (const x of [-.535, .307, 1.541]) {
       box(x, 1.521, front + .039, .036, 3.02, .079, silver)
     }
-    fascia('macross', -1.651, 3.476, 1.552, .847, '#ece4cc')
-    fascia('tomy', .426, 3.466, 1.249, .441)
-    fascia('makibao', 1.944, 3.558, 1.482, .59)
+    // A single printed face. Never mount the three cropped source
+    // photographs here, as their different backgrounds form visible seams.
+    fascia('tomy-header', 0, 3.48, p.w - .012, .878, '#fdfbf4')
     // Pinpoints on the wall are physical decoration only. Both pictures
     // on the glass use independently timed frames of the original film.
     b.detail(12, () => {
@@ -90,9 +91,16 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     // Video Games, January 1997, p. 30. The racing picture on the left
     // is smaller. The white console desk and the truss are partly hidden.
     wall(p, '#414047', 'human', 4.674)
-    const [id, platform, title] = publisherDisplays[7][0]
-    fascia('n64-word', 0, 4.235, 2.237, .326)
-    box(0, 3.456, front + .149, 3.101, .454, .341, '!#ffebbc')
+    const [id] = publisherDisplays[7][0]
+    // The gallery preserves the glare on the prize board in the original
+    // PDF. The fascia uses a readable interpretation of the two lines.
+    box(-.221, 3.464, front + .058, 3.35, .634, .115, '#242226')
+    panel(-.221, 3.464, front + .129, 3.24, .603, printed('human-prize', 5.37, '#211d1c'))
+    truss(0, 3.981, front + .331, 6.69, 0, .034)
+    box(0, 3.994, front + .552, 2.845, .526, .065, glass)
+    panel(0, 3.994, front + .593, 2.416, .35, wordmark(6.9))
+    box(-2.503, 3.515, front + .219, .675, .535, .514, '#222024', .13, .245)
+    for (const x of [-2.737, -2.272]) pole(x, 3.817, front + .264, .037, .256, charcoal)
     for (const s of [-1, 1]) {
       box(s * 4.39, 1.89, front + .043, 2.196, 3.752, .101, '#dedbd6')
       for (const a of [-.169, .169]) pole(s * 3.17 + a, 1.909, front + .216, .042, 3.807, silver)
@@ -102,16 +110,37 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
           [x - dx, (j + 1) * .406 + .083, front + .216], .032, silver)
       }
     }
-    monitor(.207, 2.167, 2.473, id)
-    monitor(-2.043, 2.370, 1.352, humanStill)
-    local(.207, 0, -2.408, 0, () => pedestal(platform, id, title, 7))
+    monitor(.207, 2.143, 2.466, id)
+    monitor(-2.043, 2.488, 1.352, humanStill)
+    // Broad white console seen below the displays. The crowd hides the
+    // controls. Use the covered Nintendo model in a recessed center tray.
+    local(-.193, 0, -1.072, 0, () => {
+      const shell = '#e9e7df'
+      shadow(0, .074, 4.316, 1.895)
+      box(0, .077, -.117, 2.777, .141, .845, '#656670')
+      box(0, .397, -.13, 2.735, .656, .798, shell)
+      box(0, .72, -.012, 3.044, .274, 1.073, shell)
+      box(0, .861, .126, 1.27, .03, .786, charcoal)
+      box(0, .991, -.432, 3.03, .378, .234, shell)
+      for (const s of [-1,1]) {
+        const x = s * 1.089
+        round(x, .991, .003, .861, .371, 1.026, shell, .312)
+        box(x, 1.12, .238, .601, .023, .086, charcoal, .312)
+        for (let j = 0; j < 4; j++) {
+          box(x, 1.146 + j * .012, .158 - j * .037, .439, .016, .012, '#87898d', .312)
+        }
+        round(s * 1.464, .995, .013, .117, .436, 1.031, shell, .312)
+        box(s * 1.526, .834, .214, .008, .035, .251, silver, .31)
+      }
+      kit.display(0, .889, .008, false)
+    })
     station(p, 0, .207)
     // The camera facing Tomy shows the reverse side of the Human sign.
     // The height and width of the supports are inferred from that sightline.
-    for (const side of [-1, 1]) box(side * 1.438, 5.231, -4.173, .143, 1.178, .143, silver)
-    box(0, 6.57, -4.173, 4.74, 1.712, .28, '#f7f5ed')
+    for (const side of [-1, 1]) box(side * 1.438, 5.231, -3.772, .143, 1.178, .143, silver)
+    box(0, 6.57, -3.772, 4.74, 1.712, .28, '#f7f5ed')
     for (const side of [-1, 1]) {
-      panel(0, 6.57, -4.173 + side * .151, 4.638, 1.68,
+      panel(0, 6.57, -3.772 + side * .151, 4.638, 1.68,
         printed('human-front', 2.76, '#fff'), side < 0 ? Math.PI : 0)
     }
   }
@@ -125,6 +154,12 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     box(x, 2.276, front + .143, 2.102, 3.712, .21, glass)
     panel(x, 3.615, front + .26, 1.772, .482, printed('jaleco-word', 3.68))
     panel(x, 2.587, front + .26, 1.306, 1.298, printed('jaleco-emblem', 1.006))
+    // The side-facing panel is visible on the edge of the Human photograph.
+    const side = p.w / 2
+    box(side - .047, 2.295, -2.32, .119, 2.212, .681, glass)
+    panel(side + .024, 3.05, -2.32, .536, .461, sign('8', white, ink, 1.16), Math.PI / 2)
+    panel(side + .024, 2.61, -2.32, .605, .166, printed('jaleco-word', 3.64), Math.PI / 2)
+    panel(side + .024, 2.154, -2.32, .565, .56, printed('jaleco-emblem', 1.01), Math.PI / 2)
     panel(1.03, 3.72, front + .12, 1.64, .32, transfer('gameboy', '#343494'))
     monitor(1.028, 2.088, 1.796, id)
     local(1.028, 0, -2.45, 0, () => pedestal(platform, id, title, 8))
@@ -279,8 +314,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     // Famimaga 64, 13 December, p. 14. The photo shows one N64 set and
     // two SFC sets separated by a poster. Desks are below the frame.
     wall(p, '#e1dde6', 'banpresto', 3.749)
-    fascia('banpresto-mask', -1.263, 3.273, 1.016, .319, '#fff')
-    fascia('banpresto-jp', .63, 3.268, 2.629, .342, '#fff')
+    fascia('banpresto-jp', .014, 3.285, 4.04, .455)
     for (const x of [-1.228, .015, 1.165]) box(x, 1.412, front + .018, .027, 2.824, .051, silver)
     const xs = [-1.84, -.607, 1.815]
     panel(.594, 1.684, front + .027, .981, 1.29, printed('banpresto-ad', .76))

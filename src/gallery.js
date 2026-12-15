@@ -1,5 +1,6 @@
 import {youtubePlayer} from './recordings.js'
 import {evidenceFor,imageURL} from './evidence.js'
+import {redrawFile} from './graphics.js'
 
 // The note and the full-page viewer share a page number. Reading never
 // starts a timer. Motion in the hall is independent of these controls.
@@ -8,10 +9,12 @@ export function gallery(host,subject){
  if(!pages.length||!host)return
  const viewer=document.querySelector('#viewer')
  let index=0
+ let showRedraw=false
  // The game index opens the original guide directly. Leave its search
  // results intact while the full-size viewer is open.
  const small=host.matches('button')?null:document.createElement('section')
  const step=direction=>{
+   showRedraw=false
    index=(index+pages.length+direction)%pages.length
    update()
  }
@@ -70,12 +73,17 @@ export function gallery(host,subject){
     </${expanded?'div':'button'}>
     ${expanded?'<video controls playsinline hidden preload="none"></video><div class="host-film" hidden></div>':''}
     <div class="credit" aria-live="polite">
-      <a target="_blank" rel="noopener"></a><small></small><p></p>
+      <a target="_blank" rel="noopener"></a><small></small>
+      <button type="button" data-redraw hidden></button><p></p>
     </div>`
    const surface=root.querySelector('.original')
    const img=surface.querySelector('img')
    root.querySelector('[data-prev]').onclick=()=>step(-1)
    root.querySelector('[data-next]').onclick=()=>step(1)
+   root.querySelector('[data-redraw]').onclick=()=>{
+     showRedraw=!showRedraw
+     update()
+   }
    const magnified=()=>surface.classList.contains('magnified')
    let drag,swiped=false
    surface.onpointerdown=e=>{
@@ -125,16 +133,23 @@ export function gallery(host,subject){
  }
  function update(){
    const item=pages[index]
+   const redrawn=showRedraw&&!!item.redraw
    if(viewer.open)zoom(false)
    for(const root of [small,viewer.open&&viewer].filter(Boolean)){
      root.querySelector('[data-count]').textContent=(index+1)+' / '+pages.length
+     const label=root.querySelector('.archive-label')
+     label.textContent=redrawn?'AI-assisted redraw':'From the archive'
+     label.classList.toggle('redrawn',redrawn)
+     const compare=root.querySelector('[data-redraw]')
+     compare.hidden=!item.redraw
+     compare.textContent=redrawn?'Show original':'Compare AI redraw'
      const img=root.querySelector('img')
-     img.alt=item.caption
-     img.classList.toggle('sign-plate',!!item.sign)
-     const url=imageURL(item)
+     img.alt=redrawn?'Reconstructed sign based on '+item.name:item.caption
+     img.classList.toggle('sign-plate',!!item.sign||redrawn)
+     const url=redrawn?import.meta.env.BASE_URL+redrawFile(item.redraw):imageURL(item)
      const surface=root.querySelector('.original')
      if(root===small){
-       const label=item.youtube?'Play '+item.ref:item.video?'Play archival clip':'Enlarge source'
+       const label=redrawn?'Enlarge redraw':item.youtube?'Play '+item.ref:item.video?'Play archival clip':'Enlarge source'
        surface.setAttribute('aria-label',label)
        surface.classList.toggle('comparison',!!item.youtube)
        if(item.youtube)surface.dataset.movie='▶  '+item.ref+' · YouTube'
@@ -166,10 +181,11 @@ export function gallery(host,subject){
        img.src=url
      }
      const a=root.querySelector('.credit a')
-     a.textContent=item.name+' ↗'
+     a.textContent=(redrawn?'Source · ':'')+item.name+' ↗'
      a.href=item.url
-     root.querySelector('.credit small').textContent=item.date+' · '+item.ref
-     root.querySelector('.credit p').textContent=item.caption
+     root.querySelector('.credit small').textContent=redrawn?'Reconstruction · ImageGen':item.date+' · '+item.ref
+     root.querySelector('.credit p').textContent=redrawn?
+       (item.redrawNote||'The walkthrough uses this redraw to make the lettering legible. Details of the print and placement are approximate.'):item.caption
    }
  }
  if(!small){
@@ -190,7 +206,7 @@ export function gallery(host,subject){
     watch.type='button'
     watch.textContent=page.ref==='Gameplay comparison'?'▶  Compare gameplay':('▶  '+page.ref)
     watch.setAttribute('aria-label',watch.textContent.slice(3)+' on YouTube')
-    watch.addEventListener('click',()=>{index=comparison;open()})
+    watch.addEventListener('click',()=>{showRedraw=false;index=comparison;open()})
     small.append(watch)
  }
 }
