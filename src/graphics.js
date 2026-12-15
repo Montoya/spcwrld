@@ -12,11 +12,12 @@ export const signFile=key=>{
 // card must never use a reconstruction as evidence for the sign.
 export const redraws=new Set([
  'tomy-header','seta-front','bottom-up','kemco-front','jss-front','video-system',
- 'race-title','race-legend','human-prize','banpresto-jp'
+ 'race-title','race-legend','human-prize','banpresto-jp','jaleco','coconuts','compile-word','race-medallion'
 ])
 const crops={
  // The small back sign uses just the central word from the front.
- tomy:['tomy-header',.372,.271,.25,.387]
+ tomy:['tomy-header',.372,.271,.25,.387],
+ 'jaleco-word':['jaleco',0,0,1,.293]
 }
 export const redrawFor=key=>crops[key]?.[0]||(redraws.has(key)?key:null)
 export const redrawFile=name=>'signs/redrawn/'+name+'.webp'
@@ -32,8 +33,6 @@ function sheet(file){
 }
 // Fractional insets on the extracted page detail.
 const parts={
- 'jaleco-word':['jaleco',.36,.228,.633,.532],
- 'jaleco-emblem':['jaleco',.018,.019,.334,.939],
  'compile-word':['compile',.009,.749,.982,.248],
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
@@ -68,7 +67,7 @@ function mountTurok(c,photo,w,h){
 export function printed(key,aspect,paper=white){
  const redraw=redrawFor(key)
  const [source,x,y,sw,sh]=crops[key]||(!redraw&&parts[key])||[key,0,0,1,1]
- const width=key==='tomy-header'?2000:Math.round(Math.min(1344,Math.max(384,aspect*320)))
+ const width=key==='tomy-header'?2000:key==='race-medallion'?1024:Math.round(Math.min(1344,Math.max(384,aspect*320)))
  const height=Math.round(width/aspect)
  const cacheKey='print:'+key+':'+aspect+':'+paper
  const mat=paint(cacheKey,width,height,c=>{
@@ -89,25 +88,13 @@ export function printed(key,aspect,paper=white){
    ctx.translate((width-factor*w)/2,(height-factor*h)/2)
    ctx.imageSmoothingQuality='high'
    if(redraw&&paper===white&&key!=='tomy-header')ctx.globalCompositeOperation='multiply'
-   if(key==='jaleco-word')ctx.filter='grayscale(100%) contrast(225%)'
-   // The thin, screened ink on these two scans disappears at aisle
-   // distance. Reprint the same pixels on the board, preserving the
-   // paper tone and the original letter shapes. Gallery scans stay raw.
-   const overprint=key==='coconuts'||key==='compile-word'
-   if(overprint){
-     ctx.globalCompositeOperation='multiply'
-     if(key==='compile-word')ctx.filter='contrast(118%)'
-   }
-   if(key==='culture'||key==='jaleco-emblem'){
+   if(key==='culture'){
      ctx.beginPath()
      ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
      ctx.clip()
    }
    if(key==='turok')mountTurok(ctx,photo,factor*w,factor*h)
-   else{
-     const passes=overprint?2:1
-     for(let i=0;i<passes;i++)ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
-   }
+   else ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
    ctx.restore()
    mat.map.needsUpdate=true
  }

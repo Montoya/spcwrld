@@ -4,7 +4,7 @@ import { partnerScreens, publisherDisplays, twistWall, hudsonUpper, humanStill }
 
 // Wall-mounted sets and lower raked monitors in the two Japanese floor
 // reports. These dimensions interpolate between the photos and the plan.
-export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss) {
+export function publisherWalls(b, kit, surface, stream, counter, pedestal, { truss, tower }) {
   const { box, round, panel, pole, stop, block, shadow, local } = b
   const silver = '#c8cbd1', charcoal = '#171927', glass = '!#fffdf2'
   const front = -1.94
@@ -103,12 +103,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     for (const x of [-2.737, -2.272]) pole(x, 3.817, front + .264, .037, .256, charcoal)
     for (const s of [-1, 1]) {
       box(s * 4.39, 1.89, front + .043, 2.196, 3.752, .101, '#dedbd6')
-      for (const a of [-.169, .169]) pole(s * 3.17 + a, 1.909, front + .216, .042, 3.807, silver)
-      for (let j = 0; j < 9; j++) {
-        const x = s * 3.17, dx = j % 2 ? .169 : -.169
-        b.rod([x + dx, j * .406 + .083, front + .216],
-          [x - dx, (j + 1) * .406 + .083, front + .216], .032, silver)
-      }
+      tower(s * 3.17, .018, 3.721, front + .331, .169, 9, .042)
     }
     monitor(.207, 2.143, 2.466, id)
     monitor(-2.043, 2.488, 1.352, humanStill)
@@ -148,18 +143,16 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
   function jaleco(p) {
     // Game Catalogue II at 6:30. The exact position within the
     // stand is uncertain. Match the photographed vertical arrangement.
-    wall(p, '#38527c', 'jaleco', 4.16)
+    wall(p, '#38527c', 'jaleco-word', 4.16)
     const [id, platform, title] = publisherDisplays[8][0]
     const x = -1.461
     box(x, 2.276, front + .143, 2.102, 3.712, .21, glass)
-    panel(x, 3.615, front + .26, 1.772, .482, printed('jaleco-word', 3.68))
-    panel(x, 2.587, front + .26, 1.306, 1.298, printed('jaleco-emblem', 1.006))
+    panel(x, 2.91, front + .26, 1.877, 1.927, printed('jaleco', .974))
     // The side-facing panel is visible on the edge of the Human photograph.
     const side = p.w / 2
     box(side - .047, 2.295, -2.32, .119, 2.212, .681, glass)
     panel(side + .024, 3.05, -2.32, .536, .461, sign('8', white, ink, 1.16), Math.PI / 2)
-    panel(side + .024, 2.61, -2.32, .605, .166, printed('jaleco-word', 3.64), Math.PI / 2)
-    panel(side + .024, 2.154, -2.32, .565, .56, printed('jaleco-emblem', 1.01), Math.PI / 2)
+    panel(side + .024, 2.34, -2.32, .626, .644, printed('jaleco', .974), Math.PI / 2)
     panel(1.03, 3.72, front + .12, 1.64, .32, transfer('gameboy', '#343494'))
     monitor(1.028, 2.088, 1.796, id)
     local(1.028, 0, -2.45, 0, () => pedestal(platform, id, title, 8))
@@ -191,16 +184,10 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss
     box(0, .107, front + .038, p.w, .182, .164, charcoal)
     shadow(0, -1.187, p.w * 1.47, 4.76)
     block(0, -2.52, p.w, 4.39)
-    truss(0, 3.175, front + .028, p.w, 0, .034)
+    truss(0, 3.175, front, p.w, 0, .034)
     truss(0, 5.116, front, p.w, 0, .04)
     for (const s of [-1, 1]) {
-      for (const offset of [-.115, .115]) {
-        pole(s * 3.312 + offset, 4.188, front, .049, 2.449, frame)
-      }
-      for (let j = 0; j < 8; j++) {
-        const start = 3.16 + j * .262, x = s * 3.312, dx = j % 2 ? .115 : -.115
-        b.rod([x + dx, start, front], [x - dx, start + .262, front], .025, frame)
-      }
+      tower(s * 3.312, 3.435, 4.856, front, .115, 5, .044)
       panel(s * (p.w / 2 + .012), 2.5, -2.657, .784, .784, sign('12', ink, white, 1), s * Math.PI / 2)
     }
     // Preserve the transparent outlines of the corporate mark. The

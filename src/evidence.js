@@ -85,17 +85,25 @@ function previewFilm(key,still,caption,duration){
 }
 const nextReport=pageRef('next26',20,'Despite the headline year, page 18 describes 22–24 November 1996. The reporters saw both Mother 3 and Zelda 64 briefly on tape.')
 const awards=pageRef('cc63',12,'Look behind the prizewinners on the right. Two Game Boy signs sit above high screens and angled play stations. The report describes the crowd calling out “Fire!” together.')
-const kartPoster=pageRef('fam11',116,'At the foot of this ad Nintendo lists the knockout tournament for November 23 and a public recording of 64 Mario Stadium for November 24. The tire graphic appears over the aisle in Nintendo’s photograph.')
+const kartPoster={
+ ...pageRef('fam11',116,'Nintendo lists the knockout tournament for November 23 and a public recording of 64 Mario Stadium for November 24. Compare the eight names around the tire with the sign over the aisle.'),
+ redraw:'race-medallion',
+ redrawNote:'The kart is a contributor’s copy of the artwork. ImageGen supplied the bare tire. The names and colors follow this advertisement. The height and crop follow Nintendo’s photograph.'
+}
 const tournamentSign={
  ...noa(8,'The round panel sits above the title and a white base. The lower sign reads 勝ち抜きトーナメントバトル, or “knockout tournament battle.”'),
  redraw:'race-title',
- redrawNote:'This redraw supplies the rectangular title panel. The circular print above it comes from the original photograph. The frame dimensions are estimates.'
+ redrawNote:'This is the rectangular title below the kart. Compare the round sign on the magazine ad in this gallery. The frame dimensions are estimates.'
 }
 const tournamentFilm={
  ...stadium(76.2,'The flags flank a square frame. Look through to the second beam and the screen on the far stage. The camera then cuts to the players at station B.'),
  video:'stadium-tournament.mp4',duration:11.4
 }
-const tournamentView=noa(7,'Follow the Nintendo 64 aisle to the pair of white towers. The circular sign stands in front of the screen on the far wall.')
+const tournamentView={
+ ...noa(7,'Follow the Nintendo 64 aisle to the pair of white towers. The circular sign stands in front of the screen on the far wall.'),
+ redraw:'race-legend',
+ redrawNote:'The lower light box reads 勝ち抜きトーナメントバトル. Its blue lettering follows the closer view in Nintendo’s next photograph, number 8.'
+}
 const wonderAd=pageRef('fam11',108,'The Enix advertisement dates the release of Wonder Project J2 to 22 November, press day at the show.')
 const aislePlans=[
  pageRef('swguide',8,'The distributed guide shows eleven stations facing the main aisle. Across the gap, the fifteen sets on the right face only into the Nintendo 64 Zone.','swguide-rows'),

@@ -189,3 +189,16 @@ Output only a single clean, flat, rectified, print-ready face of the sign on pur
 ```
 
 </details>
+
+## race-tire
+
+[Displayed artwork](public/signs/redrawn/race-tire.webp) · [Reference 1](public/references/fam11-116.jpg) · [Reference 2](public/references/8.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Isolated object. Make a clean unlettered printing base for a circular 1996 event sign. Restore ONLY the SINGLE BLACK RUBBER TIRE RING printed in the background of the first (Japanese magazine advertisement) reference, as also seen on the round sign in photo 2. Remove all other content. A precisely face-on full circular tire ring, outside silhouette perfectly circular with subtle little tread peaks every few degrees. Use the original dark near-black satin face shading gently graduating to a warm gray/chrome lip on the inside. A very fine off-white outline just inside its outer edge as in the ad, a thin bright silver trim around its inside edge, and the little irregular jagged reflective silver rim inside. Its inner opening diameter is 74% of its outside diameter. Keep the sidewall smooth, broad, completely blank and very dark for separately typeset text. No lettering, no colored marks, no text whatsoever, no vehicle, people, characters, symbols, spokes, hub, graphics or scenery. Leave a blank solid white flat circular disc inside the ring, straight-on like the original, no shadows in that white space. Square image, tire stands upright in the frame, completely centered and uncropped with a slim transparent margin all around, alpha transparency outside the tread. Preserve the clean simple airbrushed 1996 illustration style, no modern glossy studio effects, no perspective.
+```
+
+</details>

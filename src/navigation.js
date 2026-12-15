@@ -30,7 +30,7 @@ export const places=[
 // Stable links open the same poses as the map, with no automatic dialog
 // or unrequested YouTube connection. Regular visits still begin in the aisle.
 export const landmarks={
- 'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,'tournament':48,'tomy':8,
+ 'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,'tournament':48,'tomy':8,'human':12,
  momotaro:46,'shining-scorpion':36,compile:21,'rev-limit':6,'64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43,'preview-corner':47
 }
 export function arrival(hash){

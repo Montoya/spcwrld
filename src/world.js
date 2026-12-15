@@ -5,6 +5,7 @@ import {buildRows} from './rows.js'
 import {rooms,seating,pressRoom} from './theater.js'
 import {tournamentGate} from './tournament.js'
 import {builder} from './model.js'
+import {rigging} from './rigging.js'
 import {colors,ink,white,red,blue,yellow,green,driveBackdrop,sign,check,banner,still,radial} from './art.js'
 import {booths,feature,chapters} from './archive.js'
 import {uprightBank,publisherDisplays,kemcoStill,stageStill,reelFor} from './displays.js'
@@ -30,18 +31,8 @@ export function createWorld(){
  function halo(x,y,z,size){
  bulbs.push([point(x,y,z),size])
  }
- function truss(x,y,z,len,rot=0,r=.06){
- local(x,y,z,rot,()=>{
- for(const h of [-.26,.26])for(const d of [-.17,.17])box(0,h,d,len,r,r,silver)
- const n=Math.ceil(len/.65)
- for(let i=0;i<n;i++){
- const sx=-len/2+i*len/n
- const h=i%2?.25:-.25
- rod([sx,h,.16],[sx+len/n,-h,.16],r*.8,silver,'box')
- if(i%2===0)box(sx,0,0,r,.5,.34,steel)
- }
- })
- }
+ const riggingKit=rigging(b)
+ const {truss}=riggingKit
  const {tree:plant}=plants(b)
  function hall(){
  floor(0,0,112,88,'#979fad',-.008)
@@ -251,7 +242,7 @@ export function createWorld(){
  })
  }
  const stands=exhibitionStands(b,kit,surface,stream,halo)
- const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,truss)
+ const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,riggingKit)
  function publisher(p){
  const {id,w,x,z,dir}=p
  local(x,0,z,dir<0?pi:0,()=>{

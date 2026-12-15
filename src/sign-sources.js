@@ -36,7 +36,7 @@ const records = {
   7: ['Human Grand Prix II · manual', 'https://www.gamingalexandria.com/highquality/sfc/Human%20Grand%20Prix%20II/Human%20Grand%20Prix%20II%20-%20Manual.pdf#page=36', matched,
     'The back cover has the red outline and dot seen above Tomy. The height is estimated from the sightline across the stands.', nico+'?start=201'],
   8: ['Big Run · Japanese box', closeup('jaleco'), matched,
-    'The broadcast shows the name above the wave symbol. The two pieces of this horizontal print are mounted vertically here.', tvURL+'?start=390'],
+    'The broadcast shows the name above the wave symbol. The reconstructed panel follows that vertical arrangement.', tvURL+'?start=390'],
   9: ['Acclaim · official guide', booklet(10), matched,
     'The Japanese advertisement supplies both the company mark and the Turok title. The overhead cube appears in the French report.', 'https://www.abandonware-magazines.org/affiche_mag.php?mag=51&num=6971&album=oui'],
   10: ['Super Mahjong Taikai · box', closeup('koei'), inferred,

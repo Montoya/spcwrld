@@ -40,6 +40,12 @@ const spotChecks={
  cube:[39.374,-16.713,3.608,.643],
  humanDesk:[26.027,-15.238,Math.PI,-.246,41],
  humanAisle:[31.368,-16.456,Math.PI-.35,.12],
+ humanRight:[24.46,-16.12,Math.PI-.419,.486,18],
+ humanLeft:[27.33,-16.12,Math.PI+.419,.486,18],
+ humanEdge:[20.311,-13.957,Math.PI+.946,.65,31],
+ hudsonRight:[38.992,-15.776,-.266,.574,37],
+ hudsonLeft:[34.39,-15.967,.296,.582,34],
+ hudsonEdge:[41.42,-15.749,.552,.527,38],
  humanSign:[26.007,-16.744,Math.PI,.278,28],
  konami:[33.605,2.022,-.053,-.003],
  konamisign:[33.605,3.52,-.053,.367,42],
@@ -71,6 +77,8 @@ const spotChecks={
  terminals:[9.2,-31.74,Math.PI,-.151],
  stage:[-14.987,25.94,half,.11],
  tournament:places[48][1],
+ racePrint:[-1.376,26.93,half,.857,20],
+ raceRim:[-3.212,23.98,half+.531,.916,27],
  raceSign:[-1.93,27.2,half,.659,45],
  raceSide:[-9.74,14.25,Math.PI+.487,.364],
  raceAisle:[14.564,29.456,half-.093,.177],
@@ -81,7 +89,8 @@ const spotChecks={
  theater:[-31.238,23.02,1.883,.109]
 }
 export async function walkthrough(browser,url){
- const base=join(tmpdir(),'sw-tour')
+ const edges=process.argv.includes('--edges')
+ const base=join(tmpdir(),edges?'sw-edges':'sw-tour')
  mkdirSync(base,{recursive:true})
  const page=await browser.newPage({viewport:{width:1060,height:600}})
  const failures=[]
@@ -110,8 +119,20 @@ export async function walkthrough(browser,url){
  await page.goto(url)
  await page.waitForFunction(()=>!!window.auditVisit)
  await page.waitForLoadState('networkidle')
- const entries=[...Object.entries(spotChecks),...booths.map(b=>[String(b.id)+' '+b.name,places[b.id+5][1]])]
- const group=process.argv.slice(process.argv.indexOf('--tour')+1)
+ // Look back along each fascia at both exposed edges, including seams
+ // hidden from the straight-on map poses. Then inspect the other aisle.
+ const entries=edges?booths.flatMap(({id,name,x,z,w,dir})=>{
+   const views=[]
+   for(const side of [-1,1]){
+     const dx=side*dir*(w/2+.73), dz=dir*1.64
+     const aim=Math.atan2(dx,dir*3.46)
+     views.push([id+(side<0?'L':'R')+' '+name,[x+dx,z+dz,aim,.251]])
+   }
+   const along=Math.min(w*.49,3.888)
+   views.push([id+'B '+name,[x+along,z-dir*7.15,Math.atan2(along,-dir*2.48),.31]])
+   return views
+ }):[...Object.entries(spotChecks),...booths.map(b=>[String(b.id)+' '+b.name,places[b.id+5][1]])]
+ const group=process.argv.slice(process.argv.indexOf('--tour')+1).filter(s=>s!=='--edges')
  const captures=[]
  for(const [name,pose] of entries){
    if(group.length&&!group.includes(name.split(' ')[0]))continue
