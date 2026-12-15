@@ -10,7 +10,10 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--index')){
+ if(process.argv.includes('--programs')){
+   const {programCheck}=await import('./program-check.mjs')
+   await programCheck(browser,base)
+ }else if(process.argv.includes('--index')){
    const {indexCheck}=await import('./index-check.mjs')
    await indexCheck(browser,base)
  }else if(process.argv.includes('--exhibits')){
@@ -247,9 +250,19 @@ try{
  await capture('press')
  await page.locator('#action').click()
  assert.match(await page.locator('.eyebrow').innerText(),/press room/i)
- await page.locator('[data-film="3"]').click()
- await page.locator('[data-seat="0"]').click()
- await page.locator('#sit').click()
+ const chooseReading=async row=>{
+   if(mobile){
+     assert.equal(await page.locator('[data-seat],#sit').count(),0)
+     await page.locator('[data-film="3"]').tap()
+   }else{
+     await page.locator('[data-film="3"]').click()
+     await page.locator('[data-seat="'+row+'"]').click()
+     await page.locator('#sit').click()
+   }
+   await page.locator('#projection .slide').waitFor()
+   assert.ok((await page.locator('#bar>span').textContent()).startsWith('Row '+(mobile?'A':'ABCDE'[row])))
+ }
+ await chooseReading(0)
  await page.waitForFunction(()=>window.crowdMeter().rms<.00001)
  await capture('press-slide')
  await page.locator('#leave').click()
@@ -268,10 +281,7 @@ try{
    await capture('report')
    await page.locator('#program').click()
  }
- await page.locator('[data-film="3"]').click()
- await page.locator('[data-seat="1"]').click()
- await page.locator('#sit').click()
- assert.match(await page.locator('#bar>span').textContent(),/Row B/)
+ await chooseReading(1)
  await capture('slide')
  for(let i=0;i<5;i++)await page.locator('#next').click()
  assert.match(await page.locator('.slide').innerText(),/modem/)

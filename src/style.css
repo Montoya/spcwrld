@@ -137,6 +137,38 @@ main a{color:#a5cbff}
 .map-layout p, .note{font-size:14px;color:#b7c5df}
 .seats{display:flex;gap:6px;margin-top:8px}
 .seats button{flex:1;padding:10px}
+/* One tap target per program. Keep the title and running time together. */
+#dialog.quick-program{max-width:min(94vw,490px);max-height:94dvh;overscroll-behavior:contain}
+.quick-program main{padding:18px}
+.quick-program .close{width:40px;height:40px;margin:14px 14px 0 0;top:14px}
+.quick-program h2{font-size:27px;margin:5px 0 15px}
+.quick-program .list{gap:6px;clear:both}
+.quick-program .list button{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;
+ min-height:48px;padding:10px 13px;font-size:16px;line-height:1.15;touch-action:manipulation
+}
+.quick-program .list small{grid-column:1;font-size:11px}
+.quick-program .list button::after{
+ content:"";grid-area:1/2/3/3;justify-self:end;margin-right:3px;width:7px;height:7px;
+ border:solid var(--gold);border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+.quick-program .list button:active{background:#334362}
+.quick-program details{margin-top:6px}
+.quick-program summary{padding:10px 0;color:#bfdbff;font-size:14px;font-weight:700;cursor:pointer}
+.quick-program .note strong{display:block;color:white}
+@media(orientation:landscape) and (min-width:540px){
+ #dialog.quick-program{max-width:min(94vw,800px)}
+ .quick-program .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:690px),(max-width:365px){
+ .quick-program main{padding:12px}
+ .quick-program .close{margin:10px 10px 0 0;top:10px}
+ .quick-program h2{font-size:23px;margin:2px 0 10px}
+ .quick-program .list{gap:4px}
+ .quick-program .list button{min-height:46px;padding:7px 10px;gap:3px 6px;font-size:14px}
+ .quick-program .list small{font-size:10px}
+ .quick-program details{margin-top:2px}
+}
 #theater{background:linear-gradient(#0007,transparent 20%,transparent 80%,#0009)}
 #theater.closeup{background:linear-gradient(#0004,transparent 14%,transparent 76%,#0009)}
 #theater.closeup #projection{box-shadow:none}

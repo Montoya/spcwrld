@@ -266,12 +266,30 @@ $('#action').onclick=inspect
 function program(){
  const press=room==='press'
  const order=press?[panelFilm,3,tvFilm,floorFilm,0,1,2,shopFilm]:[tvFilm,0,shopFilm,1,2,floorFilm,panelFilm,3]
- show(title(rooms[room].name+'  /  Curated screenings','Take a seat')+`
- <div class="list">${order.map(i=>`<button data-film="${i}" class="${film===i?'active':''}">${films[i].name}<small>${films[i].type} · ${films[i].duration}</small></button>`).join('')}</div>
+ const roomNote=`<p class="note">${press?'The six places at the table follow the press photographs. The room location and seating are estimated.':'This stage hosted the public tournament. The film program and audience seating are additions to the reconstruction.'} Full videos require a connection to the host.</p>${comparison(room)}`
+ const choices=order.map(i=>{
+   const {name,type,duration}=films[i]
+   const label=`${name}<small>${type} · ${duration}</small>`
+   return `<button data-film="${i}" class="${!touch&&film===i?'active':''}">${label}</button>`
+ }).join('')
+ const list=`<div class="list">${choices}</div>`
+ if(touch){
+   const notes=order.map(i=>`<p class="note"><strong>${films[i].name}</strong> ${films[i].desc}</p>`).join('')
+   show(title(rooms[room].name,'Choose a program')+list+
+     `<details><summary>Program notes and sources</summary>${roomNote}${notes}</details>`,'quick-program')
+   // Start playback inside the tap so mobile browsers see the user gesture.
+   main.querySelectorAll('[data-film]').forEach(el=>el.onclick=()=>{
+     film=Number(el.dataset.film)
+     seat=0
+     sit()
+   })
+   return
+ }
+ show(title(rooms[room].name+'  /  Curated screenings','Take a seat')+list+`
  <p id="synopsis">${films[film].desc}</p>
  <h3>Row</h3><div class="seats">${[0,1,2,3,4].map(n=>`<button class="${n===seat?'selected':''}" data-seat="${n}">${'ABCDE'[n]}</button>`).join('')}</div>
  <div class="row"><button class="btn primary" id="sit">${films[film].type==='Reading'?'Read panel notes':'Watch from row '+'ABCDE'[seat]}</button></div>
- <p class="note">${press?'The six places at the table follow the press photographs. The room location and seating are estimated.':'This stage hosted the public tournament. The film program and audience seating are additions to the reconstruction.'} Full videos require a connection to the host.</p>${comparison(room)}`)
+ ${roomNote}`)
  main.querySelectorAll('[data-film]').forEach(el=>el.onclick=()=>{film=+el.dataset.film;program()})
  main.querySelectorAll('[data-seat]').forEach(el=>el.onclick=()=>{seat=+el.dataset.seat;program()})
  $('#sit').onclick=()=>sit()
