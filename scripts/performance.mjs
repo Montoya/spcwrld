@@ -1,12 +1,27 @@
 // Run after npm run build. No instrumentation ships with the exhibition.
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
+import {chapters} from '../src/archive.js'
 import {statSync} from 'node:fs'
 import {join} from 'node:path'
 
 function observe() {
   performance.setResourceTimingBufferSize(2000)
-  const stats = window.trial = { frames: [], tasks: [], playing: [], canvases: new Set() }
+  const stats = window.trial = { frames: [], tasks: [], playing: [], waits: [], canvases: new Set() }
+  // Game Boy Gallery has two different recordings sharing the same title.
+  const blobs=new WeakMap(),urls=new Map()
+  const blob=Response.prototype.blob
+  Response.prototype.blob=async function(){
+    const data=await blob.call(this)
+    blobs.set(data,this.url)
+    return data
+  }
+  const create=URL.createObjectURL
+  URL.createObjectURL=data=>{
+    const url=create.call(URL,data)
+    if(blobs.has(data))urls.set(url,blobs.get(data))
+    return url
+  }
   const getContext=HTMLCanvasElement.prototype.getContext
   HTMLCanvasElement.prototype.getContext=function(...args) {
     if(args[0]==='2d')stats.canvases.add(this)
@@ -23,7 +38,11 @@ function observe() {
     for(const task of list.getEntries())stats.tasks.push([task.startTime,task.duration])
   }).observe({type:'longtask',buffered:true})
   addEventListener('playing',e=>{
-    if(e.target.matches('video.crt-video'))stats.playing.push([performance.now(),e.target.currentSrc.split('/').pop()])
+    if(e.target.matches('video.crt-video'))stats.playing.push([performance.now(),(urls.get(e.target.currentSrc)||e.target.currentSrc).split('/').pop()])
+  },true)
+  addEventListener('waiting',e=>{
+    if(e.target.matches('video.crt-video')&&e.target.currentTime>.075)
+      stats.waits.push([performance.now(),e.target.title,e.target.currentTime])
   },true)
   function frame(){
     stats.frames.push(performance.now())
@@ -94,19 +113,21 @@ export async function performanceCheck(browser) {
     }
     await page.screenshot({path:'/tmp/sw-perf-entry.jpg',quality:90})
     await page.touchscreen.tap(200,389)
-    for(const [slug,key] of [['star-fox-64','star'],['zelda-64','zelda'],['momotaro-dentetsu-happy','happy'],['game-boy-gallery','gallery']]){
+    for(const [slug,key] of [['star-fox-64','star'],['zelda-64','zelda'],['momotaro-dentetsu-happy','happy'],['game-boy-gallery','gallery'],['street-fighter-zero-2','zero2']]){
       const start=await page.evaluate(slug=>{
         const start=performance.now()
         location.hash='game/'+slug
         return start
       },slug)
-      await page.waitForFunction(key=>Array.from(document.querySelectorAll('.crt-video')).some(v=>!v.paused&&v.currentTime>.2&&v.currentSrc.endsWith('/'+key+'.mp4')),key,{timeout:20000})
+      await page.waitForFunction(title=>Array.from(document.querySelectorAll('.crt-video')).some(v=>!v.paused&&v.currentTime>.2&&v.title===title),chapters[key][0],{timeout:20000})
       await page.waitForTimeout(1200)
       const result=await page.evaluate(transition,{start,key})
       console.log(slug,result)
       if(budget){
         assert.equal(await page.locator('video.crt-video').count(),1)
         assert.ok(result.videos.includes(key+'.mp4'))
+        assert.ok(await page.locator('video.crt-video').evaluate(v=>v.currentSrc.startsWith('blob:')))
+        assert.deepEqual(await page.evaluate(()=>window.trial.waits),[])
       }
       await page.screenshot({path:'/tmp/sw-perf-'+key+'.jpg',quality:90})
     }

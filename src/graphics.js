@@ -6,6 +6,8 @@ const sheets=new Map()
 function sheet(name){
  if(!sheets.has(name)){
    const photo=new Image()
+   photo.decoding='async'
+   photo.fetchPriority='low'
    photo.src=(import.meta.env?.BASE_URL||'./')+'signs/'+name+'.jpg'
    sheets.set(name,photo)
  }
@@ -14,7 +16,6 @@ function sheet(name){
 // Fractional insets on the extracted page detail.
 const parts={
  'n64-word':['n64',.033,0,.945,.211],
- 'konami-word':['konami',.067,.765,.869,.168],
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
  'imagineer-mark':['imagineer',0,0,.167,.682]
@@ -52,9 +53,12 @@ export function printed(key,aspect,paper=white){
  const mat=paint(cacheKey,width,height,c=>{
    c.fillStyle=paper
    c.fillRect(0,0,width,height)
- })
+ },true)
  if(mat.name||typeof Image==='undefined')return mat
  mat.name=cacheKey
+ const prepare=mat.onBeforeRender
+ mat.onBeforeRender=()=>{
+ prepare()
  const photo=sheet(source)
  const draw=()=>{
    const ctx=mat.map.image.getContext('2d')
@@ -70,6 +74,7 @@ export function printed(key,aspect,paper=white){
  }
  if(photo.complete&&photo.naturalWidth)draw()
  else photo.addEventListener('load',draw,{once:true})
+ }
  return mat
 }
 
@@ -77,25 +82,30 @@ export function printed(key,aspect,paper=white){
 // plastics show through the counters of the letters, even at an angle.
 export function transfer(name,inkColor='',crop=[0,0,1,1]){
  const key=['vector',name,inkColor,...crop].join(':')
- const mat=paint(key,768,name==='sfc-mark'?544:192,()=>{})
+ const [width,height]=name==='konami-word'?[2048,374]:[768,name==='sfc-mark'?544:192]
+ const mat=paint(key,width,height,()=>{},true)
  mat.alphaTest=.245
  if(mat.name||typeof Image==='undefined')return mat
  mat.name=key
+ const prepare=mat.onBeforeRender
+ mat.onBeforeRender=()=>{
+ prepare()
  const image=new Image()
  image.onload=()=>{
    const [x,y,w,h]=crop
    const source=mat.map.image
    const ctx=source.getContext('2d')
    ctx.imageSmoothingQuality='high'
-   ctx.drawImage(image,x*image.width,y*image.height,w*image.width,h*image.height,0,0,source.width,source.height)
+   ctx.drawImage(image,x*image.width,y*image.height,w*image.width,h*image.height,0,0,width,height)
    if(inkColor){
      ctx.globalCompositeOperation='source-in'
      ctx.fillStyle=inkColor
-     ctx.fillRect(0,0,source.width,source.height)
+     ctx.fillRect(0,0,width,height)
    }
    mat.map.needsUpdate=true
  }
  image.src=(import.meta.env.BASE_URL||'./')+'signs/'+name+'.svg'
+ }
  return mat
 }
 

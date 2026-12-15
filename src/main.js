@@ -15,6 +15,7 @@ import {pathFor} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
 import {sequences} from './motion.js'
+import {device,frameBudget} from './quality.js'
 import {soundscape,crowdGain} from './sound.js'
 import {televisionBank,clips} from './crt.js'
 
@@ -22,12 +23,13 @@ const $=sel=>document.querySelector(sel)
 const canvas=$('#world'),dialog=$('dialog'),main=$('main'),hud=$('#hud'),stick=$('#stick')
 const icons=()=>createIcons({icons:{Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight}})
 icons()
+const budget=frameBudget(device)
 const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||innerWidth<=650
 document.body.classList.toggle('touch',touch)
 if(!document.fullscreenEnabled)$('#full').hidden=true
 let renderer
 try{
- renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
+ renderer=new T.WebGLRenderer({canvas,antialias:!device.compact,alpha:true,powerPreference:'high-performance'})
 }catch(e){
  $('#load span').textContent='This exhibition needs WebGL 2. Try a browser with hardware acceleration turned on.'
  throw e
@@ -37,7 +39,7 @@ const {scene,updateBatches,cube,drawCube,screens,obstacles,targets}=createWorld(
 const directory=lineup({targets,screens,obstacles})
 const camera=new T.PerspectiveCamera(68,1,.045,158)
 const audio=soundscape()
-const tv=televisionBank(camera,screens,touch,audio)
+const tv=televisionBank(camera,screens,budget,audio)
 const animateScreens=sequences(screens)
 const mini=$('#mini canvas').getContext('2d')
 const pos=camera.position
@@ -78,7 +80,8 @@ function visit([x,z,a,p]){
 function resize(){
  redraw=true
  const w=innerWidth,h=innerHeight
- renderer.setPixelRatio(Math.min(devicePixelRatio,touch?1.45:1.75))
+ const cap=device.compact?Math.min(1.35,Math.sqrt(860000/(w*h))):1.75
+ renderer.setPixelRatio(Math.min(devicePixelRatio,cap)*budget.scale)
  renderer.setSize(w,h,false)
  camera.aspect=w/h
  camera.fov=w<h?Math.min(101,Math.max(75,T.MathUtils.radToDeg(2*Math.atan(.465*h/w)))):65
@@ -499,6 +502,7 @@ function walk(dt){
 let prev=performance.now(),lastMap=''
 function frame(now){
  const dt=Math.min(.065,(now-prev)/1000);prev=now
+ if(budget.observe(now,watching||dialog.open||document.hidden))resize()
  if(watching&&!redraw)return
  redraw=false
  if(!watching&&!dialog.open){
@@ -518,8 +522,8 @@ function frame(now){
  camera.rotation.set(pitch,yaw,0,'YXZ')
  camera.updateMatrixWorld()
  updateBatches(camera)
- if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now)}
  const gain=tv.update(ambient&&!dialog.open,watching||document.hidden)
+ if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now,tv.buffering())}
  audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',gain))
  renderer.render(scene,camera)
 }

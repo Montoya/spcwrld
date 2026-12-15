@@ -39,7 +39,7 @@ export function gameIndex(container, games, visit) {
   for (const game of games) {
     const card = document.createElement('button')
     card.dataset.game = game.slug
-    card.innerHTML = `<img alt="" width="68" height="51" src="${pathFor(game.still)}">
+    card.innerHTML = `<img alt="" loading="lazy" decoding="async" width="68" height="51" src="${pathFor(game.still)}">
     <span><b>${game.name}</b><span class="where">${game.location}</span>
       <small>${systems[game.system]} · ${game.video ? 'Video preview' : 'Demo station'}${
       game.uncertain ? ' · Unconfirmed' : ''

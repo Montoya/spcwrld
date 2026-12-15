@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {printFrame,sequenceFor} from './paper.js'
-import {still} from './art.js'
+import {still,requestStill} from './art.js'
+import {device} from './quality.js'
 import reels from './reels.json' with {type:'json'}
 import {allStills,reelFor} from './displays.js'
 
@@ -19,7 +20,7 @@ export const frameAt=(id,ms)=>{
 
 // One image on the GPU per nearby title. Each CRT has a separate UV transform
 // on the same texture source. Half-texel insets keep neighboring frames out.
-const cols=8, width=224,height=168
+const cols=8,width=device.compact?96:224,height=width*3/4
 
 // The shortest promo excerpts alternate with contemporary press images.
 // Durations here describe the museum presentation, not the 1996 edit.
@@ -35,10 +36,11 @@ export function showHeldFrame(screen,id){
 }
 function loadSheet(group){
  const image=new Image()
- group.loading=true
+ group.loading=image
  image.decoding='async'
+ image.fetchPriority='low'
  image.onload=()=>{
-   if(!group.loading)return
+   if(group.loading!==image)return
    const rows=Math.ceil(reelSize(group.key)/cols)
    if(image.width!==cols*width||image.height!==rows*height){group.failed=true;group.loading=false;return}
    const base=new T.Texture(image)
@@ -53,8 +55,8 @@ function loadSheet(group){
    })
    group.live=true;group.loading=false
  }
- image.onerror=()=>{group.failed=true;group.loading=false}
- image.src=import.meta.env.BASE_URL+'reels/'+group.key+'.jpg'
+ image.onerror=()=>{if(group.loading===image){group.failed=true;group.loading=false}}
+ image.src=import.meta.env.BASE_URL+'reels/'+(device.compact?'mobile/':'')+group.key+'.jpg'
 }
 function restore(group){
  for(const s of group.members){
@@ -68,6 +70,7 @@ function restore(group){
      s.sheet=null
    }
  }
+ if(group.loading)group.loading.removeAttribute('src')
  group.live=false;group.loading=false
 }
 export function sequences(screens){
@@ -78,40 +81,59 @@ export function sequences(screens){
      if(sequenceFor(s.id).length>1)paper.push(s)
      continue
    }
-   if(!groups.has(key))groups.set(key,{key,members:[],limit:key==='stage'?48:26})
+   if(!groups.has(key))groups.set(key,{key,members:[],limit:(key==='stage'?48:26)*(device.compact?.58:1)})
    groups.get(key).members.push(s)
  }
  const relative=new T.Vector3(),forward=new T.Vector3()
  let last=-Infinity,lastPaper=-Infinity
- return (camera,now)=>{
+ const ranked=[]
+ const compact=device.compact
+ return (camera,now,buffering=false)=>{
    if(now-last<33)return
    last=now
    camera.getWorldDirection(forward)
+   // Don't enqueue every picture in the exhibition behind a slow first
+   // visit. The mesh visibility test also accounts for intervening walls.
+   for(const s of screens){
+     s.rangeSquared=Infinity
+     if(s.visible===false)continue
+     relative.subVectors(camera.position,s.p)
+     if(relative.dot(s.n)<=0||relative.dot(forward)>s.width*.54)continue
+     const range=relative.lengthSq()
+     s.rangeSquared=range
+     if(range<Math.max(compact?34:60,42*s.width)**2&&!s.sheet&&!s.playing)
+       requestStill(s.material,s.id)
+   }
    if(now-lastPaper>=150){
      lastPaper=now
      for(const s of paper){
-       if(s.visible===false)continue
-       relative.subVectors(camera.position,s.p)
-       if(relative.lengthSq()>24**2||relative.dot(s.n)<=0||relative.dot(forward)>s.width*.54)continue
-       const frame=printFrame(s.id,now)
-       showHeldFrame(s,frame)
+       if(s.rangeSquared>24**2)continue
+       showHeldFrame(s,printFrame(s.id,now))
      }
    }
+   // Favor the nearest sampled sets. Do not start a new batch of downloads
+   // when the live video needs the connection. Existing loops keep moving.
+   ranked.length=0
+   let loading=0
    for(const group of groups.values()){
      if(group.failed)continue
-     const seen=group.members.some(s=>{
-       if(s.visible===false)return false
-       relative.subVectors(camera.position,s.p)
-       const range=relative.lengthSq()
-       return range<group.limit**2&&relative.dot(s.n)>0&&relative.dot(forward)<s.width*.54
-     })
-     if(!seen){
-       if(group.live&&now-group.seenAt>3500)restore(group)
-       continue
+     if(group.loading)loading++
+     let closest=Infinity
+     for(const s of group.members)if(!s.playing)closest=Math.min(closest,s.rangeSquared)
+     if(closest<group.limit**2){
+       group.priority=closest*(group.live||group.loading?.8:1)
+       ranked.push(group)
      }
+   }
+   ranked.sort((a,b)=>a.priority-b.priority)
+   if(compact&&ranked.length>3)ranked.length=3
+   for(const group of ranked){
      group.seenAt=now
      if(!group.live){
-        if(!group.loading)loadSheet(group)
+        if(!group.loading&&loading<(compact?1:3)&&!(compact&&buffering)){
+          loadSheet(group)
+          loading++
+        }
         continue
      }
      const extra=printDuration(group.key)
@@ -120,7 +142,7 @@ export function sequences(screens){
      const duration=1000*count/fps
      for(const screen of group.members){
        const {sheet,material,id,playing}=screen
-       if(playing)continue
+       if(playing||!Number.isFinite(screen.rangeSquared))continue
        let f
        if(extra){
          const loop=duration+extra
@@ -135,6 +157,9 @@ export function sequences(screens){
          material.map=sheet;material.color.set(0xffffff);material.needsUpdate=true
        }
      }
+   }
+   for(const group of groups.values()){
+     if((group.live||group.loading)&&now-group.seenAt>(compact?1600:3500))restore(group)
    }
  }
 }

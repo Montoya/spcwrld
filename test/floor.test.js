@@ -64,7 +64,7 @@ test('one index entry per title across the hall, with both print and search alia
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
  assert.equal(screens.length,221)
- assert.equal(screens.filter(s=>s.chapter).length,182)
+ assert.equal(screens.filter(s=>s.chapter).length,183)
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
 })
 

@@ -1,5 +1,6 @@
 import {sign,white,ink,blue,yellow,red,rankings,timeTrial} from './art.js'
-import {printed,wordmark} from './graphics.js'
+import {printed,wordmark,transfer} from './graphics.js'
+import {BoxGeometry,PlaneGeometry} from 'three'
 import {plants} from './plants.js'
 import {publisherDisplays,setaUpper} from './displays.js'
 const half=Math.PI/2
@@ -210,12 +211,33 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  const col='#d9dbe0'
  box(0,1.873,-3.24,p.w,3.74,2.861,col)
  b.wall(-3.24,p.w,3.74)
- box(0,3.333,-1.789,p.w,.972,.89,'!#f7f5ed')
- panel(0,3.343,-1.331,4.077,.852,printed('konami-word',4.785,'#f7f5ed'))
+ // The broadcast at 3:38 shows the black wordmark following a bowed
+ // white lightbox. Bend the sign and the vinyl on the same radius.
+ const radius=16
+ const bow=x=>Math.sqrt(radius*radius-x*x)-radius
+ function curved(geometry){
+   const points=geometry.attributes.position
+   for(let i=0;i<points.count;i++)points.setZ(i,points.getZ(i)+bow(points.getX(i)))
+   geometry.computeVertexNormals()
+   return geometry
+ }
+ const face=-.72
+ b.item(curved(new BoxGeometry(p.w,1.508,1.19,64)),0,3.598,face-.595,1,1,1,'!#f7f5ed')
+ b.item(curved(new PlaneGeometry(5.61,1.025,48)),0,3.598,face+.018,1,1,1,transfer('konami-word'))
+ for(const x of [-3.62,-1.79,0,1.79,3.62]){
+   const z=face+bow(x)
+   rod([x,4.36,z-.254],[x,4.495,z+.21],.036,'#acaba6')
+   pole(x,4.443,z+.217,.206,.121,'#bcbdb9',-.42)
+   pole(x,4.385,z+.246,.188,.024,'!#fffdea',-.42)
+   halo(x,4.32,z+.22,.62)
+ }
  for(const s of [-1,1]){
    box(s*(p.w/2-.219),1.812,-1.579,.38,3.623,.648,'#bec0ca')
    box(s*(p.w/2-.22),1.463,-1.244,.259,2.793,.064,'!#d4f9ff')
-   for(let i=0;i<4;i++)pole(s*(i+.5)*1.019,2.843,-1.506,.155,.044,'!#fffce9')
+   for(let i=0;i<4;i++){
+     const x=s*(i+.5)*1.019
+     pole(x,2.838,face+bow(x)-.35,.155,.044,'!#fffce9')
+   }
  }
  for(let i=0;i<4;i++){
    const [id,platform,title]=publisherDisplays[2][i]

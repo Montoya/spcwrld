@@ -1,7 +1,8 @@
 // gchase, Crowd_Large_Large Venue_Tradeshow.wav (CC0, Freesound 144045).
 // This is a later trade-show field recording. Never pass it off as audio
 // from Makuhari. No generated noise, artificial voices or kiosk beeps.
-const url=(import.meta.env?.BASE_URL||'./')+'audio/trade-show.mp3'
+import {device} from './quality.js'
+const url=(import.meta.env?.BASE_URL||'./')+'audio/trade-show'+(device.compact?'-mobile':'')+'.mp3'
 
 // Remove the lead-in and tail of the recording. Crossfade the tail into
 // the start, then wrap to the FIRST sample after the overlapped section.
@@ -34,11 +35,11 @@ export function soundscape(){
  const Context=window.AudioContext||window.webkitAudioContext
  async function load(){
    try{
-     const response=await fetch(url)
+     const response=await fetch(url,{priority:'low'})
      if(!response.ok)throw Error('Missing trade-show recording')
      const data=await response.arrayBuffer()
      // Keep the decoded two-minute bed modest even on high-rate output devices.
-     const decoder=window.OfflineAudioContext?new OfflineAudioContext(2,1,24000):context
+     const decoder=window.OfflineAudioContext?new OfflineAudioContext(device.compact?1:2,1,24000):context
      const buffer=await decoder.decodeAudioData(data)
      const [start,end]=crowdLoop(buffer)
      const source=context.createBufferSource()
@@ -109,6 +110,6 @@ export function soundscape(){
    if(document.hidden){mix(0);context?.suspend().catch(()=>{})}
    else if(context)unlock()
  })
- unlock()
+ if(!device.compact)unlock()
  return {mix,television,unlock}
 }

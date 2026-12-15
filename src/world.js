@@ -99,7 +99,7 @@ export function createWorld(){
  }
  function surface(x,y,z,width,id){
    const p=point(x,y,z+.005)
-   const material=still(id)
+   const material=still(id,undefined,true)
    panel(x,y,z,width,width*.75,material)
    screens.push({p,n:point(x,y,z+1.005).sub(p),id,width,material,...stream(id)})
  }
@@ -158,7 +158,7 @@ export function createWorld(){
  gallery.add(cube)
  // The full four-view image is visible in Club Nintendo México, p. 11.
  // The partly obscured diagram on p. 10 stays in the source viewer.
- const recorded=still('dd-demo',(import.meta.env?.BASE_URL||'./')+'signs/dd-demo.jpg')
+ const recorded=()=>still('dd-demo',(import.meta.env?.BASE_URL||'./')+'signs/dd-demo.jpg')
  const surface=new T.MeshBasicMaterial({color:0x080909})
  function setPicture(map){
    if(!map||surface.map===map)return
@@ -175,7 +175,7 @@ export function createWorld(){
  if(v.z>1||Math.abs(v.x)>1.6||Math.abs(v.y)>1.6)return
  lastDraw=now
  if(cube.material===archiveFace){
-   setPicture(recorded.map)
+   setPicture(recorded().map)
    return
  }
  setPicture(display.texture)

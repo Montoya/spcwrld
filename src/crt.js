@@ -1,16 +1,20 @@
 import * as T from 'three'
+import {device} from './quality.js'
+import {clipBuffer} from './clip-buffer.js'
 import {heldFrame,printDuration,showHeldFrame} from './motion.js'
 import reels from './reels.json' with {type:'json'}
 import {films,chapters,tvFilm} from './archive.js'
 
 export const clips=[films[0],films[tvFilm]].map(f=>[f.stream,f.url,f.name])
-export const demoPath=chapter=>import.meta.env.BASE_URL+'demos/'+chapter+'.mp4'
+export const demoPath=(chapter,compact=false)=>import.meta.env.BASE_URL+'demos/'+(compact?'mobile/':'')+chapter+'.mp4'
 
 // Decode only the nearest visible tubes. Local excerpts are small enough to
 // play without hitting either archive server when crossing a row of cabinets.
-export function televisionBank(camera,screens,touch,audio){
+export function televisionBank(camera,screens,budget,audio){
+ const {compact}=device
+ const buffer=compact?clipBuffer():null
  const relative=new T.Vector3(),forward=new T.Vector3()
- const channels=Array.from({length:touch?2:3},()=>{
+ const channels=Array.from({length:device.channels},()=>{
    const video=document.createElement('video')
    video.muted=true;video.loop=true;video.playsInline=true
    video.disablePictureInPicture=true;video.preload='none'
@@ -22,12 +26,12 @@ export function televisionBank(camera,screens,touch,audio){
  let enabled=false
  function play(c){
    if(!c.video.paused||c.video.error||c.waiting||c.video.ended&&!c.video.loop)return
-   c.waiting=true
-   c.video.play().catch(()=>{}).finally(()=>{c.waiting=false})
+   const running=c.waiting=c.video.play()
+   running.catch(()=>{}).finally(()=>{if(c.waiting===running)c.waiting=false})
  }
  function activate(){
    enabled=true
-   for(const c of channels)if(c.choice)play(c)
+   for(const c of channels)if(c.choice&&!c.loading&&c.video.src)play(c)
  }
  function restore(t){
    if(!t?.playing)return
@@ -37,7 +41,51 @@ export function televisionBank(camera,screens,touch,audio){
    material.needsUpdate=true
    t.playing=false
  }
+ function reset(c){
+   const {video}=c
+   video.muted=true
+   video.pause()
+   c.map?.dispose()
+   c.map=null
+   c.chapter=null
+   c.waiting=c.loading=false
+   c.holdStart=null
+   if(compact){
+     buffer.cancel()
+     if(video.hasAttribute('src')){
+       video.removeAttribute('src')
+       video.load()
+     }
+     if(c.objectURL)URL.revokeObjectURL(c.objectURL)
+     c.objectURL=null
+   }
+ }
+ function select(c,chapter){
+   reset(c)
+   const {video}=c
+   c.chapter=chapter
+   video.loop=!printDuration(chapter)
+   video.title=chapters[chapter][0]
+   if(!compact){
+     video.src=demoPath(chapter)
+     return
+   }
+   // Keep the original still or sampled reel on screen until this request
+   // finishes. Ignore late responses when the visitor turns to a new title.
+   const request=c.loading=buffer.read(demoPath(chapter,true))
+   request.then(blob=>{
+     if(request!==c.loading||!blob)return
+     c.objectURL=URL.createObjectURL(blob)
+     video.src=c.objectURL
+   }).catch(()=>{
+     if(request===c.loading)video.src=demoPath(chapter)
+   }).finally(()=>{
+     if(request===c.loading)c.loading=false
+   })
+ }
+ let candidate,changedAt
  function update(sound,paused){
+   const now=performance.now()
    const nearby=[]
    camera.getWorldDirection(forward)
    if(!paused&&enabled)for(const t of playable){
@@ -48,13 +96,20 @@ export function televisionBank(camera,screens,touch,audio){
      const facing=-relative.dot(forward)/t.dist
      if(facing<.24)continue
      t.priority=t.dist+(1-facing)*7-(t.playing?.14:0)
+     if(compact&&t.chapter===channels[0].chapter)t.priority-=.5
      nearby.push(t)
    }
    nearby.sort((a,b)=>a.priority-b.priority)
    const wanted=[]
    for(const t of nearby){
-     if(wanted.length===channels.length)break
+     if(wanted.length===budget.channels)break
      if(!wanted.some(o=>o.chapter===t.chapter))wanted.push(t)
+   }
+   if(compact){
+     const next=wanted[0]?.chapter
+     if(candidate!==next){candidate=next;changedAt=now}
+     // Skim past a row without starting a download at every cabinet.
+     if(next&&channels[0].chapter!==next&&now-changedAt<100)wanted.length=0
    }
    // Preserve playheads at station boundaries and avoid decoding the same
    // scene twice. Other monitors continue at their own sampled timecodes.
@@ -73,23 +128,13 @@ export function televisionBank(camera,screens,touch,audio){
      c.choice=t;c.next=null
      if(!t){
        if(!video.paused)video.pause()
+       if(compact&&c.chapter&&(paused||now-c.lastSeen>750))reset(c)
        continue
      }
-     if(c.chapter!==t.chapter){
-       // Different recordings have different native resolutions. Never
-       // re-bind a GPU texture containing pixels from the previous station.
-       c.map?.dispose()
-       c.map=null
-       c.chapter=t.chapter
-       video.muted=true
-       c.holdStart=null
-       video.loop=!printDuration(t.chapter)
-       video.title=chapters[t.chapter][0]
-       video.src=demoPath(t.chapter)
-       video.load()
-     }
+     c.lastSeen=now
+     if(c.chapter!==t.chapter)select(c,t.chapter)
+     if(c.loading)continue
      if(!video.loop&&video.ended){
-       const now=performance.now()
        c.holdStart??=now
        const id=heldFrame(c.chapter,now-c.holdStart)
        if(id){
@@ -103,7 +148,7 @@ export function televisionBank(camera,screens,touch,audio){
        t.playing=false
      }
      play(c)
-     const running=!video.paused&&!video.error&&!video.seeking&&video.readyState>=2
+     const running=!video.paused&&!video.error&&!video.seeking&&video.readyState>=3
      if(!running){restore(t);continue}
      if(!t.playing){
        if(!c.map){
@@ -117,17 +162,18 @@ export function televisionBank(camera,screens,touch,audio){
        t.material.color.set(0xffffff)
        t.material.needsUpdate=true
        t.playing=true
+       c.audibleAt=now+(compact?90:0)
      }
      if(!nearest||t.priority<nearest.choice.priority)nearest=c
    }
    let loudest=0
    for(const c of channels){
      const v=c.video
-     const gain=sound&&c===nearest&&!reels[c.chapter]?.silent&&!v.ended?Math.max(0,Math.min(1,(7-c.choice.dist)/5.5))**2*.74:0
+     const gain=sound&&c===nearest&&now>=c.audibleAt&&!reels[c.chapter]?.silent&&!v.ended?Math.max(0,Math.min(1,(7-c.choice.dist)/5.5))**2*.74:0
      audio.television(v,gain)
      loudest=Math.max(loudest,gain)
    }
    return loudest
  }
- return {activate,update}
+ return {activate,update,buffering:()=>!!(compact&&channels[0].loading)}
 }

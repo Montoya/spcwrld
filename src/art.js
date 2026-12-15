@@ -1,18 +1,31 @@
 import * as T from 'three'
 import {pathFor} from './displays.js'
+import {device} from './quality.js'
 export const ink='#122665', white='#fffcee', red='#ee3035', yellow='#ffca16', blue='#1252ce', green='#13ab6d'
 export const colors=[red,yellow,green,blue]
 const cache=new Map()
-export function paint(id,w,h,draw){
+export function paint(id,w,h,draw,defer=false){
  if(cache.has(id))return cache.get(id)
  const cn=document.createElement('canvas')
- cn.width=w;cn.height=h
- const ctx=cn.getContext('2d')
- draw(ctx,w,h)
+ const scale=device.compact&&Math.max(w,h)>360&&!id.startsWith('show-')?.6:1
+ cn.width=cn.height=1
+ function initialize(){
+   cn.width=Math.round(w*scale);cn.height=Math.round(h*scale)
+   const ctx=cn.getContext('2d')
+   ctx.scale(cn.width/w,cn.height/h)
+   draw(ctx,w,h)
+ }
  const map=new T.CanvasTexture(cn)
  map.colorSpace=T.SRGBColorSpace
- map.anisotropy=8
+ map.anisotropy=device.compact?2:8
  const mat=new T.MeshBasicMaterial({map})
+ if(defer){
+   mat.onBeforeRender=()=>{
+     delete mat.onBeforeRender
+     initialize()
+     map.needsUpdate=true
+   }
+ }else initialize()
  cache.set(id,mat)
  return mat
 }
@@ -37,7 +50,7 @@ export function sign(str,bg=white,fg=ink,aspect=5,italic=false){
  return paint([str,bg,fg,w,italic].join(':'),w,h,c=>{
  rect(c,bg,0,0,w,h)
  label(c,str,w/2,h*.48,h*.85,fg,w*.91,italic?'italic 900':'900')
- })
+ },true)
 }
 // Text transcribed from the five Game Boy listings in the foldout, p. 23.
 // The information cards on the back wall are visible at 12:33 in the TV report.
@@ -118,7 +131,8 @@ export function driveBackdrop(){
  })
 }
 export function carpet(col){
- const m=paint('floor'+col,512,512,(c,w,h)=>{
+ const size=device.compact?256:512
+ const m=paint('floor'+col,size,size,(c,w,h)=>{
  rect(c,col,0,0,w,h)
  const data=c.getImageData(0,0,w,h)
  for(let i=0;i<data.data.length;i+=4){
@@ -145,23 +159,28 @@ export function radial(kind){
  return m
 }
 // Documentary images only. Keep the screen dark if a local image fails.
-export function still(id,url){
+export function still(id,url,defer=false){
  const key='document:'+id
- if(cache.has(key))return cache.get(key)
- const m=new T.MeshBasicMaterial({color:0x111217})
- cache.set(key,m)
- if(typeof Image==='undefined')return m
+ if(!cache.has(key))cache.set(key,new T.MeshBasicMaterial({color:0x111217}))
+ const m=cache.get(key)
+ if(!defer)requestStill(m,id,url)
+ return m
+}
+export function requestStill(m,id,url){
+ if(m.userData.requested||typeof Image==='undefined')return
+ m.userData.requested=true
  const img=new Image()
+ img.decoding='async'
+ img.fetchPriority='low'
  img.onload=()=>{
  const t=new T.Texture(img)
  t.colorSpace=T.SRGBColorSpace
- t.anisotropy=4;t.needsUpdate=true
+ t.anisotropy=device.compact?1:4;t.needsUpdate=true
  m.userData.poster=t
  if(m.map)return
  m.map=t;m.color.set(0xffffff);m.needsUpdate=true
  }
  img.src=url||pathFor(id)
- return m
 }
 // Structural signs observed in the Japanese broadcast. None of these
 // painted panels is used for a CRT picture.

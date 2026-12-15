@@ -186,6 +186,10 @@ export function evidenceFor(t){
    items.splice(t.key==='dd'?3:1,0,{id:'comparison-'+related.id,youtube:related,poster:t.still,photo:t.key==='dd'?'image2':null,
      name:related.author,date:related.date||'Later recording',ref:kind,caption:related.caption,url:watchURL(related)})
  }
+ if(chapter==='zero2'){
+   const film={id:'Q5rxcDe6TQ4',author:'Nintendo',caption:'Nintendo’s recording of the Japanese Super Famicom game, reissued on the Wii U Virtual Console. The title in Japan was Street Fighter Zero 2.'}
+   items.splice(1,0,{id:'comparison-'+film.id,youtube:film,poster:t.still,name:film.author,date:'19 Aug 2014',ref:'Japanese version',caption:film.caption,url:watchURL(film)})
+ }
  if(t.id===16)items.unshift(awards)
  if(chapter==='mother'||chapter==='zelda'||t.key==='reel')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){

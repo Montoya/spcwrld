@@ -25,7 +25,9 @@ export async function indexCheck(browser, base) {
     await page.locator('#load').waitFor({ state: 'hidden' })
     const items = page.locator('button[data-game]:visible')
     await page.waitForFunction(() =>
-      [...document.querySelectorAll('.catalogue-grid img')].every((i) => i.naturalWidth)
+      [...document.querySelectorAll('.catalogue-grid img')].every(
+        i => i.getBoundingClientRect().top > innerHeight || i.naturalWidth
+      )
     )
     assert.equal(await items.count(), 64)
     await snap('all')
