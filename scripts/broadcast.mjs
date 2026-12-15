@@ -54,3 +54,24 @@ if(!only||only==='photos'){
  for(const at of [160,176.5,180.6,195.3,201.03,203.45,205.38,207.5])
    photo(nico,at,'nico-'+at)
 }
+if(!only||only==='signs'){
+ // Source corners in the unscaled transfers, TL, TR, BL, BR. Straighten
+ // the photographed faces of light boxes without retyping their lettering.
+ function sign(input,at,name,points,width,height,adjust='null'){
+   const corners=points.map(([x,y],i)=>'x'+i+'='+x+':y'+i+'='+y).join(':')
+   const lens='perspective='+corners+':sense=source:interpolation=cubic'
+   const size='scale='+width+':'+height+':flags=lanczos,setsar=1'
+   run('-ss',at,'-i',input,'-vf',[lens,size,adjust].join(','),'-frames:v',1,
+       '-q:v',2,'public/signs/'+name+'.jpg')
+ }
+ sign(nico,203.45,'macross',[[86,86],[419,65],[80,260],[430,248]],620,338,
+      'eq=contrast=1.12:brightness=0.046:saturation=0.9')
+ sign(nico,207.5,'video-system',[[22,68],[495,78],[22,183],[495,193]],752,180,
+      'eq=contrast=1.22:brightness=0.08')
+ sign(stadium,276.4,'tomy',[[109,114],[542,153],[109,269],[542,298]],660,232,
+      'eq=contrast=1.20:brightness=0.05')
+ sign(stadium,302.1,'bottom-up',[[90,237],[476,69],[68,288],[502,98]],812,118,
+      'hue=s=0,eq=contrast=1.28:brightness=0.025')
+ sign(stadium,385.38,'jss-front',[[172,206],[481,63],[166,254],[489,124]],784,126,
+      'eq=contrast=1.21:brightness=0.052')
+}

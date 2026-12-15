@@ -1,4 +1,4 @@
-// swift scripts/scans.swift <source-directory> [optional document prefix]
+// swift scripts/scans.swift <source-directory> [optional document prefix] [optional title keys...]
 // The first coordinate is the long edge in the reference proof. Rectangles
 // are x, y, width, height in proof pixels, measured from the top left.
 // Nothing is drawn on the pictures. Crop directly from the higher-res page.
@@ -33,13 +33,15 @@ func raster(_ source: String, _ number: Int) throws -> CGImage {
 }
 for key in sources.keys.sorted() {
     if CommandLine.arguments.count > 2 && !key.hasPrefix(CommandLine.arguments[2]) {continue}
+    let proof = sources[key]!
+    let crops = proof[1] as! [String:[[Int]]]
+    let selected = CommandLine.arguments.dropFirst(3)
+    if !selected.isEmpty && !selected.contains(where: { crops[$0] != nil }) { continue }
     try autoreleasepool {
         let parts = key.split(separator: "-")
         let image = try raster(String(parts[0]), Int(parts[1])!)
-        let proof = sources[key]!
         let factor = CGFloat(max(image.width,image.height)) / CGFloat(proof[0] as! Int)
-        let crops = proof[1] as! [String:[[Int]]]
-        for (title, sections) in crops {
+        for (title, sections) in crops where selected.isEmpty || selected.contains(title) {
             for (n, section) in sections.enumerated() {
                 let r = section.map { CGFloat($0)*factor }
                 let shot = image.cropping(to: CGRect(x:r[0],y:r[1],width:r[2],height:r[3]))!

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {publisherWalls} from './publisher-walls.js'
 import {exhibitionStands} from './stands.js'
 import {buildRows} from './rows.js'
 import {rooms,seating,pressRoom} from './theater.js'
@@ -247,9 +248,11 @@ export function createWorld(){
  })
  }
  const stands=exhibitionStands(b,kit,surface,stream,halo)
+ const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal)
  function publisher(p){
  const {name,id,w,x,z,dir}=p
  local(x,0,z,dir<0?pi:0,()=>{
+ if(walls[id])return walls[id](p)
  if(id===1)return stands.seta(p)
  if(id===2)return stands.konami(p)
  if(id===9)return stands.acclaim(p)
@@ -275,10 +278,15 @@ export function createWorld(){
  box(0,h-1.1,-2.18,w-.4,.04,.18,'!#fff7d2')
  shadow(0,-1,w*1.48,5)
  box(0,roof-.56,(seam+frontFace)/2,w,1.12,frontFace-seam,white)
- panel(.55,h-.49,-1.63,w-1.26,.92,header(id,name,col,(w-1.26)/.92))
+ const headerH=id===4?.72:.92
+ panel(.55,h-(id===4?.43:.49),-1.63,w-1.26,headerH,header(id,name,col,(w-1.26)/headerH))
  panel(-w/2+.57,h-.49,-1.61,1,1,sign(String(id).padStart(2,'0'),col,white,1))
  const lineup=publisherDisplays[id]
  for(let i=0;i<lineup.length;i++){
+ if(id===25&&i>=2){
+    walls.portable(p,i,i===2?-4.041:4.041)
+    continue
+ }
  const [idImage,platform,title]=lineup[i]
  const a=id===4?(i-1)*5.59:id===25?(i-.5)*2.6:(i-(lineup.length-1)/2)*Math.min(w/lineup.length,4.1)
  const info={...p,still:idImage,platform,displayTitle:title,...stream(idImage)}

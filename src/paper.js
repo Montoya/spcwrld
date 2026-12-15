@@ -13,6 +13,8 @@ export const printSets=[
  ['16-mrc','plus-43-mrc2','plus-43-mrc3','plus-43-mrc4','mex97-23-mrc1','mex97-23-mrc2'],
  ['18-mission',...strip('fam11-50-mission',3),...strip('nms53-56-mission',4),...strip('mex97-29-mission',3)],
  ['18-fish',...strip('fam13-126-fish',4)],
+ ['swguide-18-chalvo1','chalvo-2-chalvo1','chalvo-2-chalvo2','chalvo-6-chalvo1'],
+ ['swguide-18-dokyu1','fam13-60-dokyu1','fam13-60-dokyu2'],
  ['18-knight','fam13-60-knight2','mex97-33-knight1'],
  ['egm-116-human','mex97-30-human1'],
  ['17-jal',...strip('mex97-36-jal',2),...strip('fam14-81-jal',4)],

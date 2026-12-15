@@ -4,6 +4,12 @@ An independent, first-person reconstruction of Nintendo’s eighth Shoshinkai So
 
 [Browse all 64 games](GAMES.md) · [Compare the original exhibition catalogue](RESEARCH.md#catalogue-cross-check) · [Sources and reconstruction decisions](RESEARCH.md)
 
+## License and third-party rights
+
+The original project code and accompanying software documentation are available under the [MIT License](LICENSE). **Third-party materials are excluded from this grant.** Copyrights in game artwork, screenshots, footage, photographs, scans, music and other media remain with their respective rights holders. Trademarks and logos belong to their respective owners. This project grants no trademark rights.
+
+See the [license scope and third-party rights notice](NOTICE.txt) before reusing any media, including material in `public/` and the built site. Separate licenses, public-domain dedications and rights under applicable law remain in effect. This independent reconstruction has no affiliation with or endorsement from Nintendo or the other exhibitors.
+
 ## Run locally
 
 Use Node.js 22 and a WebGL 2 browser. With nvm installed, from this folder run
@@ -52,7 +58,7 @@ The 221 screen assignments include 182 with video, 37 with sequences of publishe
 
 The theater can stream the Nintendo tape and a Japanese TV report from Internet Archive. A local excerpt and retry option are available if the stream fails. YouTube players load on request with native controls and same-channel recommendations. The four Super Famicom shop-tape chapters can also be watched from the corresponding stations. If a chapter stalls, use **Local clip** or **1996 stills** below the player. External hosts can receive network information and can change or restrict availability.
 
-The [research notes](RESEARCH.md) describe the sources, chapter indexing and limits of the model. This is a historical interpretation with no affiliation to Nintendo. The repository license covers original project code. External material and trademarks belong to their respective holders.
+The [research notes](RESEARCH.md) describe the sources, chapter indexing and limits of the model. The visitor guide links to the project and dependency licenses bundled with the site.
 
 ## Verification
 

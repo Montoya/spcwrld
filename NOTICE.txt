@@ -1,0 +1,51 @@
+Space World ’96
+License scope and third-party rights
+
+Project software
+
+Copyright (c) 2026 Christian Montoya
+
+The MIT License in LICENSE applies to the original software of this
+project and its accompanying software documentation, solely to the
+extent that the project’s contributors hold the rights being licensed.
+This notice identifies the scope of that grant. It imposes no additional
+conditions on the use of the MIT-licensed software.
+
+Third-party materials
+
+Third-party materials are excluded from this project’s MIT License.
+All copyrights and other rights in those materials remain with their
+respective rights holders. Examples include game artwork, characters,
+screenshots, gameplay footage, promotional films, television broadcasts,
+photographs, magazine and guidebook scans, logos, music and recordings.
+
+This exclusion applies wherever the material appears, including in the
+public/ directory, in source files, on 3D models and in the built site.
+It also applies to excerpts, individual frames, crops, textures, vector
+renditions and other adaptations of third-party material. Inclusion,
+attribution, linking or embedding grants no permission to reuse it.
+
+Trademarks and affiliation
+
+All trademarks, service marks, trade names and logos, including those of
+Nintendo and the exhibitors, belong to their respective owners. No
+trademark rights are granted under this project’s MIT License. This is an
+independent historical reconstruction. It is not affiliated with,
+sponsored by or endorsed by Nintendo or the other exhibitors.
+
+Separate terms and lawful use
+
+Third-party software, icons, fonts and media retain their own licenses
+or public-domain status. These include Three.js (MIT), Lucide (ISC and
+MIT for Feather-derived icons), Barlow and IBM Plex Mono (SIL Open Font
+License 1.1) and gchase’s trade-show recording (CC0 1.0, Freesound 144045).
+Source details appear in RESEARCH.md, GAMES.md and the exhibit credits.
+
+The project presents historical material for education, research and
+commentary. Where applicable, it relies on exceptions and limitations
+under copyright law, including U.S. fair use under 17 U.S.C. § 107.
+Fair use depends on the circumstances of each use. Anyone reusing
+third-party material must establish an independent basis for that use,
+such as an applicable license, permission from the rights holder or a
+statutory exception. Nothing in this notice limits rights granted by
+law, by a separate license or by a public-domain dedication.

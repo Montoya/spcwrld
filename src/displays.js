@@ -31,10 +31,10 @@ export function titleFor(id){
 export const publisherDisplays={
  1:[['17-ika','n64','Ikazuchi no Gotoku'],['17-shogi','n64','Morita Shogi 64'],[530,'n64','Rev Limit'],['17-seta','n64','St Andrews'],['17-wild','n64','Wild Choppers']],
  2:[['17-konb','n64','Powerful Pro Yakyuu 4'],[358,'n64','Perfect Striker','soccer'],[450,'n64','Mahjong Master'],['17-goemon','video','Goemon 5']],
- 3:[['17-tom','video','Macross'],['17-tomgb','gb','Midori no Makibaō']],
+ 3:[['17-tom','video','Macross'],['17-tomgb','gb','Midori no Makibaō'],['fam13-111-tomgb2','gb','Midori no Makibaō']],
  4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','n64','Multi Racing Championship']],
  5:[['18-mission','video','Mission: Impossible'],['18-fish','sfc','Fune Tarō']],
- 6:[['18-knight','sfc','Dragon Knight 4']],
+ 6:[['fam14-106-spirits1','video','Super Robot Spirits'],['18-knight','sfc','Dragon Knight 4'],['swguide-18-dokyu1','sfc','Dōkyūsei 2']],
  7:[['egm-116-human','n64','Human Grand Prix']],
  8:[['17-jal','gb','Tetris Plus']],
  9:[...[539.35,539.75,540.5,541,541.5,542,542.5,543].map(id=>[id,'n64','Turok']),[540,'video','Turok','turok']],
@@ -49,15 +49,23 @@ export const publisherDisplays={
  17:[['16-dora','n64','Doraemon']],
  18:[['17-coco','gb','Pachio-kun Game Gallery']],
  19:[['18-conan','gb','Detective Conan'],['swguide-18-shin1','gb','Crayon Shin-chan']],
- 20:[['17-cham','video','Chameleon Twist'],['17-cav','video','Cavalry Battle 3000']],
+ 20:[['17-cham','video','Chameleon Twist'],['17-cav','video','Cavalry Battle 3000'],
+     ['swguide-18-chalvo1','gb','Chalvo 55'],['chalvo-2-chalvo2','gb','Chalvo 55']],
  21:[[389,'n64','Wonder Project J2','wonder']],
  22:[['16-ima-mah','video','Pro Mahjong Kiwame 64']],
- 23:[['19-shoot','video','3D Shooting']],
+ 23:[['19-shoot','video','3D Shooting'],['nms53-57-shoot1','video','3D Shooting']],
  24:[['16-mini2','sfc','Shining Scorpion']],
- 25:[[549,'video','Blade & Barrel','blade'],[552,'video','Blade & Barrel']],
+ 25:[[549,'video','Blade & Barrel','blade'],[552,'video','Blade & Barrel'],['swguide-17-snoopy1','gb','Snoopy no Hajimete no Otsukai'],['fam13-109-snoopy2','gb','Snoopy no Hajimete no Otsukai']],
  26:[['17-jwing','gb','Mini 4 Boy']],
  27:[['16-nintama','sfc','Nintama Rantarō 3']]
 }
+// Other tubes at the same stops, with distinct footage or phase offsets.
+export const partnerScreens={
+ '17-tom':'plus-44-tom1','17-tomgb':'fam13-111-tomgb1','fam13-111-tomgb2':'fam13-111-tomgb3',
+ 'swguide-18-chalvo1':'chalvo-2-chalvo1','chalvo-2-chalvo2':'chalvo-6-chalvo1',
+ 'swguide-17-snoopy1':'fam13-109-snoopy1','fam13-109-snoopy2':'fam13-109-snoopy3'
+}
+export const twistWall=['mex97-29-cham1','17-cham','mex97-29-cham2']
 export const fileFor=id=>(typeof id==='number'?'vhs-':/^\d+-/.test(id)?'guide-':'')+id+'.jpg'
 export const pathFor=id=>(import.meta.env?.BASE_URL||'./')+'screens/'+fileFor(id)
 export const stageStill=85,kemcoStill=553
@@ -78,7 +86,7 @@ export const rowAssignments=nintendoRows.map(keys=>keys.map(key=>{
  indexes[key]=index+1
  return [key,stations[key][index]]
 }))
-export const allStills=[...rowAssignments.flat().map(a=>a[1]),...uprightBank.map(a=>a[1]),...setaUpper.filter(Boolean),...stations.sfc,...stations.gb,...Object.values(publisherDisplays).flat().map(a=>a[0]),stageStill,kemcoStill]
+export const allStills=[...rowAssignments.flat().map(a=>a[1]),...uprightBank.map(a=>a[1]),...setaUpper.filter(Boolean),...Object.values(partnerScreens),twistWall[0],twistWall[2],...stations.sfc,...stations.gb,...Object.values(publisherDisplays).flat().map(a=>a[0]),stageStill,kemcoStill]
 
 // One primary frame per tube. Reels are grouped by title, including copies
 // of a game in a Nintendo row and its publisher's booth.

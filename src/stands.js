@@ -22,17 +22,18 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  local(x,y,z,0,()=>{
   // The plinth must finish below the sloping glass, including the
   // shallower handheld cabinets. Keep its front behind the bezel.
+  const dark=platform==='video'
   const baseHeight=y-.325
-  box(0,baseHeight/2-y,-.208,w*1.13,baseHeight,w*.74,'#a6abb7')
+  box(0,baseHeight/2-y,-.208,w*1.13,baseHeight,w*.74,dark?'#1b1d25':'#a6abb7')
   box(0,.063-y,-.185,w*1.16,.115,w*.81,'#586071')
   local(0,0,0,0,()=>{
-   round(0,0,-.27,w*1.25,w*1.01,.505,'#c9cbd2')
+   round(0,0,-.27,w*1.25,w*1.01,.505,dark?'#1b1d25':'#c9cbd2')
    box(0,0,-.011,w*1.047,w*.796,.048,'#262837')
    surface(0,0,.016,w,id)
    for(const s of [-1,1])for(let i=0;i<7;i++)box(s*w*.43+i*.011-.035,-w*.445,-.013,.006,.054,.014,'#656b77')
   },1,-.735)
   const lip=w*.38
-  box(0,-.329,lip,w*1.23,.066,.255,'#d2d4dd')
+  box(0,-.329,lip,w*1.23,.066,.255,dark?'#282936':'#d2d4dd')
   if(platform!=='video'){
    const wire=[[.052,-.328,lip-.062],[.114,-.271,lip-.10],[.084,-.238,lip-.148],[.034,-.197,lip-.144],platform==='gb'?[0,-.222,lip-.048]:[0,-.221,lip-.074]]
    for(let i=1;i<wire.length;i++)rod(wire[i-1],wire[i],.009,'#1a1c26')
