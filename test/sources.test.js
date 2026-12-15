@@ -6,7 +6,7 @@ import {publisherMarks,signFile} from '../src/graphics.js'
 import {booths,stadiumCue,stadiumExcerpt} from '../src/archive.js'
 import {logoList} from '../scripts/catalogue.mjs'
 import {allStills,reelFor,fileFor,titleFor,stations,setaUpper,filmCuts} from '../src/displays.js'
-import {comparisonFor} from '../src/recordings.js'
+import {comparisonsFor} from '../src/recordings.js'
 import {shopChapters,shopEnds,shopFilm,shopURL,films} from '../src/archive.js'
 import {sequenceFor,printFrame,printSets,portablePairs} from '../src/paper.js'
 import {collectionItems,evidenceFor,posterCredit,imageURL} from '../src/evidence.js'
@@ -170,9 +170,20 @@ test('the Japanese Shining Scorpion footage stops before Power WGP 2',()=>{
    assert.equal(reelFor(still),'scorpion')
    const items=evidenceFor({still})
    assert.equal(items[0].video,'scorpion.mp4')
+   assert.deepEqual(items.filter(item=>item.youtube).map(item=>item.youtube.id),['inPmqWe5fpQ','mCUCU-JsABE'])
    assert.ok(items.some(item=>item.id==='vgl-scorpion'&&item.url.endsWith('?start=8544')))
    assert.ok(items.some(item=>item.id==='fam11-82'))
  }
+})
+test('Culture Brain uses the third Nintama segment between the second game and Special',()=>{
+ const clip=reels.nintama
+ assert.equal(reelFor('16-nintama'),'nintama')
+ assert.ok(clip.excerpt[0]>9343.1&&clip.excerpt[1]<9352.9)
+ assert.equal(clip.filename,'9aAsqUkTKLs.webm')
+ const gallery=evidenceFor({id:27,still:'16-nintama'})
+ assert.equal(gallery[0].video,'nintama.mp4')
+ assert.ok(gallery.some(item=>item.id==='vgl-nintama'&&item.url.endsWith('?start=9344')))
+ assert.ok(gallery.some(item=>item.id==='swguide-16'))
 })
 test('comparison recordings and shop tape cues stay separate from floor feeds',()=>{
  assert.equal(shopURL,'https://www.youtube.com/watch?v='+films[shopFilm].id)
@@ -182,7 +193,7 @@ test('comparison recordings and shop tape cues stay separate from floor feeds',(
    assert.equal(sequenceFor(id)[0],id)
    if(i<cues.length-1)assert.ok(shopEnds[id]>start&&shopEnds[id]<cues[i+1][1])
  }
- for(const still of [529,530])assert.equal(comparisonFor({still}).id,'Gjet-4S0gAI')
+ for(const still of [529,530])assert.equal(comparisonsFor({still})[0].id,'Gjet-4S0gAI')
  assert.deepEqual([529,530].map(reelFor),['rev','timetrial'])
  assert.equal(reelFor('13-train'),'happy')
  assert.equal(reels.happy.input,'hudson96')

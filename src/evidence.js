@@ -1,7 +1,7 @@
 import {showingFor} from './showings.js'
 import { signSource } from './sign-sources.js'
 import { signFile } from './graphics.js'
-import {comparisonFor,watchURL} from './recordings.js'
+import {comparisonsFor,watchURL} from './recordings.js'
 import {guide,photoLink,sources,tvURL,films} from './archive.js'
 import {reelFor,pathFor,filmCuts,filmSeconds,recordingURL} from './displays.js'
 import {sequenceFor} from './paper.js'
@@ -396,16 +396,12 @@ export function evidenceFor(t){
      url:recordingURL(recording)
    })
  }
- const related=comparisonFor(t)
- if(related){
-   const kind=related.kind||'Gameplay comparison'
-   items.splice(t.key==='dd'?3:1,0,{id:'comparison-'+related.id,youtube:related,poster:t.still,photo:t.key==='dd'?'image2':null,
-     name:related.author,date:related.date||'Later recording',ref:kind,caption:related.caption,url:watchURL(related)})
- }
- if(chapter==='zero2'){
-   const film={id:'Q5rxcDe6TQ4',author:'Nintendo',caption:'Nintendo’s recording of the Japanese Super Famicom game, reissued on the Wii U Virtual Console. The title in Japan was Street Fighter Zero 2.'}
-   items.splice(1,0,{id:'comparison-'+film.id,youtube:film,poster:t.still,name:film.author,date:'19 Aug 2014',ref:'Japanese version',caption:film.caption,url:watchURL(film)})
- }
+ const related=comparisonsFor(t).map(film=>({
+   id:'comparison-'+film.id,youtube:film,poster:t.still,photo:t.key==='dd'?'image2':null,
+   name:film.author,date:film.date||'Later recording',ref:film.kind||'Gameplay comparison',
+   caption:film.caption,url:watchURL(film)
+ }))
+ items.splice(t.key==='dd'?3:1,0,...related)
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
  if(t.id===9)items.push({...pageRef('swguide',10,'The Turok title in Acclaim’s advertisement is the source for the white cube over the jungle stand.'),
    id:'turok-print',sign:'turok',redraw:'turok',

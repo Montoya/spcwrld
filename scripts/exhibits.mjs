@@ -119,6 +119,17 @@ export async function exhibits(browser, base, online = false) {
       await page.waitForFunction((k) => window.nearID() === k, id)
       const before = await page.evaluate(() => window.eye())
       await click('#action')
+      if (id === '13-mini') {
+        await click('#dialog .compare-film')
+        const race = new URL(await page.locator('#viewer iframe').getAttribute('src'))
+        assert.equal(race.pathname, '/embed/inPmqWe5fpQ')
+        assert.equal(race.searchParams.get('rel'), '0')
+        await checkOnline('scorpion-race')
+        await click('#viewer [data-next]')
+        assert.match(await page.locator('#viewer iframe').getAttribute('src'), /embed\/mCUCU-JsABE/)
+        await click('#viewer [data-dismiss]')
+        await page.locator('#viewer iframe').waitFor({ state: 'detached' })
+      }
       await page.locator('#shop-tape').scrollIntoViewIfNeeded()
       await snap('note-' + id)
       await click('#shop-tape')

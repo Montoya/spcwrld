@@ -137,6 +137,8 @@ export async function soundCheck(browser,base){
    await visit('macross','Macross')
    await visit('zelda-64','Zelda 64',false)
    await visit('mother-3','Mother 3',false)
+   await visit('nintama-rantaro-3','Nintama Rantarō 3')
+   await snap('nintama')
    await visit('tetris-plus','Tetris Plus')
    await page.close()
    assert.deepEqual(errors,[])

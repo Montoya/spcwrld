@@ -10,7 +10,10 @@
   "egm-116-human": {"id":"_zD7_YjJKQ8","author":"Vysethedetermined2","caption":"A recording of the Japanese release titled Human Grand Prix: New Generation."},
   "17-jal": {"id":"kY_Dok2B_54","author":"David Couzelis","caption":"A later Game Boy recording of Puzzle Mode, with the professor visible in the well."},
   "17-koei": {"id":"037Z8ZCpUcE","author":"The Video Game Museum","caption":"A sample of the 1997 Japanese game from Koei."},
-  "16-street": {"id":"GrKztYuEqkU","author":"コーセンレオのゆるふわゲーム放送局","caption":"A Japanese playthrough of the Super Famicom conversion."},
+  "16-street": [
+    {"id":"Q5rxcDe6TQ4","author":"Nintendo","caption":"Nintendo’s recording of the Japanese Super Famicom game, reissued on the Wii U Virtual Console. The title in Japan was Street Fighter Zero 2.","kind":"Japanese version","date":"19 Aug 2014"},
+    {"id":"GrKztYuEqkU","author":"コーセンレオのゆるふわゲーム放送局","caption":"A Japanese playthrough of the Super Famicom conversion."}
+  ],
   "17-hex": {"id":"k9B09_gNjV4","author":"にゃんこもちGAME","caption":"A later recording of the Nintendo 64 edition."},
   "17-sam": {"id":"BMBozaT_XMA","author":"Socke","caption":"The first Twin release for Super Famicom."},
   "17-coco": {"id":"jtE2r0cHYyc","author":"Virtual Gaming Library - VGL","caption":"A ten-second entry in The Game Boy Project, between two other Pachio-kun games.","start":103,"end":113},
@@ -21,6 +24,9 @@
   "17-jwing": {"id":"KIrUkibXBqY","author":"ばっけんのレトロゲームチャンネル","caption":"A later survey of miniature racing games. The Mini 4 Boy chapter begins at 4:06.","start":246},
   "16-nintama": {"id":"xu06oWSOhhE","author":"Japanspel","caption":"Later footage recorded from a Super Famicom over S-Video."},
   "13-bida": {"id":"M1RUCnFdWDQ","author":"Paul Eales","caption":"A later full playthrough shows more of the stages on the Super Famicom."},
-  "13-mini": {"id":"mCUCU-JsABE","author":"CM発掘部隊「コマーサルVG」","caption":"An ASCII preorder commercial, dated August 1996 by its archivist. It advertises the model body offered with a reservation. The in-store tape shows the game itself.","kind":"Preorder commercial","date":"Aug 1996"},
+  "13-mini": [
+    {"id":"inPmqWe5fpQ","author":"Dの倉庫部屋","caption":"A 2022 playthrough with Japanese commentary. The player tunes the car at 0:40 and enters the Dash King race at 1:02. This is a later look at the retail game.","kind":"Dash King race · 1:02","date":"5 May 2022"},
+    {"id":"mCUCU-JsABE","author":"CM発掘部隊「コマーサルVG」","caption":"An ASCII preorder commercial, dated August 1996 by its archivist. It advertises the model body offered with a reservation. The in-store tape shows the game itself.","kind":"Preorder commercial","date":"Aug 1996"}
+  ],
   "dd": {"id":"5rd6_5HoJd8","author":"adonfjv","caption":"The preserved Super Mario 64 disk boots on a 64DD. This later recording illustrates the technology that Howard Lincoln discussed in 1996.","kind":"Disk boot recording"}
 }

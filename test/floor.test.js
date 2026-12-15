@@ -106,8 +106,8 @@ test('one index entry per title across the hall, with both print and search alia
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
  assert.equal(screens.length,250)
- assert.equal(screens.filter(s=>s.chapter).length,217)
- for(const [key,count] of [['scorpion',5],['snoopy',4],['tetris',1]]){
+ assert.equal(screens.filter(s=>s.chapter).length,218)
+ for(const [key,count] of [['scorpion',5],['snoopy',4],['tetris',1],['nintama',1]]){
    assert.equal(screens.filter(s=>s.chapter===key).length,count,key)
  }
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))

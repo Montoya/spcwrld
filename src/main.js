@@ -40,7 +40,7 @@ try{
  throw e
 }
 await Promise.all(['900 22px Barlow','italic 900 22px Barlow','700 22px Barlow'].map(v=>document.fonts.load(v)))
-const {scene,updateBatches,cube,drawCube,screens,obstacles,targets}=createWorld()
+const {scene,updateBatches,photoCube,screens,obstacles,targets}=createWorld()
 const directory=lineup({targets,screens,obstacles})
 const camera=new T.PerspectiveCamera(68,1,.045,158)
 const audio=soundscape()
@@ -49,7 +49,7 @@ const animateScreens=sequences(screens)
 const mini=$('#mini canvas').getContext('2d')
 const pos=camera.position
 let redraw=true,room='stage',stopStream,closeup
-let yaw,pitch,current,watching=false,seat=defaultSeat,film=panelFilm,returnTo,ambient=true,narration=true,photo
+let yaw,pitch,current,watching=false,seat=defaultSeat,film=panelFilm,returnTo,ambient=true,narration=true
 let quiet=false,hideTimer
 function interfaceMode(hide){
  quiet=hide
@@ -229,7 +229,7 @@ function inspect(){
  const chip=platform?'<span class="format">'+platform+'</span>':''
  let detail='',actions=''
  if(t.key==='dd'){
-   detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">This interactive approximation replaces the archival photograph with a rotating cube. Your picture stays in this tab until you reset it or reload.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore archival picture</button></div></details>`
+   detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">The spinning cube uses three photos from the show, repeated on opposite faces. Choose a photo to put it on all six sides. It stays in this tab until you reset the cube or reload.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore show photos</button></div></details>`
  }
  if(t.key==='dd'||t.key==='rumble'||timeTrial||t.key==='star'||t.key==='blast'){
    actions+='<button class="btn primary" id="recording">'+(timeTrial?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
@@ -295,31 +295,28 @@ function inspect(){
  }
  if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=defaultSeat;sit(reels[cue].reportStart??chapters[cue][1],cue)}
  if($('#photo')){
- $('#photo').onchange=async e=>{
- const file=e.target.files[0]
- if(!file)return
- try{
- const pic=await createImageBitmap(file,{imageOrientation:'from-image'})
- const size=Math.min(pic.width,pic.height)
- const face=photo||document.createElement('canvas')
- face.width=face.height=512
- face.getContext('2d').drawImage(pic,(pic.width-size)/2,(pic.height-size)/2,size,size,0,0,512,512)
- pic.close();photo=face
- if(!original){original=cube.material;cube.material=new T.MeshBasicMaterial()}
- else cube.material.map.dispose()
- cube.material.map=new T.CanvasTexture(face)
- cube.material.map.colorSpace=T.SRGBColorSpace
- cube.material.needsUpdate=true
- close()
- }catch{e.target.insertAdjacentHTML('afterend','<p>Choose a JPEG, PNG or WebP picture.</p>')}
- }
- $('#reset').onclick=()=>{
- if(original){cube.material.map.dispose();cube.material.dispose();cube.material=original;original=null;photo=null}
- close()
- }
+   const input=$('#photo')
+   input.onchange=async ()=>{
+     const file=input.files[0]
+     if(!file)return
+     let pic
+     try{
+       pic=await createImageBitmap(file,{imageOrientation:'from-image'})
+       if(!dialog.open||!input.isConnected||input.files[0]!==file)return
+       const size=Math.min(pic.width,pic.height)
+       const face=document.createElement('canvas')
+       face.width=face.height=512
+       face.getContext('2d').drawImage(pic,(pic.width-size)/2,(pic.height-size)/2,size,size,0,0,512,512)
+       photoCube.setPhoto(face)
+       close()
+     }catch{
+       if(!input.nextElementSibling.matches('[role="alert"]'))
+         input.insertAdjacentHTML('afterend','<p role="alert">Choose a JPEG, PNG or WebP picture.</p>')
+     }finally{pic?.close()}
+   }
+   $('#reset').onclick=()=>{photoCube.setPhoto();close()}
  }
 }
-let original=null
 $('#action').onclick=inspect
 function program(){
  const press=room==='press'
@@ -578,7 +575,7 @@ function frame(now){
  camera.updateMatrixWorld()
  updateBatches(camera)
  const proximity=tv.update(ambient&&!dialog.open,watching||document.hidden,narration)
- if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now,tv.buffering())}
+ if(!watching){photoCube.draw(renderer,now,camera);animateScreens(camera,now,tv.buffering())}
  audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',proximity))
  renderer.render(scene,camera)
 }

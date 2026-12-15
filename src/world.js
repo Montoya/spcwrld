@@ -12,6 +12,7 @@ import {uprightBank,publisherDisplays,kemcoStill,stageStill,reelFor} from './dis
 import {printed,header,transfer} from './graphics.js'
 import {plants} from './plants.js'
 import {hardware} from './hardware.js'
+import {createPhotoCube} from './photo-cube.js'
 
 const pi=Math.PI,half=pi/2,steel='#8996ab',dark='#21263b',silver='#d4d8e4',charcoal='#101326'
 
@@ -147,51 +148,13 @@ export function createWorld(){
  }
  const blackCable='#13141b'
  function demo(){
- // A documented live photo demonstration. Render it *inside* the screen so
- // that visitors passing the end of the row see an ordinary flat display.
- const display=new T.WebGLRenderTarget(512,384)
- const gallery=new T.Scene()
- gallery.background=new T.Color('#090f20')
- const lens=new T.PerspectiveCamera(33,4/3,.1,10)
- lens.position.z=4.8
- const archiveFace=new T.MeshBasicMaterial()
- const cube=new T.Mesh(new T.BoxGeometry(1.51,1.51,1.51),archiveFace)
- gallery.add(cube)
- // The full four-view image is visible in Club Nintendo México, p. 11.
- // The partly obscured diagram on p. 10 stays in the source viewer.
- const recorded=()=>still('dd-demo',(import.meta.env?.BASE_URL||'./')+'signs/dd-demo.jpg')
- const surface=new T.MeshBasicMaterial({color:0x080909})
- function setPicture(map){
-   if(!map||surface.map===map)return
-   if(!surface.map)surface.needsUpdate=true
-   surface.map=map
-   surface.color.set(0xffffff)
- }
- let lastDraw=-Infinity
- function drawCube(renderer,now,camera){
- if(now-lastDraw<40)return
- if(camera.position.x>50.6||camera.position.distanceToSquared(center)>1200)return
- // A large margin lets the screen animate out to the edge of the view.
- const v=center.clone().project(camera)
- if(v.z>1||Math.abs(v.x)>1.6||Math.abs(v.y)>1.6)return
- lastDraw=now
- if(cube.material===archiveFace){
-   setPicture(recorded().map)
-   return
- }
- setPicture(display.texture)
- cube.rotation.set(.34*Math.sin(now*.00047),now*.00045,.1)
- renderer.setRenderTarget(display)
- renderer.render(gallery,lens)
- renderer.setRenderTarget(null)
- }
- const center=new T.Vector3(50.58,2.67,29.4)
+ const photoCube=createPhotoCube()
  local(51.65,0,29.4,-half,()=>{
  box(0,2.76,0,17.59,5.52,1.6,white)
  panel(0,2.76,.812,11,5.52,driveBackdrop())
  panel(.875,4.797,.826,2.715,.393,transfer('n64-word','#ffe68e'))
  box(0,2.67,.919,3.62,2.77,.262,charcoal)
- panel(0,2.67,1.061,3.36,2.52,surface)
+ panel(0,2.67,1.061,3.36,2.52,photoCube.surface)
  // The giant pad straddles a braced goalpost truss at the top of the wall.
  truss(0,7.26,.39,8.65,0,.07)
  truss(0,6.03,.39,8.65,0,.06)
@@ -232,7 +195,7 @@ export function createWorld(){
  block(0,.1,17.58,1.95);block(0,1.71,2.2,1.03)
  stop(0,2.32,feature('dd'),7.6)
  })
- return {cube,drawCube}
+ return photoCube
  }
  function rig(x,z){
  const base=z>18?1.14:0
@@ -409,7 +372,7 @@ export function createWorld(){
  for(const p of booths)publisher(p)
  stage()
  pressRoom(b,halo)
- const {cube,drawCube}=demo()
+ const photoCube=demo()
  // Photo 7 shows an open sightline from the 64DD end to the flags.
  rig(43,29.4);rig(-16,6);rig(29,6)
  // Overhead directories at both gaps in the display banks.
@@ -435,5 +398,5 @@ export function createWorld(){
  }
  for(const [p,size] of bulbs)panel(p.x,p.y,p.z,size,size,glow)
  const updateBatches=b.bake(screens)
- return {scene,updateBatches,cube,drawCube,screens,obstacles:b.obstacles,targets:b.targets}
+ return {scene,updateBatches,photoCube,screens,obstacles:b.obstacles,targets:b.targets}
 }

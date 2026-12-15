@@ -3,6 +3,7 @@ import {sequenceFor} from './paper.js'
 // A visitor inspects one screen at a time. Shared stalls and Nintendo banks
 // still have an overall description for the map and the architecture.
 const stationNotes = {
+  '16-nintama': 'Culture Brain listed the third Nintama game on page 29. Compare the small image in the November guide with the February retail release playing here.',
   '17-seta': 'The guide lists the same golf game here and in the Nintendo 64 Zone. “St Andrews” is our short label for the Japanese title. We estimated the position of the two monitors beside the contest platform.',
   '17-hex': 'Compare the split-screen images in Joypad with the pictures in Famimaga 64. These period images stand in for the missing show footage. The optional gameplay comparison uses a later release.',
   '17-shogi': 'This cartridge had a built-in modem. Players could connect a phone line and face a distant shogi opponent.',

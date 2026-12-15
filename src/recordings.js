@@ -4,9 +4,10 @@ import comparisons from './comparisons.json' with { type: 'json' }
 // Reference films belong to the visitor's archive. None of these IDs are
 // feeds for in-world video textures. SETA's trial and the video aisle share
 // the same Rev Limit prototype recording.
-export function comparisonFor({ still, key }) {
+export function comparisonsFor({ still, key }) {
   const id = key === 'dd' ? 'dd' : still === 530 ? 529 : sequenceFor(still)[0]
-  return comparisons[id]
+  const films = comparisons[id]
+  return films ? [films].flat() : []
 }
 
 // Optional hosted programs appear only after the visitor requests a close-up.

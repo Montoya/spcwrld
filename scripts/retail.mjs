@@ -23,8 +23,9 @@ for(const [key,r] of Object.entries(reels)){
  run('-ss',a,'-i',file,'-t',(b-a).toFixed(3),'-map_metadata','-1','-vf',
    'crop='+[w,h,x,y].join(':')+','+picture+',setsar=1,fps=30',
    '-pix_fmt','yuv420p','-c:v','libx264','-crf','19','-g','60','-movflags','+faststart',
-   // This compilation measures −31 LUFS in mono. Leave 4 dB of peak headroom.
-   '-af',(input==='vgl-sfc'?'volume=10dB,':'')+'afade=t=in:d=0.04,afade=t=out:st='+(b-a-.045).toFixed(3)+':d=0.04',
+   // The two SFC excerpts have very different levels. Only the quiet
+   // Shining Scorpion segment needs a boost before AAC encoding.
+   '-af',(r.audioGainDb?'volume='+r.audioGainDb+'dB,':'')+'afade=t=in:d=0.04,afade=t=out:st='+(b-a-.045).toFixed(3)+':d=0.04',
    '-c:a','aac','-ac','1',...(input==='tetris'?['-ar','44100']:[]),'-b:a','80k',clip)
  const count=sampleClip(key)
  if(input.startsWith('vgl'))run('-ss',a+6,'-i',file,'-frames:v',1,'-q:v',2,'public/references/vgl-'+key+'.jpg')
