@@ -182,8 +182,24 @@ test('Culture Brain uses the third Nintama segment between the second game and S
  assert.equal(clip.filename,'9aAsqUkTKLs.webm')
  const gallery=evidenceFor({id:27,still:'16-nintama'})
  assert.equal(gallery[0].video,'nintama.mp4')
- assert.ok(gallery.some(item=>item.id==='vgl-nintama'&&item.url.endsWith('?start=9344')))
+ const frame=gallery.find(item=>item.id==='vgl-nintama')
+ assert.ok(frame.url.endsWith('?start=9344'))
+ assert.doesNotMatch(frame.caption,/1996 cartridge/)
  assert.ok(gallery.some(item=>item.id==='swguide-16'))
+})
+test('the 64DD gallery opens with the two show-floor films and their photographic reference',()=>{
+ const gallery=evidenceFor({key:'dd'})
+ assert.equal(gallery[0].video,'stadium-cube.mp4')
+ assert.ok(gallery[0].url.endsWith('64-19961128?start=444'))
+ assert.equal(gallery[1].video,'nico-drive.mp4')
+ assert.ok(gallery[1].url.endsWith('niconico-sm9026786?start=166'))
+ assert.equal(gallery[2].id,'mex97-13')
+ for(const item of gallery.slice(0,2)){
+   const film=bytes('references/'+item.video)
+   assert.ok(film.includes('avc1')&&film.includes('mp4a'))
+ }
+ assert.equal(new Set(gallery.map(i=>i.id)).size,gallery.length)
+ assert.match(films[0].desc,/9:39.*Super Mario 64, Pilotwings 64 and Wave Race 64/)
 })
 test('comparison recordings and shop tape cues stay separate from floor feeds',()=>{
  assert.equal(shopURL,'https://www.youtube.com/watch?v='+films[shopFilm].id)

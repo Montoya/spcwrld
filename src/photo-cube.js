@@ -31,7 +31,8 @@ export function createPhotoCube(){
  const fullPhoto=uv.array.slice()
  // Repeat the three documented pictures on opposite faces. Even at a
  // corner, all visible sides show different pictures from the same scan.
- ;[group,group,jacket,jacket,cap,cap].forEach((coords,side)=>{
+ const faceOrder=[group,group,jacket,jacket,cap,cap]
+ faceOrder.forEach((coords,side)=>{
    for(let i=0;i<4;i++)uv.setXY(side*4+i,coords[i*2]/632,1-coords[i*2+1]/472)
  })
  const portraits=uv.array.slice()
@@ -43,9 +44,12 @@ export function createPhotoCube(){
  const surface=new T.MeshBasicMaterial({map:display.texture})
  const center=new T.Vector3(50.589,2.67,29.4)
  const projected=new T.Vector3()
- let personal=null,lastDraw=-Infinity
+ let personal=null,lastDraw=-Infinity,started
  function setPhoto(canvas=null){
-   personal?.dispose()
+   if(personal){
+     faces.map=null
+     personal.dispose()
+   }
    personal=canvas?new T.CanvasTexture(canvas):null
    if(personal)personal.colorSpace=T.SRGBColorSpace
    uv.array.set(personal?fullPhoto:portraits)
@@ -62,8 +66,8 @@ export function createPhotoCube(){
    if(!faces.map)faces.needsUpdate=true
    faces.map=map
    lastDraw=now
-   const t=now*.001
-   cube.rotation.set(1.04*Math.sin(t*.53+.4),t*.86+.56,.15*Math.sin(t*.78),'ZXY')
+   const t=(now-(started??=now))*.001
+   cube.rotation.set(.65*Math.sin(t*.53+.78),t*.86+.56,.13*Math.sin(t*.78),'ZXY')
    const previous=renderer.getRenderTarget()
    renderer.setRenderTarget(display)
    renderer.render(gallery,lens)

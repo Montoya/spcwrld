@@ -147,7 +147,13 @@ const collections={
  ],
  hall:[plan,kartPoster,pageRef('fam11',7,'The advance map adds a return bank of monitors on the right. This recreation follows the foldout distributed at the show.'),pageRef('fam11',6,'The preview announces Hall 1 and the public hours of 9 a.m. to 5 p.m. The inset hall photo is from the previous show.'),rows,hall,finView,stage,drive,gb],
  upright:[pod,drive,pageRef('edge',7,'A separate upright kiosk is visible on the right of this page.','edge-pods'),rumble],
- dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),drive,pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
+ dd:[
+   {...stadium(444.9,'The presenter recognizes his own face on the spinning cube. Watch the close-up near the end of this clip.'),
+    video:'stadium-cube.mp4',duration:10.8},
+   {...nico(166.426,'Super Mario 64 appears on the big screen at 2:46. The Japanese caption says the game was ported to demonstrate the hardware.'),
+    video:'nico-drive.mp4',duration:12.4},
+   pageRef('mex97',13,'The upper photograph supplies the three portraits on our cube. We repeat each one on the opposite face. The original order and timing are unknown.'),
+   noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),drive,pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
  rumble:[rumble,pod,pageRef('vg01',31,'The January issue shows the accessory under glass and several of the games displayed in the hall.'),pageRef('mex97',14,'The Mexican report pairs the press discussion with close-ups of the vibration pack.')],
  stage:[stage,tournamentSign,tournamentView,tournamentFilm,kartPoster,hall,panels,pageRef('mex97',13,'The November 22 discussion and photographs from the digital camera demonstration.')],
  tournament:[tournamentSign,tournamentFilm,tournamentView,kartPoster,stadium(84.6,'A four-player race at a display marked B. Its position in relation to the overhead frame is unknown.'),stage,plan],
@@ -238,11 +244,9 @@ collections.bass.push(
 collections.gb.push(
  stadium(764.2,'Raised letters on the uninterrupted white Game Boy header above the CRTs.'),
  stadium(768.5,'A second row of screens faces upward. Players stand along the sloping desks.'))
-collections.dd.splice(2,0,
+collections.dd.splice(5,0,
  stadium(409.7,'The hanging controller viewed from below, with the mounting truss behind it.'),
  stadium(426.2,'The standalone drive, two disks and a Nintendo 64 attached to a second drive.'),
- stadium(444.9,'A visitor’s photograph turns with the cube on the 64DD screen.'),
- nico(166.426,'Super Mario 64 on the screen under the giant controller. The caption identifies the port used for the hardware demonstration.'),
  nico(160.393,'Four blue-topped cabinets line the wall on the left. The far right of the display is outside the picture, so the walkthrough mirrors this count.'))
 collections.upright.push(nico(160.393,'Four blue-topped kiosks are visible on the left. The camera cuts off the end of the right wing. Its length and the order of games on both sides are estimates.'))
 collections.rumble.push(nico(176.5,'A controller with the vibration pack attached sits under glass beside the loose accessory.'))
@@ -391,7 +395,7 @@ export function evidenceFor(t){
    if(recording.input?.startsWith('vgl'))items.splice(1,0,{
      id:'vgl-'+chapter,name:recording.credit,date:recording.ref,ref:stamp(start+6),
      caption:recording.input==='vgl-sfc'
-       ? 'The Japanese box at left identifies the 1996 cartridge. The CRT shows the game area at right, including the recording’s watermark.'
+       ? 'The box on the left identifies the Japanese cartridge. The CRT shows the game area on the right, including the recording’s watermark.'
        : 'The full recording frame pairs the Japanese box with the game. Only the LCD area appears on the booth monitors.',
      url:recordingURL(recording)
    })
@@ -401,7 +405,7 @@ export function evidenceFor(t){
    name:film.author,date:film.date||'Later recording',ref:film.kind||'Gameplay comparison',
    caption:film.caption,url:watchURL(film)
  }))
- items.splice(t.key==='dd'?3:1,0,...related)
+ items.splice(t.key==='dd'?5:1,0,...related)
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
  if(t.id===9)items.push({...pageRef('swguide',10,'The Turok title in Acclaim’s advertisement is the source for the white cube over the jungle stand.'),
    id:'turok-print',sign:'turok',redraw:'turok',

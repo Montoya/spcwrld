@@ -48,7 +48,7 @@ This independent educational project is unaffiliated with Nintendo and the other
 
 Sound is enabled by default. A browser may wait for your first interaction. The closest screen you face plays its own soundtrack, including commentary on the broadcast excerpts. Playback levels are matched across the hall so voices stay at a similar volume when you move between screens. Open **Visitor guide → Hall sound** to turn off sound for narrated clips. This mutes their entire recorded mix for the visit. Other CRTs, the crowd, the gallery and the theater are independent.
 
-The [64DD photo cube](https://spaceworld.homerow.club/#64dd) keeps any photo you choose in the current tab until reset or reload.
+The [64DD photo cube](https://spaceworld.homerow.club/#64dd) rotates from the start. It shows three photos from *Club Nintendo México*, repeated on opposite faces. Open the exhibit to compare the two 1996 film clips or choose **Try the photo cube**. Your photo stays in this tab until you select **Restore show photos** or reload.
 
 You can explore without contacting a video host. The [theater](https://spaceworld.homerow.club/#theater) can play Internet Archive streams, on-demand YouTube embeds, local excerpts and a reading based on the panel record. External players may receive network information and their availability can change. **Stand up** returns you to your previous position.
 
@@ -90,11 +90,12 @@ npm run smoke -- --approach
 npm run smoke -- --performance --slow --budget
 npm run smoke -- --cuts
 npm run smoke -- --sound
+npm run smoke -- --cube
 npm run smoke -- --tour
 npm run smoke -- --tour --edges
 MEDIA=1 npm run smoke
 ```
 
-The default run blocks external requests. The index and marks checks exercise desktop and emulated phone layouts. The approach check walks toward a monitor on a slow connection. The performance check starts its own preview server for the latest build in `dist/`. Its emulated phone measurements depend on the host computer. The other checks use the development server. The cuts check examines both versions of each local clip. The sound check decodes the actual audio samples, then tries the hall controls on desktop and an emulated phone. Use `npm run smoke -- --exhibits --online` to check the external players separately.
+The default run blocks external requests. The index and marks checks exercise desktop and emulated phone layouts. The approach check walks toward a monitor on a slow connection. The performance check starts its own preview server for the latest build in `dist/`. Its emulated phone measurements depend on the host computer. The other checks use the development server. The cuts check examines both versions of each local clip. The sound check decodes the actual audio samples, then tries the hall controls on desktop and an emulated phone. The cube check compares frames before and after a local photo change and plays both 64DD gallery clips. Use `npm run smoke -- --exhibits --online` to check the external players separately.
 
 Add `--online` to the programs command to play and seek through 64 Mario Stadium, or to the exhibits command to inspect live YouTube playback. `MEDIA=1` enables live theater checks. Set `BASE_URL` to test another server or `CHROME_CHANNEL` to select a Playwright Chrome channel.

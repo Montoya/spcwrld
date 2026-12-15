@@ -1,6 +1,6 @@
 // These transfers are originals from the Internet Archive. Supply a folder
 // containing the four original files, or the short aliases listed below.
-// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs|tournament|sound]
+// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs|tournament|drive|sound]
 import {execFileSync} from 'node:child_process'
 import {existsSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
@@ -71,6 +71,12 @@ const reference=(input,start,end,name,width=480)=>{
 }
 const photo=(input,at,name,filter='null')=>{
  run('-ss',at,'-i',input,'-vf',filter,'-frames:v',1,'-q:v',2,'public/references/'+name+'.jpg')
+}
+if(!only||only==='clips'||only==='drive'){
+ // Keep the presenter’s introduction and the caption identifying the disk
+ // port. These two recordings document different uses of the same screen.
+ reference(stadium,436.7,447.5,'stadium-cube',512)
+ reference(nico,160.45,172.85,'nico-drive',512)
 }
 if(!only||only==='clips'||only==='tournament'){
  // Start at the cut to the truss and end before the television set.

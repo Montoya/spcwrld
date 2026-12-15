@@ -229,7 +229,7 @@ function inspect(){
  const chip=platform?'<span class="format">'+platform+'</span>':''
  let detail='',actions=''
  if(t.key==='dd'){
-   detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">The spinning cube uses three photos from the show, repeated on opposite faces. Choose a photo to put it on all six sides. It stays in this tab until you reset the cube or reload.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore show photos</button></div></details>`
+   detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">The spinning cube uses three photos from the show, repeated on opposite faces. Choose a photo to put it on all six sides. It stays in this tab until you reset the cube or reload.</p><input id="photo" type="file" aria-label="Choose a photo for the cube" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore show photos</button></div></details>`
  }
  if(t.key==='dd'||t.key==='rumble'||timeTrial||t.key==='star'||t.key==='blast'){
    actions+='<button class="btn primary" id="recording">'+(timeTrial?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
@@ -310,7 +310,7 @@ function inspect(){
        photoCube.setPhoto(face)
        close()
      }catch{
-       if(!input.nextElementSibling.matches('[role="alert"]'))
+       if(dialog.open&&input.isConnected&&input.files[0]===file&&!input.nextElementSibling?.matches('[role="alert"]'))
          input.insertAdjacentHTML('afterend','<p role="alert">Choose a JPEG, PNG or WebP picture.</p>')
      }finally{pic?.close()}
    }

@@ -7,6 +7,7 @@ export const guide='https://archive.org/details/nintendo-64-96-images'
 export const sources={
   stadium:['64 Mario Stadium · 28 November 1996',stadiumURL],
   stadiumMirror:['64 Mario Stadium · YouTube copy','https://www.youtube.com/watch?v=foqQ2axOfpI'],
+  bonus:['Project Space World · expert play bonus at 9:55','https://www.youtube.com/watch?v=kEGhEWZUUuA&t=595s'],
   nico96:['NINTENDO64 Space World ’96 · panel and show floor','https://archive.org/details/niconico-sm9026786'],
   shopMirror:['Super Famicom Major Software Collection · Galka, Niconico','https://www.nicovideo.jp/watch/sm23141734'],
   logo:['Space World ’96 · vector lettering by ZZT32','https://commons.wikimedia.org/wiki/File:SpaceWorld96.svg'],
@@ -75,7 +76,7 @@ export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':3
 export const shopEnds={'13-dkk':137,'13-quest':237,'13-train':336}
 export const shopURL='https://www.youtube.com/watch?v=NIsdzP9VHsA'
 export const films=[
-  {name:'New Software ’96–’97',type:'Internet Archive',duration:'14:19',url:'https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996',stream:'https://archive.org/download/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996/Nintendo%2064%20%2796%20~%20%2797%20Shinsaku%20Software%20Intro%20Video%20%5BVHS%20%201996%5D.ia.mp4',desc:'A preserved Japanese VHS preview. The archivist suggests it was made for the press after the show.'},
+  {name:'New Software ’96–’97',type:'Internet Archive',duration:'14:19',url:'https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996',stream:'https://archive.org/download/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996/Nintendo%2064%20%2796%20~%20%2797%20Shinsaku%20Software%20Intro%20Video%20%5BVHS%20%201996%5D.ia.mp4',desc:'The archivist suggests this Japanese VHS was prepared for the press after the show. A bonus at 9:39 features expert play in Super Mario 64, Pilotwings 64 and Wave Race 64.'},
   {name:'Nintendo 64 showreel',type:'YouTube',duration:'09:15',id:'64ocx_x6b6w',desc:'A compilation of early Nintendo 64 footage circulated as the Shoshinkai showreel.'},
   {name:'GamesMaster report',type:'YouTube',duration:'02:33',id:'D0A2_bmQFeg',desc:'British television coverage of the new games, including racing, sports and adventure previews.'},
   {name:'The opening panel',type:'Reading',duration:'6 slides',url:root+'panel.html',desc:'Notes on the first half of the 90-minute discussion, adapted from Nintendo’s translation of Famimaga 64. The video excerpt covers only part of the panel.'},
@@ -140,9 +141,9 @@ export const games={
  sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['symbolic']],
  gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['symbolic']],
  rumble:['Prototype vibration pack','振動パック','hardware','An early vibration accessory fitted into the expansion socket behind the controller. Visitors could feel it in Star Fox 64 and Blast Dozer. Nintendo of America called it the Jolting Pack. The display here is based on the close-up at 2:55 in the panel film. Its position beside the drive is approximate.',['report','panel','floorFilm']],
- dd:['64DD demonstration','体験コーナー','cube','Staff put visitors’ photos on a rotating cube. Our version uses three portraits from Club Nintendo México. You can try a photo of your own. The same screen also showed a system diagram and a disk demonstration of Super Mario 64. Look for the camera shot at 2:46 in the gallery.',['stadium','nico96','next','interview','lincoln','disk','creator','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
+ dd:['64DD demonstration','体験コーナー','cube','Staff put visitors’ photos on a rotating cube. Try a photo of your own below. The same screen also showed a system diagram and a disk version of Super Mario 64. The first two clips show the cube and the disk demonstration.',['stadium','nico96','next','interview','lincoln','disk','creator','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
  corner:['Four-screen corner','Nintendo 64 Zone  /  Inferred display','sky','Both plans show four units on a diagonal, with three smaller squares along a curve. There are no player stations drawn in front. Club Nintendo México reported that previews ran throughout the hall. We chose four consecutive titles from Nintendo’s 1996 tape. The contents of this particular bank remain unknown.',['guide','advance','cornerReport','photos','stadium']],
- reel:['Video previews','ビデオ出展','sky','The sign above the CRT in the TV report reads “Video playing.” Some games here, including Zelda 64, appeared only on video. Others also had playable demos. Rare’s Tim Stamper recalled a Project Dream teaser that may have been prepared for this show. Whether visitors saw it remains unclear.',['clips','report','next','dream']]
+ reel:['Video previews','ビデオ出展','sky','The sign above the CRT in the TV report reads “Video playing.” Some games here, including Zelda 64, appeared only on video. Others also had playable demos. Rare’s Tim Stamper recalled a Project Dream teaser that may have been prepared for this show. Whether visitors saw it remains unclear.',['clips','bonus','report','next','dream']]
 }
 export function feature(key){
  const [title,jp,theme,text,refs]=games[key]

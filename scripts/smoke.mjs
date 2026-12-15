@@ -34,6 +34,9 @@ try{
  }else if(process.argv.includes('--exhibits')){
    const {exhibits}=await import('./exhibits.mjs')
    await exhibits(browser,base,process.argv.includes('--online'))
+ }else if(process.argv.includes('--cube')){
+   const {cubeCheck}=await import('./cube-check.mjs')
+   await cubeCheck(browser,base)
  }else if(process.argv.includes('--sound')){
    const {soundCheck}=await import('./sound-check.mjs')
    await soundCheck(browser,base)
@@ -208,7 +211,8 @@ try{
  await page.locator('#action').click()
  await page.waitForFunction(()=>document.querySelector('#dialog .original img')?.naturalWidth>0)
  await capture('comparison')
- await page.locator('#dialog [data-next]').click()
+ // The two film excerpts and the magazine scan precede the booth photos.
+ for(let i=0;i<4;i++)await page.locator('#dialog [data-next]').click()
  await page.locator('#dialog button.original').click()
  await page.waitForFunction(()=>document.querySelector('#viewer .original img')?.naturalWidth>0)
  assert.match(await page.locator('#viewer .credit').innerText(),/Edge/)
