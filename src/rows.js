@@ -168,8 +168,16 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
   const stride=1.65,w=portablePairs.length*stride
   box(0,1.488,0,w,2.976,1.205,'#babac0')
   box(0,2.852,.684,w,.244,.189,'#f6f5ed')
-  box(0,3.133,.762,3.04,.51,.11,edge)
-  panel(0,3.131,.823,2.436,.427,transfer('gameboy'))
+  // Consoles+ p. 36 shows one wide centre board down to the bottom of
+  // the white strip. In Game Catalogue II at 12:33 the small marks are
+  // centred between pairs of cabinets. Leave the centre pair to the board.
+  const boardWidth=3.98,markWidth=.88
+  box(0,3.148,.775,boardWidth,.836,.11,'#f6f5ed')
+  panel(0,3.148,.836,2.59,.453,transfer('gameboy'))
+  for(let i=1;i<portablePairs.length;i+=2){
+   const x=(i-portablePairs.length/2)*stride
+   if(Math.abs(x)>(boardWidth+markWidth)/2)panel(x,2.852,.784,markWidth,.154,transfer('gameboy'))
+  }
   portablePairs.forEach(([upper,lower],i)=>{
    local((i-(portablePairs.length-1)/2)*stride,0,0,0,()=>{
     const title=titleFor(lower)
@@ -180,7 +188,6 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
     surface(0,2.217,.653,.817,upper)
     box(0,1.55,.621,.826,.52,.032,'#cdc9c4')
     panel(0,1.55,.643,.816,.51,portableCard(title))
-    if(i%4===1)panel(0,2.852,.783,1.035,.181,transfer('gameboy'))
     stands.counter(0,1.039,1.073,lower,.843,'gb')
     stop(0,1.517,info,3.78)
    })

@@ -37,6 +37,8 @@ const spotChecks={
  rumble:[48.63,26.865,-half,-.214],
  press:[-49.623,33.322,.064,.075],
  gb:[-40.139,-15.086,1.005,-.068],
+ gbfront:[-38.1,-19.4,half,.087],
+ gbsign:[-41.8,-19.4,half,.345,26],
  kart:[14.78,35.66,Math.PI,-.206],
  bass:[-32.25,-24.32,0,-.078],
  mother:[13.34,36.613,Math.PI,.021],
@@ -74,7 +76,7 @@ export async function walkthrough(browser,url){
        if(pose[4]){
           camera.fov=pose[4]
           camera.updateProjectionMatrix()
-          pos.y=pose[5]
+          pos.y=pose[5]??1.67
        }
        tv.activate()
        hud.hidden=true
