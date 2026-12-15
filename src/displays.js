@@ -114,5 +114,12 @@ for(const [key,reel] of Object.entries(reels)){
  if(reel.primary)for(const id of reel.ids??sequenceFor(reel.primary))assignments.set(id,key)
 }
 export const reelFor=id=>assignments.get(id)??(String(id).startsWith('tv-')?id.split('-')[1]:undefined)
+// The compilations cut directly from one title to another. Round forward
+// so a source link never opens on the previous game.
+export function recordingURL(reel, url=reel.url) {
+ if (!url?.includes('archive.org/')) return url
+ const start=reel.input?.startsWith('vgl')?Math.ceil(reel.excerpt[0]):Math.floor(reel.excerpt[0])
+ return url+'?start='+start
+}
 export const filmCuts=r=>[r.excerpt,...(r.additional||[])]
 export const filmSeconds=r=>filmCuts(r).reduce((total,[begin,end])=>total+(end-begin),0)

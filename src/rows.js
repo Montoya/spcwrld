@@ -67,7 +67,7 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      info.refs=['m96','tv','fam','motherTV','next','rediscovery','timeline','vg','egm']
      info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
    }else if(info.chapter==='zelda'){
-     info.jp='ゼルダの伝説64   /   Video preview'
+     info.jp='ゼルダの伝説64'
      info.refs=['z96','zManual','zCompare','report','tv','fam','next','nms','vg2']
      info.text='Look at the top right during the skeleton fight. The preview has just two icons, a bomb counter at 99 and a sword. The 1998 game added an action prompt and three item slots for the C buttons. Compare the two layouts in the gallery.'
    }else if(info.chapter==='trouble'){

@@ -2,7 +2,7 @@ import {demoPath} from './crt.js'
 import {device} from './quality.js'
 import {chapters} from './archive.js'
 import {sequenceFor} from './paper.js'
-import {pathFor} from './displays.js'
+import {pathFor,recordingURL} from './displays.js'
 import {posterCredit} from './evidence.js'
 import reels from './reels.json' with {type:'json'}
 
@@ -21,7 +21,7 @@ export function cabinetCut(container,screen,describe,credit){
    video.poster=pathFor(id)
    video.src=demoPath(chapter)
    container.replaceChildren(video)
-   credit(reel.url+'?start='+Math.floor(reel.excerpt[0]))
+   credit(recordingURL(reel))
    describe(reel.title+' · '+(reel.label||'Later gameplay recording'))
    video.play().catch(()=>{})
    return ()=>{video.pause();video.removeAttribute('src');video.load()}

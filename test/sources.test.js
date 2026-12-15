@@ -126,13 +126,35 @@ test('eight 64 Mario Stadium excerpts are linked to their own broadcast segments
    const r=reels[chapter]
    assert.equal(stadiumExcerpt({chapter}),chapter)
    assert.ok(stadiumCue({chapter})<=r.excerpt[0])
-   assert.ok(r.silent,'No broadcast commentary on a floor CRT')
+   assert.ok(r.narrated&&!r.silent,chapter+' keeps the source commentary')
  }
  assert.equal(stadiumExcerpt({id:25,chapter:'blade'}),'blade96')
  assert.equal(stadiumExcerpt({chapter:'gallery'}),'gallery96')
  assert.equal(stadiumExcerpt({id:25,chapter:null}),null)
  assert.equal(reelFor(524),'dual')
  assert.equal(reelFor(527),'dual96')
+})
+test('only the silent source transfers lack sound, and broadcast and promo voices are identified',()=>{
+ assert.deepEqual(Object.keys(reels).filter(key=>reels[key].silent).sort(),['mother','zelda'])
+ for(const key of ['bomb','gallery','happy','fune','bida','timetrial','kart','power']){
+   assert.ok(reels[key].narrated,key)
+ }
+ for(const key of ['snoopy','scorpion','tetris','turok','dora']){
+   assert.ok(!reels[key].narrated&&!reels[key].silent,key)
+ }
+})
+test('the Japanese Shining Scorpion footage stops before Power WGP 2',()=>{
+ const clip=reels.scorpion
+ assert.ok(clip.excerpt[0]>=8543.1&&clip.excerpt[1]<=8552.9)
+ assert.equal(clip.primary,'13-mini')
+ assert.equal(clip.filename,'9aAsqUkTKLs.webm')
+ for(const still of allStills.filter(id=>sequenceFor(id)[0]==='13-mini')){
+   assert.equal(reelFor(still),'scorpion')
+   const items=evidenceFor({still})
+   assert.equal(items[0].video,'scorpion.mp4')
+   assert.ok(items.some(item=>item.id==='vgl-scorpion'&&item.url.endsWith('?start=8544')))
+   assert.ok(items.some(item=>item.id==='fam11-82'))
+ }
 })
 test('comparison recordings and shop tape cues stay separate from floor feeds',()=>{
  assert.equal(shopURL,'https://www.youtube.com/watch?v='+films[shopFilm].id)

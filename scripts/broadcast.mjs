@@ -1,8 +1,8 @@
 // These transfers are originals from the Internet Archive. Supply a folder
 // containing the four original files, or the short aliases listed below.
-// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs|tournament]
+// FFMPEG=/path/to/ffmpeg node scripts/broadcast.mjs /folder [clips|photos|signs|tournament|sound]
 import {execFileSync} from 'node:child_process'
-import {existsSync} from 'node:fs'
+import {existsSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
 import reels from '../src/reels.json' with {type:'json'}
 
@@ -19,6 +19,39 @@ const catalogue=file('ゲームカタログ２　1996年12月11日-cpTLXvHT8rE.m
 const capcom=file('Capcom Friendly Club CFC Style - Volume 3 カプコンフレンドリークラブ.mp4','cfc3.mp4')
 const movie=['-pix_fmt','yuv420p','-c:v','libx264','-preset','medium','-crf',21,'-movflags','+faststart']
 const audio=['-c:a','aac','-b:a','80k']
+// Keep every voice in the original mix. Taper both sides of each edit,
+// including joins inside a loop, without shifting the source timecodes.
+const fade=seconds=>'afade=t=in:d=0.045,afade=t=out:st='+(seconds-.085).toFixed(3)+':d=0.08'
+if(only==='sound'){
+ // Replace a soundtrack from its original transfer without re-encoding a
+ // single picture. The mobile and desktop edits have the same timing.
+ for(const [key,r] of Object.entries(reels)){
+   if(!r.source||(!r.narrated&&key!=='mother'))continue
+   const input=r.silent?null:r.source==='stadium'?stadium:r.source==='tv'?
+     (existsSync(catalogue)?catalogue:join(dir,'show96.mp4')):file(r.filename,r.input+'.mp4')
+   const inputs=[],filters=[],pads=[]
+   if(r.narrated){
+     for(const [a,b] of [r.excerpt,...(r.additional||[])]){
+       const n=pads.length+1
+       inputs.push('-ss',a,'-t',(b-a).toFixed(3),'-i',input)
+       filters.push('['+n+':a:0]asetpts=PTS-STARTPTS,'+fade(b-a)+'[cut'+n+']')
+       pads.push('[cut'+n+']')
+     }
+     filters.push(pads.join('')+'concat=n='+pads.length+':v=0:a=1[mix]')
+   }
+   for(const mobile of [false,true]){
+     const path='public/demos/'+(mobile?'mobile/':'')+key+'.mp4'
+     const next=path+'.mix.mp4'
+     // The Mother 3 transfer has an AAC track whose samples are all zero.
+     const mix=r.narrated?['-filter_complex',filters.join(';'),'-map','[mix]',
+       '-c:a','aac','-ac',mobile?1:2,'-b:a',mobile?'64k':'96k']:['-an']
+     run('-i',path,...inputs,'-map','0:v:0','-c:v','copy',...mix,
+       '-map_metadata','-1','-movflags','+faststart',next)
+     renameSync(next,path)
+   }
+   console.log(key,pads.length,'audio cuts')
+ }
+}
 const reference=(input,start,end,name,width=480)=>{
  run('-ss',start,'-i',input,'-t',(end-start).toFixed(3),'-vf','scale='+width+':'+width*.75+':flags=lanczos,setsar=1',...movie,...audio,'public/references/'+name+'.mp4')
 }
@@ -39,7 +72,7 @@ if(!only||only==='clips'){
    const clip='public/demos/'+key+'.mp4'
    // Leave the composition intact, only trim the edge of the transfer.
    // Macross retains the letterbox within the 4:3 broadcast.
-   run('-ss',a,'-i',stadium,'-t',(b-a).toFixed(3),'-an','-vf',
+   run('-ss',a,'-i',stadium,'-t',(b-a).toFixed(3),'-af',fade(b-a),...audio,'-vf',
      'crop='+[w,h,x,y].join(':')+',scale=480:360:flags=lanczos,setsar=1',...movie,clip)
    run('-ss',(first-a).toFixed(3),'-i',clip,'-vf',
      'fps='+r.fps+',trim=end_frame='+count+',scale=224:168:flags=lanczos,tile=8x'+Math.ceil(count/8),

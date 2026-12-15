@@ -8,7 +8,7 @@ import {releases} from '../src/releases.js'
 
 export async function historyCheck(browser,base) {
  const games=lineup(loadFloor())
- const sample=['st-andrews','kirbys-air-ride','rev-limit','pachio-kun-game-gallery','midori-no-makibao','detective-conan','mother-3','zelda-64','trouble-makers','goemon-5','super-bomberman-5','soccer-64','mission-impossible','fune-taro','tetris-plus','snoopy-no-hajimete-no-otsukai','hexen','multi-racing-championship','blade-barrel','dual-heroes','turok','mahjong-master','mahjong-64']
+ const sample=['st-andrews','kirbys-air-ride','rev-limit','pachio-kun-game-gallery','midori-no-makibao','detective-conan','mother-3','zelda-64','trouble-makers','goemon-5','super-bomberman-5','soccer-64','mission-impossible','fune-taro','tetris-plus','shining-scorpion','snoopy-no-hajimete-no-otsukai','hexen','multi-racing-championship','blade-barrel','dual-heroes','turok','mahjong-master','mahjong-64']
  for(const mobile of [false,true]){
   const viewport=mobile?{width:390,height:844}:{width:1280,height:760}
   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile})
@@ -66,7 +66,7 @@ export async function historyCheck(browser,base) {
     if(mobile)await press('#action')
     else await page.keyboard.press('e')
    }
-   const film=({'game/tetris-plus':'tetris','game/snoopy-no-hajimete-no-otsukai':'snoopy','game/zelda-64':'zelda','seta-golf':'golf','game/kirbys-air-ride':'kirby','game/pachio-kun-game-gallery':'pachio','game/midori-no-makibao':'makibao'})[hash]
+   const film=({'game/tetris-plus':'tetris','game/shining-scorpion':'scorpion','game/snoopy-no-hajimete-no-otsukai':'snoopy','game/zelda-64':'zelda','seta-golf':'golf','game/kirbys-air-ride':'kirby','game/pachio-kun-game-gallery':'pachio','game/midori-no-makibao':'makibao'})[hash]
    if(film){
     await press('#dialog .original')
     await page.waitForFunction(key=>{
@@ -82,7 +82,7 @@ export async function historyCheck(browser,base) {
   const group=games.filter(g=>process.argv.includes('--all')||sample.includes(g.slug))
   for(const game of group)await check('game/'+game.slug,game.name)
   assert.deepEqual(errors,[])
-  console.log(viewport.width+'px',group.length+' release cards, both SETA links, direct source viewer and seven local videos OK')
+  console.log(viewport.width+'px',group.length+' release cards, both SETA links, direct source viewer and eight local videos OK')
   await page.close()
  }
 }

@@ -14,7 +14,7 @@ import {rooms,seatPose} from './theater.js'
 import {archiveScreen,cabinetCut} from './projection.js'
 import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
 import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,stadiumCue,stadiumExcerpt,shopChapters,shopEnds,shopURL} from './archive.js'
-import {pathFor} from './displays.js'
+import {pathFor,recordingURL} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
 import {sequences} from './motion.js'
@@ -49,7 +49,7 @@ const animateScreens=sequences(screens)
 const mini=$('#mini canvas').getContext('2d')
 const pos=camera.position
 let redraw=true,room='stage',stopStream,closeup
-let yaw,pitch,current,watching=false,seat=defaultSeat,film=panelFilm,returnTo,ambient=true,photo
+let yaw,pitch,current,watching=false,seat=defaultSeat,film=panelFilm,returnTo,ambient=true,narration=true,photo
 let quiet=false,hideTimer
 function interfaceMode(hide){
  quiet=hide
@@ -189,19 +189,24 @@ function help(){
  <p>Welcome to Makuhari Messe in Chiba. The Nintendo 64 had already made its debut the previous year. At the eighth Shoshinkai exhibition, visitors queued to race four at a time and tried a controller that could shake.</p>
  <h3>Exploring the hall</h3>
  <p>Click once inside the hall to lock the mouse. Move the mouse to look around and press Esc to free your cursor. Walk with WASD, hold Shift to move faster, or use the arrow keys to walk and turn. On touchscreens, use the left stick and swipe to look.</p>
- <p>Face a nearby station and press E or tap its prompt. M opens the floor map. Choose Games to search all ${directory.length} titles, including video previews. H opens this guide and F full screen. Sound starts automatically or on your first interaction. Use the speaker (V) to mute or restore the crowd and nearby videos. The Zelda transfer is silent. Press I or use the crossed eye to hide the interface. Click or tap to restore it. Approach a theater row to take a seat.</p>
+ <p>Face a nearby station and press E or tap its prompt. M opens the floor map. Choose Games to search all ${directory.length} titles, including video previews. H opens this guide and F full screen. Press I or use the crossed eye to hide the interface. Click or tap to restore it. Approach a theater row to take a seat.</p>
  <div class="row"><button class="btn primary" id="tour">Floor map</button><button class="btn" id="visitStage">Event theater</button><button class="btn" id="visitPress">Press room</button></div>
+ <h3>Hall sound</h3>
+ <label class="sound-choice"><input id="narration" type="checkbox" ${narration?'checked':''} aria-describedby="narration-hint">Play sound on narrated CRT clips</label>
+ <p id="narration-hint" class="note">The voices in TV reports and promotional tapes share a track with music and game effects. Uncheck to mute that whole track on nearby screens. The theater and gallery keep their own sound.</p>
+ <p>Sound starts automatically or on your first interaction. Use the speaker (V) to mute or restore the hall. Only one nearby CRT is audible at a time. The Mother 3 and Zelda 64 transfers are silent. Their galleries include a TV report with sound.</p>
  <h3>What the evidence shows</h3>
  <p>The guidebook places the zones, 27 exhibitors and stage. Contemporary photos show the colored fins, hanging banners, separate covered console stands and the truss-mounted giant controller. The public guide calls the event Space World ’96. Nintendo also used Shoshinkai for the trade show.</p>
  <p>Open a game’s “In 1996” note for accounts of hands-on play, video presentations and uncertain displays. A playable demo means a visitor could try the game at the show. In the walkthrough, the CRTs play recordings and sequences of stills.</p>
  <p>Choose Games on the map, then View 1996 catalogue to read the original listings. The guide lists 78 titles on pages 28–34. This walkthrough represents 62 of them, plus six more from the video previews, including Mother 3 and Zelda 64. A listing alone cannot tell us what visitors actually found.</p>
  <p>Dimensions, the exact game at each station, the 64DD location, seating and lighting are interpretations. The empty hall combines three days. Hardware sizes are enlarged for legibility. We apply the covered pedestal design to playable N64 stations, though few publisher stands were photographed. The illustrated cards on Nintendo 64 pedestals use the corresponding guide listings. Prints on the booths come from the exhibition guide where available. The CRTs use footage and frames from the preview tape, Japanese television, the official guide and contemporary press. Some also show later gameplay recordings. The individual station notes identify them and link to the original sources. After interaction, nearby CRTs play short local excerpts from these recordings. Other sets run sampled sequences or show a documented still. Exact screen assignments are interpretive. The screening program is curated for this reconstruction.</p>
- <p>The crowd ambience is a later field recording by ${link('https://freesound.org/people/gchase/sounds/144045/','gchase · Freesound 144045')} (CC0). It evokes a trade show. The original sound from the 1996 clips comes through as you approach.</p>
+ <p>The crowd ambience is a later field recording by ${link('https://freesound.org/people/gchase/sounds/144045/','gchase · Freesound 144045')} (CC0). It evokes a trade show. Nearby CRTs play audio from the credited recordings. We don’t know how loud the real displays were.</p>
  <h3>License and credits</h3>
  <p>The original code is open source under the MIT License. Third-party images, footage, sound, artwork and logos are excluded from that license. Copyrights and trademarks remain with their respective owners. This independent project has no affiliation with or endorsement from Nintendo or the exhibitors.</p>
  <p>${link(import.meta.env.BASE_URL+'NOTICE.txt','License scope and third-party notices')}</p>
  ${comparison('hall')}${refs(Object.keys(sources))}
  <div class="references">${films.filter(f=>f.type!=='Reading').map(f=>link(f.url||'https://www.youtube.com/watch?v='+f.id,f.name)).join('')}</div>`)
+ $('#narration').onchange=e=>{narration=e.target.checked}
  $('#tour').onclick=openMap;$('#visitStage').onclick=()=>go(2);$('#visitPress').onclick=()=>go(40)
 }
 $('#help').onclick=help
@@ -242,16 +247,16 @@ function inspect(){
    const individual=!!source?.primary
    const type=individual?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
    const seconds=chapter?reels[cue].excerpt[0]:null
-   const credit=source?.credit?link(source.url+(source.input==='vgl'?'?start='+Math.ceil(seconds):''),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
+   const credit=source?.credit?link(recordingURL(source),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
    const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
    if(source?.source==='stadium'){
-     detail+='<p class="note">This CRT shows '+cutTimes(source)+' from the 28 November broadcast. Watch the episode in the theater to hear the presenters and see the surrounding footage.</p>'
+     detail+='<p class="note">This CRT plays '+cutTimes(source)+' from the 28 November broadcast with its original TV audio. The voices belong to the program. The theater shows the full episode.</p>'
    }else if(individual){
-     detail+='<p class="note">The CRT plays '+cutTimes(source)+' from this recording. The exact game build shown here in 1996 is unverified.</p>'
+     detail+='<p class="note">The CRT plays '+cutTimes(source)+' from this recording'+(source.narrated?' with its original narration':'')+'. The exact game build shown here in 1996 is unverified.</p>'
    }else if(chapter){
      actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
-     const note=cue==='mother'?'The CRT plays the surviving promo at its recorded speed, then holds five pictures from Famimaga 64 for closer study. This sequence is curated. The theater shows the television coverage.':cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':source.silent&&which?'The CRT uses only pictures without broadcast captions. The theater plays the complete segment with narration.':which?'The Japanese broadcast includes the original television captions.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
+     const note=cue==='mother'?'This transfer has a blank audio track. The CRT plays the promo at the recorded speed, then holds five pictures from Famimaga 64. The TV report in the gallery and theater includes sound.':cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':which?'The CRT retains the Japanese TV commentary. Watch the full segment in the theater.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
      detail+='<p class="note">'+note+'</p>'
    }else{
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
@@ -569,7 +574,7 @@ function frame(now){
  camera.rotation.set(pitch,yaw,0,'YXZ')
  camera.updateMatrixWorld()
  updateBatches(camera)
- const gain=tv.update(ambient&&!dialog.open,watching||document.hidden)
+ const gain=tv.update(ambient&&!dialog.open,watching||document.hidden,narration)
  if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now,tv.buffering())}
  audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',gain))
  renderer.render(scene,camera)

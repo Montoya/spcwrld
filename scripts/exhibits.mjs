@@ -96,6 +96,12 @@ export async function exhibits(browser, base, online = false) {
     await click('#local-cut')
     assert.equal(await page.locator('#projection iframe').count(), 0)
     assert.match(await page.locator('#projection .print-step img').getAttribute('src'), /guide-18-conan|conan/)
+    const frame = page.locator('#projection .print-step img')
+    const src = await frame.getAttribute('src')
+    await click('#projection .print-step')
+    await page.waitForFunction(() => document.querySelector('#projection img')?.naturalWidth > 0)
+    assert.notEqual(await frame.getAttribute('src'), src)
+    assert.match(await page.locator('#bar a').getAttribute('href'), /^https:/)
     assert.equal(await page.locator('#local-cut').textContent(), 'Retail footage')
     await click('#local-cut')
     assert.equal(await page.locator('#projection iframe').getAttribute('src'), retailURL.href)
@@ -149,19 +155,11 @@ export async function exhibits(browser, base, online = false) {
       }
       await click('#local-cut')
       assert.equal(await page.locator('#projection iframe').count(), 0)
-      if (primary === '13-mini') {
-        const frame = page.locator('#projection .print-step img')
-        const src = await frame.getAttribute('src')
-        await click('#projection .print-step')
-        await page.waitForFunction(() => document.querySelector('#projection img')?.naturalWidth > 0)
-        assert.notEqual(await frame.getAttribute('src'), src)
-        assert.match(await page.locator('#bar a').getAttribute('href'), /^https:/)
-      } else {
-        const local = page.locator('#projection video')
-        const key = { '13-train': 'happy', '13-quest': 'quest', '13-dkk': 'dkk' }[primary]
-        assert.ok((await local.getAttribute('src')).endsWith('/demos/' + key + '.mp4'))
-        await page.waitForFunction(() => document.querySelector('#projection video')?.currentTime > 0.15)
-      }
+      const local = page.locator('#projection video')
+      const key = { '13-train': 'happy', '13-mini': 'scorpion', '13-quest': 'quest', '13-dkk': 'dkk' }[primary]
+      assert.ok((await local.getAttribute('src')).endsWith('/demos/' + key + '.mp4'))
+      await page.waitForFunction(() => document.querySelector('#projection video')?.currentTime > 0.15)
+      if (key === 'scorpion') assert.match(await page.locator('#bar a').getAttribute('href'), /9aAsqUkTKLs\?start=8544$/)
       await snap('alternative-' + id)
       await click('#local-cut')
       assert.equal(await page.locator('#projection iframe').getAttribute('src'), url.href)

@@ -3,7 +3,7 @@ import { signSource } from './sign-sources.js'
 import { signFile } from './graphics.js'
 import {comparisonFor,watchURL} from './recordings.js'
 import {guide,photoLink,sources,tvURL,films} from './archive.js'
-import {reelFor,pathFor,filmCuts,filmSeconds} from './displays.js'
+import {reelFor,pathFor,filmCuts,filmSeconds,recordingURL} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
 
@@ -32,7 +32,8 @@ export const magazines={
 }
 export function stamp(seconds){
  const s=Math.round(seconds*100)/100
- return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+String(s).slice(String(Math.floor(s)).length)
+ const h=Math.floor(s/3600),m=Math.floor(s/60)%60
+ return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(Math.floor(s%60)).padStart(2,'0')+String(s).slice(String(Math.floor(s)).length)
 }
 export function pageRef(key,leaf,caption='',id){
  const [name,date,base]=magazines[key]
@@ -158,7 +159,7 @@ const collections={
  soccer:[pageRef('vg01',33,'A hands-on report from the show, including the different camera angles.'),tv(454.7,'Konami’s own booth was across the aisle from Nintendo’s stations.'),pageRef('fg',26,'The opening photograph shows the soccer game on a row of CRTs.')],
  golf:[pageRef('swguide',12,'The top center listing describes the St Andrews demo in Nintendo’s own zone.'),rows,pageRef('vg01',31,'The report places golf among the titles at SETA’s stand.')],
  wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
- mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts in the promotional transfer, presented at the recorded speed with the original sound.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
+ mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts at the recorded speed. The transfer’s audio track is blank. The television report includes the presenters’ voices.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
  zelda:[
    previewFilm('zelda',562,'Look for the two icons in the upper right, then the chest at the end. The next source shows what the TV crew saw in the hall.',8.5),
    floorPreviews,
@@ -386,11 +387,13 @@ export function evidenceFor(t){
    items.unshift({id:'clip-'+chapter,poster:t.still,video:chapter+'.mp4',demo:true,
      name:recording.credit,date:recording.ref,ref:cutTimes(recording),
      caption:recording.note,duration:Number(filmSeconds(recording).toFixed(1)),
-     url:recording.url+'?start='+(recording.input==='vgl'?Math.ceil(start):Math.floor(start))})
-   if(recording.input==='vgl')items.splice(1,0,{
+     url:recordingURL(recording)})
+   if(recording.input?.startsWith('vgl'))items.splice(1,0,{
      id:'vgl-'+chapter,name:recording.credit,date:recording.ref,ref:stamp(start+6),
-     caption:'The full recording frame pairs the Japanese box with the game. Only the LCD area appears on the booth monitors.',
-     url:recording.url+'?start='+Math.ceil(start)
+     caption:recording.input==='vgl-sfc'
+       ? 'The Japanese box at left identifies the 1996 cartridge. The CRT shows the game area at right, including the recording’s watermark.'
+       : 'The full recording frame pairs the Japanese box with the game. Only the LCD area appears on the booth monitors.',
+     url:recordingURL(recording)
    })
  }
  const related=comparisonFor(t)

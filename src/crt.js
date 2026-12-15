@@ -49,7 +49,7 @@ export function televisionBank(camera,screens,budget,audio){
    c.map=null
    c.chapter=null
    c.waiting=c.loading=false
-   c.holdStart=null
+   c.holdStart=c.heardAt=null
    if(compact){
      buffer.cancel()
      if(video.hasAttribute('src')){
@@ -84,7 +84,7 @@ export function televisionBank(camera,screens,budget,audio){
    })
  }
  let candidate,changedAt
- function update(sound,paused){
+ function update(sound,paused,narration=true){
    const now=performance.now()
    const nearby=[]
    camera.getWorldDirection(forward)
@@ -169,7 +169,18 @@ export function televisionBank(camera,screens,budget,audio){
    let loudest=0
    for(const c of channels){
      const v=c.video
-     const gain=sound&&c===nearest&&now>=c.audibleAt&&!reels[c.chapter]?.silent&&!v.ended?Math.max(0,Math.min(1,(7-c.choice.dist)/5.5))**2*.74:0
+     let gain=0
+     if(sound&&c===nearest&&now>=c.audibleAt&&!v.ended){
+       const clip=reels[c.chapter]
+       if(!clip.silent&&(narration||!clip.narrated)){
+         // Join an already-running picture gently when turning towards a
+         // monitor. Keep other soundtracks muted, even at a row boundary.
+         c.heardAt??=now
+         const ramp=Math.min(1,(now-c.heardAt)/120)
+         const volume=Math.max(0,Math.min(1,(7-c.choice.dist)/5.5))
+         gain=volume*volume*.74*ramp
+       }else c.heardAt=null
+     }else c.heardAt=null
      audio.television(v,gain)
      loudest=Math.max(loudest,gain)
    }

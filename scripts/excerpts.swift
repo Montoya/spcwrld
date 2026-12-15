@@ -1,5 +1,5 @@
-// Export short, unretimed excerpts from the source manifest. Silent video
-// cuts avoid carrying advertising and TV narration onto the show floor.
+// Export short, unretimed excerpts, including the original broadcast mixes.
+// scripts/broadcast.mjs sound can also taper edits on existing MP4s.
 import AVFoundation
 import Foundation
 
@@ -27,8 +27,8 @@ try fm.createDirectory(at: directory, withIntermediateDirectories: true)
 let selected = CommandLine.arguments.dropFirst(3)
 for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name) {
     let entry = reels[name]!
-    // scripts/broadcast.mjs handles the original Matroska transfer.
-    if entry.source == "stadium" { continue }
+    // scripts/broadcast.mjs and scripts/retail.mjs handle these transfers.
+    if entry.source == "stadium" || ["vgl","vgl-sfc","tetris"].contains(entry.input ?? "") { continue }
     var media: AVAsset = inputs[entry.source == "tv" ? 1 : 0]
     let clean = entry.source == "zelda96" || entry.source == "mother96"
     let wide = entry.source == "zelda96"
@@ -45,19 +45,22 @@ for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name
         return CMTimeRange(start:time[0],end:time[1])
     }
     var interval = range(entry.excerpt)
-    if !wide && entry.silent == true {
-        let pictureOnly = AVMutableComposition()
-        let destination = pictureOnly.addMutableTrack(withMediaType:.video,preferredTrackID:kCMPersistentTrackID_Invalid)!
-        let source = try await media.loadTracks(withMediaType:.video)[0]
-        var cursor = CMTime.zero
-        for clip in [entry.excerpt]+(entry.additional ?? []) {
-            let interval = range(clip)
-            try destination.insertTimeRange(interval,of:source,at:cursor)
-            cursor = CMTimeAdd(cursor,interval.duration)
+    if entry.additional != nil || entry.silent == true {
+        let edit = AVMutableComposition()
+        let types: [AVMediaType] = entry.silent == true ? [.video] : [.video, .audio]
+        for type in types {
+            let destination = edit.addMutableTrack(withMediaType:type,preferredTrackID:kCMPersistentTrackID_Invalid)!
+            let source = try await media.loadTracks(withMediaType:type)[0]
+            var cursor = CMTime.zero
+            for clip in [entry.excerpt]+(entry.additional ?? []) {
+                let part = range(clip)
+                try destination.insertTimeRange(part,of:source,at:cursor)
+                cursor = CMTimeAdd(cursor,part.duration)
+            }
+            interval = CMTimeRange(start:.zero,duration:cursor)
         }
-        interval = CMTimeRange(start:.zero,duration:cursor)
-        media = pictureOnly
-    } else { precondition(entry.additional == nil) }
+        media = edit
+    }
     let preset = clean || entry.input != nil ? AVAssetExportPresetHighestQuality : AVAssetExportPresetMediumQuality
     guard let session = AVAssetExportSession(asset: media, presetName: preset) else {
         fatalError("Cannot encode \(name)")
