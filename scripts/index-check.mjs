@@ -40,6 +40,21 @@ export async function indexCheck(browser, base) {
       await press('[data-system=' + system + ']')
       assert.equal(await items.count(), n)
     }
+    const format=page.getByLabel('Exhibit format in 1996')
+    for(const [group,example] of [['play','dual-heroes'],['planned','hexen'],['video','zelda-64'],['unknown','tetris-plus']]){
+      await format.selectOption(group)
+      assert.ok(await items.count())
+      assert.ok(await page.locator('[data-game="'+example+'"]').isVisible())
+      assert.equal(await page.locator('button[data-game]:visible:not([data-kind='+group+'])').count(),0)
+    }
+    await format.selectOption('play')
+    await press('[data-system=gb]')
+    assert.ok(await page.locator('[data-game=pocket-puyo-puyo-tsu]').isVisible())
+    assert.ok(!(await page.locator('[data-game=zelda-64]').isVisible()))
+    await snap('playable')
+    await press('[data-system=all]')
+    await format.selectOption('all')
+    assert.equal(await items.count(),68)
     const input = page.locator('input[type=search]')
     await input.pressSequentially('moth')
     assert.equal(await items.count(), 1)

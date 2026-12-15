@@ -198,6 +198,11 @@ export function gallery(host,subject){
  host.replaceChildren(small)
  attach(small,false)
  update()
+ // The format note can point directly at the relevant printed page.
+ for(const button of host.closest('dialog').querySelectorAll('[data-proof]')){
+   const position=pages.findIndex(item=>item.id===button.dataset.proof)
+   if(position>=0)button.onclick=()=>{showRedraw=false;index=position;open()}
+ }
  const comparison=pages.findIndex(p=>p.youtube)
  if(comparison>=0){
     const page=pages[comparison]

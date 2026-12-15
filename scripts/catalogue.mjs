@@ -6,7 +6,7 @@ import { signSource } from '../src/sign-sources.js'
 import { signFile, redrawFile } from '../src/graphics.js'
 import { releases } from '../src/releases.js'
 import { booths, films, tvFilm } from '../src/archive.js'
-import { pageRef, posterCredit } from '../src/evidence.js'
+import { pageRef, posterCredit, showingEvidence } from '../src/evidence.js'
 import { reelFor } from '../src/displays.js'
 import reels from '../src/reels.json' with { type: 'json' }
 
@@ -53,7 +53,7 @@ export function gameList(games) {
       games.length +
       ' distinct titles** across three systems. Repeated stations count once. The [game index](https://spaceworld.homerow.club/#games) and titles open the walkthrough. A dash marks a preview absent from pages 28–34 of the official catalogue. Each screen links to its visual source. The release column covers the original platform, with Japanese dates where applicable. Open a title and press E for later names, translations and canceled projects.',
     '',
-    '“Demo station” means a controller is on the reconstructed stand. “Video preview” means the selected screen is for viewing. No game software runs in this museum. A title may have appeared in several formats during the three days. The surviving records establish some placements more confidently than others.',
+    'The 1996 column links to evidence about the original exhibit. “Playable demo” means someone reported or filmed hands-on play. “Listed as playable” comes from [Famimaga 64’s advance catalogue](https://archive.org/details/famimaga-64-issue-11-november-29th-1996/page/n6/mode/1up). A video preview could run elsewhere in the hall at the same time. “Play unconfirmed” means that the record does not establish whether visitors held a controller. No game software runs in the walkthrough.',
     '',
     'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 16 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
     '',
@@ -63,7 +63,7 @@ export function gameList(games) {
     rows.push(
       '## ' + label + ' · ' + titles.length,
       '',
-      '| Title | Guide | Locations in the hall | Selected display | Screen source | Release |',
+      '| Title | Guide | Locations in the hall | At Space World ’96 | Screen source today | Release |',
       '| --- | --- | --- | --- | --- | --- |'
     )
     for (const game of titles) {
@@ -72,6 +72,7 @@ export function gameList(games) {
       if (title === 'Zelda 64') title += ' / Ocarina of Time'
       if (title === 'Trouble Makers') title += ' / Mischief Makers'
       const history = releases[game.name]
+      const format = link(game.showing.label, showingEvidence(game.showing)[0].url)
       const release = link(history.market, history.source) + (history.date ? '<br>' + history.date : '')
       const name = link(title, 'https://spaceworld.homerow.club/#game/' + game.slug) + (game.uncertain ? ' †' : '')
       const areas = [game.location, ...game.locations.filter((x) => x !== game.location)]
@@ -79,7 +80,7 @@ export function gameList(games) {
       const guide = page ? link('p. ' + page, pageRef('swguide', 16 + Math.floor((page - 28) / 2)).url) : '—'
       rows.push(
         '| ' +
-          [name, guide, areas.join('<br>'), game.video ? 'Video preview' : 'Demo station', media(game), release].join(' | ') +
+          [name, guide, areas.join('<br>'), format, media(game), release].join(' | ') +
           ' |'
       )
     }

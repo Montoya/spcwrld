@@ -123,7 +123,8 @@ export function createWorld(){
  screen.handheld=point(0,1.124,1.54)
  kit.gb(0,1.124,1.54,index,screen.material)
  }else if(platform==='sfc')kit.sfc()
- else kit.display(0,1.01,1.461,label==='Star Fox 64'||label==='Blast Corps')
+ else kit.display(0,1.01,1.461,label==='Star Fox 64'||label==='Blast Corps',platform!=='video')
+ if(platform==='video')panel(0,.788,1.878,.563,.11,sign('ビデオ放映中',white,ink,5.12))
  if(card&&platform==='n64'){
    // Nintendo's Mario Kart photo shows a portrait-format illustrated
    // card behind each cover. Mount the matching Nov. 1996 guide listing.
@@ -308,12 +309,14 @@ export function createWorld(){
  }
  crt(a,1.86,-2.037,1.26,idImage)
  panel(a,1.025,-1.691,1.59,.143,sign(title,white,ink,8,true))
- if(platform==='video'){
+ if(platform==='video'&&idImage!=='16-mrc'){
     box(a,.821,-1.704,1.134,.182,.088,white)
     panel(a,.821,-1.653,1.11,.16,sign('ビデオ放映中',white,ink,6.94))
  }
  }
- if(platform!=='video')local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,id+i))
+ // Club Nintendo México, pp. 21–22, identifies a film at Imagineer.
+ // Retain the covered console as at Goemon, without play controls.
+ if(platform!=='video'||idImage==='16-mrc')local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,id+i))
  stop(a,-.38,info,id<=4?4.86:3.94)
  }
  for(const a of [-1,1]){

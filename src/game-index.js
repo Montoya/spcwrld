@@ -1,14 +1,21 @@
 import { pathFor } from './displays.js'
 import { matches, systems } from './lineup.js'
+import { formatGroups } from './showings.js'
 import { gallery } from './gallery.js'
 
 // The directory lives in the map dialog, keeping the first-person view clear.
 export function gameIndex(container, games, visit) {
   const labels = { all: 'All', ...systems }
   container.innerHTML = `
-  <p class="note">Choose a title to visit its display. Some placements rely on the printed guide alone.</p>
+  <p class="note">Choose a title to visit its display. Labels describe what visitors could try in 1996. The virtual screens show recordings and stills.</p>
   <div class="catalogue-controls">
-    <input type="search" aria-label="Find a game or publisher" placeholder="Find a game or publisher" autocomplete="off" enterkeyhint="search">
+    <div class="catalogue-search">
+      <input type="search" aria-label="Find a game or publisher" placeholder="Game or publisher" autocomplete="off" enterkeyhint="search">
+      <select aria-label="Exhibit format in 1996">
+        <option value="all">All formats</option>
+        ${Object.entries(formatGroups).map(([id,label]) => `<option value="${id}">${label}</option>`).join('')}
+      </select>
+    </div>
     <div class="filters" role="group" aria-label="Filter by system">
       ${Object.entries(labels)
         .map(
@@ -28,9 +35,10 @@ export function gameIndex(container, games, visit) {
     <button type="button" data-guidebook aria-haspopup="dialog">View 1996 catalogue</button>
   </div>
   <div class="catalogue-grid"></div>
-  <p class="note" data-no-results hidden>Try another title or choose All to check every system.</p>`
+  <p class="note" data-no-results hidden>Try another title or clear the format and system filters.</p>`
   gallery(container.querySelector('[data-guidebook]'), { key: 'catalogue' })
   const search = container.querySelector('input')
+  const format = container.querySelector('select')
   const result = container.querySelector('[role=status]')
   const empty = container.querySelector('[data-no-results]')
   const grid = container.querySelector('.catalogue-grid')
@@ -39,11 +47,10 @@ export function gameIndex(container, games, visit) {
   for (const game of games) {
     const card = document.createElement('button')
     card.dataset.game = game.slug
+    card.dataset.kind = game.showing.group
     card.innerHTML = `<img alt="" loading="lazy" decoding="async" width="68" height="51" src="${pathFor(game.still)}">
     <span><b>${game.name}</b><span class="where">${game.location}</span>
-      <small>${systems[game.system]} · ${game.video ? 'Video preview' : 'Demo station'}${
-      game.uncertain ? ' · Unconfirmed' : ''
-    }</small>
+      <small>${systems[game.system]} · <span>${game.showing.label}</span></small>
     </span>`
     card.onclick = () => visit(game)
     grid.append(card)
@@ -51,7 +58,8 @@ export function gameIndex(container, games, visit) {
   function update() {
     let count = 0
     games.forEach((game, i) => {
-      const found = (filter === 'all' || filter === game.system) && matches(game, search.value)
+      const found = (filter === 'all' || filter === game.system) &&
+        (format.value === 'all' || format.value === game.showing.group) && matches(game, search.value)
       grid.children[i].hidden = !found
       if (found) count++
     })
@@ -65,6 +73,7 @@ export function gameIndex(container, games, visit) {
       filter = button.dataset.system
       update()
     }
+  format.onchange = update
   search.oninput = update
   search.onkeydown = (e) => {
     if (e.key === 'Enter' && !e.isComposing) grid.querySelector('button:not([hidden])')?.click()

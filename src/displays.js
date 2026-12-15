@@ -32,7 +32,7 @@ export const publisherDisplays={
  1:[['17-ika','n64','Ikazuchi no Gotoku'],['17-shogi','n64','Morita Shogi 64'],[530,'n64','Rev Limit'],['17-seta','n64','St Andrews'],['17-wild','n64','Wild Choppers']],
  2:[['17-konb','n64','Powerful Pro Yakyuu 4'],[358,'n64','Perfect Striker','soccer'],[450,'n64','Mahjong Master'],['17-goemon','video','Goemon 5']],
  3:[['17-tom','video','Macross'],['17-tomgb','gb','Midori no Makibaō'],['fam13-111-tomgb2','gb','Midori no Makibaō']],
- 4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','n64','Multi Racing Championship']],
+ 4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','video','Multi Racing Championship']],
  5:[['18-mission','video','Mission: Impossible'],['18-fish','sfc','Fune Tarō']],
  6:[['fam14-106-spirits1','video','Super Robot Spirits'],['18-knight','sfc','Dragon Knight 4'],['swguide-18-dokyu1','sfc','Dōkyūsei 2']],
  7:[['vg01-31-human1','n64','Human Grand Prix']],

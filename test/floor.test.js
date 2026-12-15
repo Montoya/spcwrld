@@ -95,7 +95,7 @@ test('walls and seats stop the visitor',()=>{
 test('one index entry per title across the hall, with both print and search aliases',()=>{
  assert.equal(directory.length,68)
  assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[39,15,14])
- assert.equal(directory.filter(t=>t.video).length,19)
+ assert.equal(directory.filter(t=>t.video).length,20)
  assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['Mahjong 64','Pro Mahjong Kiwame 64'])
  assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
  assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
@@ -103,7 +103,7 @@ test('one index entry per title across the hall, with both print and search alia
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
  assert.equal(screens.length,250)
- assert.equal(screens.filter(s=>s.chapter).length,207)
+ assert.equal(screens.filter(s=>s.chapter).length,212)
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
 })
 

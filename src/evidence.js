@@ -1,3 +1,4 @@
+import {showingFor} from './showings.js'
 import { signSource } from './sign-sources.js'
 import { signFile } from './graphics.js'
 import {comparisonFor,watchURL} from './recordings.js'
@@ -44,6 +45,27 @@ export function pageRef(key,leaf,caption='',id){
  key==='joy'?downloads+'Joypad/joypad_numero060/joypad%20060%201997%2001_Page_'+num+'.jpg':
  key==='egm'?base+'#page='+leaf:base+'/page/n'+(leaf-1)+'/mode/1up'
  return {id:id||key+(french?'':'-')+leaf,caption,name,date,ref,url}
+}
+// Print references can be opened directly from the 1996 format note.
+// Moving footage links to its specific moment in the full recording.
+export function showingEvidence(showing) {
+ if(!showing)return []
+ return showing.sources.map(ref=>{
+   if(typeof ref==='string'){
+     const [name,url]=sources[ref]
+     return {name,url}
+   }
+   const [key,n]=ref
+   if(key==='tv'||key==='stadium'||key==='nico'){
+     const source=key==='tv'?tv(n):broadcast(key,n)
+     return {name:source.name+' · '+source.ref,url:source.url}
+   }
+   const caption=key==='fam11'?
+     'The advance catalogue marked hands-on demos in pink (プレイOK), videos in green (ビデオ出展) and undecided formats in blue (出展形態未定).':
+     key==='swguide'?'The Japanese guide uses a green ビデオ出展 mark for video-only listings. An unmarked entry does not confirm hands-on play.':
+     showing.note
+   return pageRef(key,n,caption)
+ })
 }
 function noa(id,caption){
  return {id:String(id),name:'Nintendo of America',date:'Nov 1996',ref:'Photograph',url:photoLink(id),caption}
@@ -119,7 +141,8 @@ const collections={
    pageRef('swguide',16,'Pages 28–29. Compare ASCII’s two Mini 4WD entries. One was for Super Famicom and one for Game Boy. The yellow placeholders mean a picture was unavailable for printing.'),
    pageRef('swguide',17,'Pages 30–31. Konami lists Goemon 5 as a video. On the right, SETA’s Saikyō Habu Shōgi and Morita Shogi 64 are separate games.'),
    pageRef('swguide',18,'Pages 32–33. Hudson marked all three Nintendo 64 entries for video, though a British reporter photographed a visitor trying Dual Heroes.'),
-   pageRef('swguide',19,'Page 34. Six final titles sit above the peripheral listings. The Game Boy advertisements opposite repeat two titles from the Symbolic Zone.')
+   pageRef('swguide',19,'Page 34. Six final titles sit above the peripheral listings. The Game Boy advertisements opposite repeat two titles from the Symbolic Zone.'),
+   pageRef('fam11',7,'The magazine’s advance key. Pink プレイOK means playable, green ビデオ出展 means video only and blue 出展形態未定 means the format was undecided.')
  ],
  hall:[plan,kartPoster,pageRef('fam11',7,'The advance map adds a return bank of monitors on the right. This recreation follows the foldout distributed at the show.'),pageRef('fam11',6,'The preview announces Hall 1 and the public hours of 9 a.m. to 5 p.m. The inset hall photo is from the previous show.'),rows,hall,finView,stage,drive,gb],
  upright:[pod,drive,pageRef('edge',7,'A separate upright kiosk is visible on the right of this page.','edge-pods'),rumble],
@@ -180,7 +203,9 @@ const collections={
  11:[pageRef('mex97',32,'The Mexican team reported three Capcom titles for Super Famicom.')],
  12:[hudson,pageRef('fam13',5,'The lower strip of this Bomberman B-Daman ad supplies Hudson’s December 1996 wordmark.'),pageRef('fam11',47,'The advance list at booth 12 specifies video for Soccer 64 and Power League 64. Dual Heroes was still undecided.'),pageRef('mex97',28,'The Mexican team reports that they could not find the announced Power League 64 display.'),tv(382.6,'Hudson’s stage and decorations across the aisle from Jaleco.'),pageRef('nms53',45,'At the bottom right, a visitor tries the Dual Heroes station.')],
  13:[pageRef('vg02',14,'The German report includes a screenshot of the sumo preview.')],
- 14:[pageRef('mex97',28,'Hexen appears below Blade & Barrel in this show report.'),pageRef('mex97',29,'More images continue at the top of the following page.')],
+ 14:[pageRef('fam11',47,'The pink プレイOK label under the GameBank heading marks Hexen as playable in the advance programme.'),
+   pageRef('joy',31,'Joypad’s report on the November show includes a split-screen view and the archway shown in the Japanese magazine.'),
+   pageRef('mex97',28,'Hexen appears below Blade & Barrel in this show report.'),pageRef('mex97',29,'More images continue at the top of the following page.')],
  15:[pageRef('swguide',19,'The dedicated slot-machine controller is pictured in the peripherals section.'),pageRef('mex97',34,'The Mexican team included the slot machine demo in its Super Famicom coverage.')],
  16:[awards,pageRef('fam12',92,'The Japanese preview shows a two-player match and the decorated Super Game Boy frame. The top right image resembles the upper monitor in Compile’s photograph.'),pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.'),pageRef('cc61',13,'The events calendar lists the three dates in November, Makuhari Messe and opening hours.'),pageRef('cc63',31,'The middle column describes the small team of Compile Supporters Association members who helped run the booth.'),pageRef('cc61',48,'The company mark at the foot of this cover supplies the lettering above the booth.')],
  17:[pageRef('vg02',13,'Screens from the German team’s look at Doraemon.'),pageRef('mex97',30,'The same project photographed in the Mexican report.')],
@@ -399,10 +424,17 @@ export function evidenceFor(t){
  }
  if(chapter==='timetrial')items.push(pageRef('next26',21,'Compare the steering wheel on the upright kiosk at the top left with the angled console below. The photograph does not identify the game.'))
  if(t.still==='17-goemon')items.unshift(pageRef('fam11',20,'The Japanese preview identifies Goemon as a video exhibit. The hardware used to show it is unconfirmed.'))
- if(t.still==='16-mrc')items.unshift(pageRef('swguide',16,'The Imagineer entry lists Multi Racing Championship without the green video mark.'))
+ if(t.still==='16-mrc')items.unshift(
+   pageRef('mex97',23,'Start at the bottom right. The report on Multi Racing Championship continues at the top of the next page.'),
+   pageRef('mex97',24,'The first line identifies the racing game as video only. The rest of the page covers other titles.'),
+   pageRef('fam11',37,'At lower left, the Japanese preview says the format of Imagineer’s other three games was still undecided.'))
  if(['kart','star','blast','baseball','soccer','golf','wonder'].includes(t.key))items.push(pageRef('swguide',12,'The original listing supplies the illustrated card on the reconstructed pedestal. The actual cards are too small to read in photographs.'))
  if(t.id&&typeof t.still==='string'&&/^1[6-9]-/.test(t.still))items.push(pageRef('swguide',Number(t.still.split('-')[0]),'The publisher catalogue lists the title and platform for this display.'))
  if(['sfc','bass','gb','kart','star','blast','reel'].includes(t.key))items.push(plan)
+ const proof=showingEvidence(showingFor(t))
+ items.push(...proof.filter(item=>item.id))
+ if(proof.some(item=>item.id?.startsWith('fam11-')))
+   items.push(pageRef('fam11',7,'The pink, green and blue key distinguishes playable, video-only and undecided exhibits in this advance catalogue.'))
  // One step back from the first item opens the mark and its provenance.
  if(t.id&&t.id>=1&&t.id<=27)items.push(signSource(t.id))
  return items.filter((item,i)=>items.findIndex(e=>e.id===item.id)===i)

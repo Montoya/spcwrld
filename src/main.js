@@ -3,7 +3,8 @@ import * as T from 'three'
 import {createIcons,Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight} from 'lucide'
 import {youtubePlayer} from './recordings.js'
 import {gallery} from './gallery.js'
-import {stamp,printSources,posterCredit,cutTimes} from './evidence.js'
+import {showingFor} from './showings.js'
+import {stamp,printSources,posterCredit,cutTimes,showingEvidence} from './evidence.js'
 import {createWorld} from './world.js'
 import {lineup} from './lineup.js'
 import {stationNote,readingFor} from './station.js'
@@ -136,17 +137,23 @@ dialog.onclick=e=>{
 }
 const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`
 const refs=ids=>'<div class="references">'+ids.map(id=>link(sources[id][1],sources[id][0])).join('')+'</div>'
+function showFormat(t) {
+ const record=showingFor(t)
+ if(!record)return ''
+ const evidence=showingEvidence(record).map(({name,url,id,ref})=>id?
+   '<button type="button" data-proof="'+id+'" aria-haspopup="dialog">'+name+' · '+ref+'</button>':link(url,name)).join('')
+ return '<details class="showing" data-kind="'+record.group+'"><summary><span>In 1996</span><b>'+
+   record.label+'</b></summary><p>'+record.note+'</p><div class="proof">'+evidence+'</div></details>'
+}
 function gameHistory(t,chip,release) {
  if(!release)return chip+'<p class="intro">'+stationNote(t)+'</p>'
- const {date,market,source,note}=release
- const when=date?(date==='1998'?date:'Japan · '+date):'Project history'
- const meta='<div class="release-meta">'+chip+link(source,when)+'</div>'
- const marketText=market==='Japan, North America and Europe'?'Also in North America and Europe':market
- const about='<p class="release-market">'+marketText+'</p>'
+ const {dateLabel,territories,source,note}=release
+ const meta='<div class="release-meta">'+chip+link(source,dateLabel)+'</div>'
+ const about=territories?'<p class="release-market">'+territories+'</p>':''
  const intro='<p class="'+(t.key==='corner'?'station-note':'intro')+'">'+note+'</p>'
  // The corner’s screen assignments are speculative. Show that caveat up front.
  const caveat=t.key==='corner'?'<p class="intro">'+stationNote(t)+'</p>':''
- return meta+about+caveat+intro
+ return meta+about+showFormat(t)+caveat+intro
 }
 function comparison(key){
  return '<div class="evidence" data-subject="'+key+'"></div>'
@@ -186,6 +193,7 @@ function help(){
  <div class="row"><button class="btn primary" id="tour">Floor map</button><button class="btn" id="visitStage">Event theater</button><button class="btn" id="visitPress">Press room</button></div>
  <h3>What the evidence shows</h3>
  <p>The guidebook places the zones, 27 exhibitors and stage. Contemporary photos show the colored fins, hanging banners, separate covered console stands and the truss-mounted giant controller. The public guide calls the event Space World ’96. Nintendo also used Shoshinkai for the trade show.</p>
+ <p>Open a game’s “In 1996” note for accounts of hands-on play, video presentations and uncertain displays. A playable demo means a visitor could try the game at the show. In the walkthrough, the CRTs play recordings and sequences of stills.</p>
  <p>Choose Games on the map, then View 1996 catalogue to read the original listings. The guide lists 78 titles on pages 28–34. This walkthrough represents 62 of them, plus six more from the video previews, including Mother 3 and Zelda 64. A listing alone cannot tell us what visitors actually found.</p>
  <p>Dimensions, the exact game at each station, the 64DD location, seating and lighting are interpretations. The empty hall combines three days. Hardware sizes are enlarged for legibility. We apply the covered pedestal design to playable N64 stations, though few publisher stands were photographed. The illustrated cards on Nintendo 64 pedestals use the corresponding guide listings. Prints on the booths come from the exhibition guide where available. The CRTs use footage and frames from the preview tape, Japanese television, the official guide and contemporary press. Some also show later gameplay recordings. The individual station notes identify them and link to the original sources. After interaction, nearby CRTs play short local excerpts from these recordings. Other sets run sampled sequences or show a documented still. Exact screen assignments are interpretive. The screening program is curated for this reconstruction.</p>
  <p>The crowd ambience is a later field recording by ${link('https://freesound.org/people/gchase/sounds/144045/','gchase · Freesound 144045')} (CC0). It evokes a trade show. The original sound from the 1996 clips comes through as you approach.</p>
@@ -211,7 +219,7 @@ function inspect(){
  const shopTime=shopChapters[gameID]
  const headline=t.displayTitle||t.title
  const label=t.id?'Booth '+String(t.id).padStart(2,'0')+'  /  '+t.name:t.jp
- const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Nintendo 64 · Video'}[t.platform]
+ const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Nintendo 64'}[t.platform]
  const chip=platform?'<span class="format">'+platform+'</span>':''
  let detail='',actions=''
  if(t.key==='dd'){

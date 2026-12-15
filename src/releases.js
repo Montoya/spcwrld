@@ -4,7 +4,9 @@
 const japan = 'Japan only'
 const international = 'Japan, North America and Europe'
 function release(market, date, note, source, aliases = '', extraSource) {
-  return {market, date, note, source, aliases, extraSource}
+  const dateLabel = market === international ? 'Japan · ' + date : date ? market + ' · ' + date : market
+  const territories = market === international ? 'Also in North America and Europe' : ''
+  return {market, date, note, source, aliases, extraSource, dateLabel, territories}
 }
 const jp = (date, ...info) => release(japan, date, ...info)
 const world = (date, ...info) => release(international, date, ...info)

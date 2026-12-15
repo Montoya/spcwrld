@@ -1,5 +1,6 @@
 import { clear, nearest, places } from './navigation.js'
 import { sequenceFor } from './paper.js'
+import { showings } from './showings.js'
 import { releases } from './releases.js'
 import reels from './reels.json' with { type: 'json' }
 
@@ -49,6 +50,7 @@ export function matches(game, search) {
       releases[game.name]?.aliases,
       game.system,
       systems[game.system],
+      game.showing?.label,
       ...game.locations,
       ...game.publishers,
     ].join(' ')
@@ -122,6 +124,7 @@ export function lineup({ targets, screens, obstacles }) {
       media,
       video,
       still: t.still,
+      showing: showings[name],
       uncertain: uncertain.has(name),
     })
   }
