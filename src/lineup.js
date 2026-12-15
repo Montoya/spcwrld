@@ -1,5 +1,6 @@
 import { clear, nearest, places } from './navigation.js'
 import { sequenceFor } from './paper.js'
+import { releases } from './releases.js'
 import reels from './reels.json' with { type: 'json' }
 
 export const systems = { n64: 'Nintendo 64', sfc: 'Super Famicom', gb: 'Game Boy' }
@@ -45,6 +46,7 @@ export function matches(game, search) {
     [
       game.name,
       aliases[game.name],
+      releases[game.name]?.aliases,
       game.system,
       systems[game.system],
       ...game.locations,

@@ -12,13 +12,13 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
   function wall(p, color, rear, height = 3.92) {
     box(0, height / 2, -3.32, p.w, height, 2.76, color)
     b.wall(-3.32, p.w, height)
-    box(0, .057, front + .012, p.w, .114, .068, charcoal)
-    box(0, height - .44, front + .043, p.w, .88, .128, glass)
-    box(0, height - .893, front + .04, p.w, .026, .14, silver)
+    box(0, .057, front + .023, p.w, .114, .046, charcoal)
+    box(0, height - .44, front + .0535, p.w, .88, .107, glass)
+    box(0, height - .893, front + .055, p.w, .026, .11, silver)
     box(0, height + .019, -3.258, p.w, .038, 2.908, silver)
     for (const side of [-1,1]) {
       const x = (p.w / 2 - .023) * side
-      box(x, (height - .91) / 2, front + .023, .046, height - .91, .06, silver)
+      box(x, (height - .91 + .114) / 2, front + .0265, .046, height - .91 - .114, .053, silver)
       if (p.id === 8 && side > 0) continue // Jaleco has its own vertical number board.
       panel(side * (p.w / 2 + .01), height - .47, -2.546, .8, .8,
         sign(String(p.id).padStart(2, '0'), ink, white, 1), side * Math.PI / 2)

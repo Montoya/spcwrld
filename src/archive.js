@@ -65,7 +65,9 @@ const stadiumBooths={3:276,9:258,12:343,13:298,20:384,23:322,25:364}
 const stadiumZones={dd:409,gb:763,sfc:118,bass:146,kart:1237,tournament:76}
 export const stadiumExcerpt=t=>reels[t.chapter]?.source==='stadium'?t.chapter:
  (t.chapter==='blade'&&t.id===25?'blade96':t.chapter==='gallery'?'gallery96':null)
-export const stadiumCue=t=>reels[stadiumExcerpt(t)]?.stageStart??stadiumBooths[t.id]??stadiumZones[t.key]
+export const stadiumCue=t=>reels[stadiumExcerpt(t)]?.stageStart??
+  // Several stand tours cut straight to one specific game.
+  (t.still&&[3,12,25].includes(t.id)?undefined:stadiumBooths[t.id])??stadiumZones[t.key]
 // Chapter markers supplied by the archivist of this in-store cassette.
 export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337}
 export const shopEnds={'13-dkk':137,'13-quest':237,'13-train':336}
@@ -131,7 +133,7 @@ export const games={
  baseball:['Pro Yakyuu King','超空間ナイター','field','The official guide lists this Imagineer baseball game in the Nintendo 64 Zone. Compare the publisher’s own four-monitor installation at booth 04.',['games','photos']],
  soccer:['Perfect Striker','実況Jリーグ','field','Konami’s soccer players drew on motion capture. The team had to deliver animation and commentary quickly enough to keep up with the match.',['games','panel']],
  wonder:['Wonder Project J2','ワンダープロジェクトJ2','city','The guide put this Enix adventure in the same zone as three sports games. Its indirect controls made a distinctive contrast with the racing and flight stations.',['games','report']],
- golf:['St Andrews','栄光のセントアンドリュース','field','SETA brought the Scottish links to this hall. A separate publisher stand near the north gate showed how far the company hoped to extend cartridge technology.',['games','panel']],
+ golf:['St Andrews','栄光のセントアンドリュース','field','Visitors could try the Old Course at St Andrews in two places. The guide lists the game here in Nintendo’s sports row and at SETA’s own booth near the north gate.',['games','panel']],
  bass:['Bass Fishing No. 1','糸井重里のバス釣りNo.1','sfc','The show guide listed this fishing simulation among eight Super Famicom titles. The overhead map, lure, hooked fish and catch record come from the official guide, Famimaga 64 and Club Nintendo México. The TV report below shows the display as the camera crew saw it.',['symbolic','fam','club','tv']],
  sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['symbolic']],
  gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['symbolic']],

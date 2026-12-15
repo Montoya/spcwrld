@@ -307,18 +307,57 @@ export function printSources(t){
 export function cutTimes(r){
  return filmCuts(r).map(([start,end])=>stamp(start)+'–'+stamp(end)).join(', ')
 }
+// A booth can contain unrelated games. Keep the surrounding architecture
+// as context, and attach reports about individual titles only to their CRT.
+const boothContext={
+ 1:[],2:['day-454.7','day-218.0','swguide-4'],3:['stadium-277.2','stadium-276.4','nico-201.03'],
+ 4:[],5:[],6:['fam12-14'],12:['stadium-343.6','hudson-front','stadium-349.93','image1','day-382.6'],
+ 20:['stadium-385.38','stadium-387.7','fam13-58','swguide-21'],
+ 21:['fam11-108','vg02-13','mex97-28'],25:['stadium-364.2','fam13-109','14']
+}
+function galleryPages(t,chapter){
+ if(['mother','zelda','trouble'].includes(chapter))return collections[chapter]
+ if(chapter==='golf')return [
+   pageRef('swguide',17,'SETA lists 栄光のセントアンドリュース on page 31. The same name appeared on the cartridge released five days after the exhibition.'),
+   ...collections.golf
+ ]
+ const group=collections[t.key||t.id]||[]
+ if(!t.still)return group
+ if(t.key==='reel'&&chapter!=='promo')return [preview,...aislePlans]
+ if(t.id===1&&chapter==='timetrial'||t.id===3&&chapter==='macross'||
+    t.id===5&&chapter==='mission'||t.id===12&&chapter==='dual96'||
+    t.id===20&&chapter==='twist'||t.id===25&&['blade','blade96'].includes(chapter))return group
+ const context=boothContext[t.id]
+ if(!context)return group
+ if(t.id===4&&chapter==='baseball')return collections.baseball
+ if(t.id===2&&chapter==='soccer')return collections.soccer.concat(group.filter(e=>context.includes(e.id)))
+ return context.map(id=>group.find(e=>e.id===id)).filter(Boolean)
+}
 export function evidenceFor(t){
  const chapter=t.chapter||reelFor(t.still)
- const chapterGallery=['mother','zelda','trouble'].includes(chapter)
- const list=collections[chapterGallery?chapter:t.key||t.id]||[]
+ const list=galleryPages(t,chapter)
  const items=[...(t.upright?collections.upright:[]),...list,...printSources(t)]
+ // Give the actual excerpt priority over generic floor documentation.
+ // The longer Mother, Zelda, Trouble Makers and corner comparisons have
+ // their own curated opening sequences.
+ if(chapter&&reels[chapter]&&!reels[chapter].source&&t.key!=='corner'&&
+    (t.key==='reel'||t.id||chapter==='golf')&&chapter!=='trouble'){
+   const title=t.displayTitle||t.title
+   const caption=chapter==='golf'?'The St Andrews sequence on the Japanese preview tape shows the aiming view and the ball in flight.':title+' in the Japanese preview compilation. This is the excerpt used on the monitor.'
+   items.unshift(previewFilm(chapter,t.still,caption,Number(filmSeconds(reels[chapter]).toFixed(1))))
+ }
  const recording=reels[chapter]
  if(recording?.primary){
    const [start]=recording.excerpt
    items.unshift({id:'clip-'+chapter,poster:t.still,video:chapter+'.mp4',demo:true,
      name:recording.credit,date:recording.ref,ref:cutTimes(recording),
      caption:recording.note,duration:Number(filmSeconds(recording).toFixed(1)),
-     url:recording.url+'?start='+Math.floor(start)})
+     url:recording.url+'?start='+(recording.input==='vgl'?Math.ceil(start):Math.floor(start))})
+   if(recording.input==='vgl')items.splice(1,0,{
+     id:'vgl-'+chapter,name:recording.credit,date:recording.ref,ref:stamp(start+6),
+     caption:'The full recording frame pairs the Japanese box with the game. Only the LCD area appears on the booth monitors.',
+     url:recording.url+'?start='+Math.ceil(start)
+   })
  }
  const related=comparisonFor(t)
  if(related){
@@ -331,12 +370,20 @@ export function evidenceFor(t){
    items.splice(1,0,{id:'comparison-'+film.id,youtube:film,poster:t.still,name:film.author,date:'19 Aug 2014',ref:'Japanese version',caption:film.caption,url:watchURL(film)})
  }
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
- if(t.id===16)items.unshift(awards)
- if(chapter==='mother'||chapter==='zelda'||(t.key==='reel'&&chapter!=='trouble')||t.key==='corner')items.push(nextReport)
+ if(t.id===16){
+   items.unshift(awards)
+   items.push({...pageRef('fam12',92,'The title at the top of this preview supplied the green signs at the play desks and on the awards platform.'),
+     id:'puyo-print',sign:'puyo',redraw:'puyo'})
+ }
+ if(t.id===20){
+   items.push({...pageRef('fam13',58,'The round blue publisher badge in the December advertisement.'),id:'jss-print',sign:'jss',redraw:'jss'})
+   if(t.platform==='gb')items.push({...pageRef('chalvo',2,'The title from the Japanese packaging supplies the lettering above the two Game Boy desks.'),id:'chalvo-word',sign:'chalvo-word',redraw:'chalvo-word'})
+ }
+ if(chapter==='mother'||chapter==='zelda'||chapter==='promo')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){
    items.push(pageRef('next26',22,'The accompanying column reproduces five games including Zelda, Star Fox and Wild Choppers. The list on the right is a release schedule, not a floor plan.'))
  }
- if(chapter==='timetrial'||t.id===1)items.push(pageRef('next26',21,'Compare the steering wheel on the upright kiosk at the top left with the angled console below. The photograph does not identify the game.'))
+ if(chapter==='timetrial')items.push(pageRef('next26',21,'Compare the steering wheel on the upright kiosk at the top left with the angled console below. The photograph does not identify the game.'))
  if(t.still==='17-goemon')items.unshift(pageRef('fam11',20,'The Japanese preview identifies Goemon as a video exhibit. The hardware used to show it is unconfirmed.'))
  if(t.still==='16-mrc')items.unshift(pageRef('swguide',16,'The Imagineer entry lists Multi Racing Championship without the green video mark.'))
  if(['kart','star','blast','baseball','soccer','golf','wonder'].includes(t.key))items.push(pageRef('swguide',12,'The original listing supplies the illustrated card on the reconstructed pedestal. The actual cards are too small to read in photographs.'))

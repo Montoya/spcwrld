@@ -10,7 +10,10 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--marks')){
+ if(process.argv.includes('--share')){
+   const {shareImage}=await import('./share-image.mjs')
+   await shareImage(browser,base)
+ }else if(process.argv.includes('--marks')){
    const {marksCheck}=await import('./marks-check.mjs')
    await marksCheck(browser,base)
  }else if(process.argv.includes('--approach')){

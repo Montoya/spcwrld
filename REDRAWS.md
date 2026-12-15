@@ -244,3 +244,73 @@ Output only a single clean, flat, rectified, print-ready face of the sign on pur
 ```
 
 </details>
+
+## epoch
+
+[Displayed artwork](public/signs/redrawn/epoch.webp) · [Reference 1](public/signs/epoch.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. The complete single cobalt blue horizontally elongated rounded rectangle of EPOCH. Preserve the white vintage angular bold Japanese lettering exactly 「エポック社」 with small ッ and a handakuten circle on ポ. No other lettering. Reproduce the slight step in ポ and sloping ク, red halftone paper is NOT part of the logo. Shape width four and a quarter times the height.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: wide landscape 3:1 with vertical margins. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## jwing
+
+[Displayed artwork](public/signs/redrawn/jwing.webp) · [Reference 1](public/signs/jwing.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Reproduce the single blue J·WING symbol exactly. The long diagonal J with a separate oval dot, the heavy angular W with the small middle dot underneath it, ING, and the white bird with blue outline rising through the bottom of the G are essential. Preserve the left hook of J and wing tips fully. Remove the horizontal scan line and paper.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: wide 2.4:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## puyo
+
+[Displayed artwork](public/signs/redrawn/puyo.webp) · [Reference 1](public/signs/puyo.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Restore the centered Pocket Puyo Puyo Tsū title lettering. Transcribe exactly ぽけっと in a green capsule top left, a huge blue 2 over a gold circle behind the words, the two pairs of ぷよぷよ in glossy red jelly with eyes inside each round handakuten, and the oversized green 通 with a gold edge on the right, small つう above it. Preserve the shape of the 2, eyes, highlights and stroke shapes. Remove the cropped illustration unrelated to the title at the left edge, only the title and clean flat green background.
+Output only a single clean, flat, rectified, print-ready face of the sign on uniform solid mint green #7aaf84 right to the edges. Format: wide 2.64:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## human-front
+
+[Displayed artwork](public/signs/redrawn/human-front.webp) · [Reference 1](public/signs/human-front.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Preserve the precise line weights and slab serifs of the huge hollow red outline HUMAN logotype. Above is the solid red dot and in dark narrow sans capitals the exact text HUMAN ENTERTAINMENT. Do not use red fill inside HUMAN.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: wide 2.9:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## bandai
+
+[Displayed artwork](public/signs/redrawn/bandai.webp) · [Reference 1](public/signs/bandai.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. On a flat white unprinted page, reproduce one vermilion red nearly square badge with gently rounded corners and exactly the geometric white two lines BAN and DAI in the 1996 style, with the triangular counters in the capital A. No yellowed paper edge, no stroke.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: square 1:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>

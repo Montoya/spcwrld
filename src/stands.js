@@ -92,6 +92,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  }
  // Small sign in front of the video wall. The wording is from the ad.
  box(-2.63,.535,-.855,.602,.925,.041,'#14150f',-.18)
+ box(-2.63,.048,-.787,.632,.096,.298,'#14150f')
  panel(-2.63,.752,-.791,.563,.226,printed('turok-word',2.49,'#14150f'),0,-.18)
  panel(-2.63,.527,-.824,.54,.098,sign('1日3回','#14150f',white,4.2),0,-.18)
  for(let i=0;i<4;i++)box(-2.63,.391-i*.043,-.856-i*.008,.42,.006,.008,'#a2b8ab')
@@ -111,12 +112,13 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  }
  function seta(p){
  const silver='#b7b8bf',purple='#373c91'
- box(0,2.084,-3.683,p.w,4.17,2.047,silver)
+ box(0,2.085,-3.683,p.w,4.17,2.046,silver)
  b.wall(-3.683,p.w,4.16)
- box(0,3.465,-2.232,p.w,.328,1.13,purple)
- box(0,3.983,-2.205,p.w,.778,1.45,white)
+ box(0,3.448,-2.1635,p.w,.294,.993,purple)
+ box(0,3.983,-2.205,p.w+.032,.776,1.45,white)
  panel(0,4.007,-1.464,1.647,.761,printed('seta-front',2.164,'#23242c'))
- panel(0,3.976,-4.721,3.237,.814,printed('seta',3.977),Math.PI)
+ box(0,3.976,-4.726,1.888,.856,.084,'#191b27')
+ panel(0,3.976,-4.775,1.832,.814,printed('seta-front',2.25,'#151620'),Math.PI)
  for(let i=0;i<8;i++){
   pole((i-3.5)*1.335,3.278,-1.91,.182,.049,'!#fff8e3')
   halo((i-3.5)*1.335,3.19,-1.91,.748)
@@ -164,7 +166,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
      box(edge,1.551,-1.997,.886,3.103,1.012,green)
      panel(edge,2.552,-1.482,.771,.767,sign('16',green,white,1))
      panel(edge,3.526,-1.527,.722,.134,transfer('gameboy'))
-     panel(edge+side*.46,2.419,-3.045,1.727,.752,printed('compile',2.31),side*half)
+     panel(side*(width/2+.012),2.419,-3.045,1.727,.752,printed('compile',2.31),side*half)
    }
    // A low awards platform and freestanding backdrop. Its size follows
    // the width of the winners in the photo. The visible sign reads 表彰式.
@@ -175,8 +177,12 @@ export function exhibitionStands(b,kit,surface,stream,halo){
    box(0,1.017,-1.953,6.236,1.52,.098,whiteCase)
    panel(0,2.388,-1.971,3.854,.938,sign('表 彰 式','#262b37',white,4.1))
    panel(0,1.088,-1.895,2.529,.957,printed('puyo',2.642,'#7aaf84'))
-   panel(0,3.525,-1.536,5.28,.678,printed('compile-word',5.28/.678))
-   panel(0,2.714,-4.668,3.85,1.67,printed('compile',2.31),Math.PI)
+   // The upper edge is outside the awards photograph. Use the complete
+   // newsletter mark on a raised light box facing the visitor aisle.
+   box(0,4.072,-1.437,4.362,1.943,.254,green)
+   box(0,4.072,-1.294,4.262,1.849,.034,'!#fffdf4')
+   panel(0,4.072,-1.265,4.235,1.824,printed('compile',4.235/1.824))
+   panel(0,2.714,-4.668,5.28,.678,printed('compile-word',5.28/.678),Math.PI)
    for(const side of [-1,1]){
      box(side*3.146,1.662,-1.965,.061,2.785,.087,metal)
      for(let j=0;j<3;j++){
@@ -211,20 +217,29 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  }
  function konami(p){
  const col='#d9dbe0'
- box(0,1.873,-3.24,p.w,3.74,2.861,col)
- b.wall(-3.24,p.w,3.74)
+ // The lower shell, recessed upper wall and curved fascia meet at
+ // a stepped joint. No part of either gray end overlaps the white return.
+ const back=-4.67,front=-1.81,seam=-2.72,ledge=2.844,top=3.74
+ box(0,ledge/2,(back+front)/2,p.w,ledge,front-back,col)
+ box(0,(ledge+top)/2,(back+seam)/2,p.w,top-ledge,seam-back,col)
+ b.wall((back+seam)/2,p.w,top)
  // The broadcast at 3:38 shows the black wordmark following a bowed
  // white lightbox. Bend the sign and the vinyl on the same radius.
  const radius=16
  const bow=x=>Math.sqrt(radius*radius-x*x)-radius
  function curved(geometry){
    const points=geometry.attributes.position
-   for(let i=0;i<points.count;i++)points.setZ(i,points.getZ(i)+bow(points.getX(i)))
+   for(let i=0;i<points.count;i++){
+     // Bend only the front. The flat back butts up to the recessed wall.
+     if(points.getZ(i)>=0)points.setZ(i,points.getZ(i)+bow(points.getX(i)))
+   }
    geometry.computeVertexNormals()
    return geometry
  }
  const face=-.72
- b.item(curved(new BoxGeometry(p.w,1.508,1.19,64)),0,3.598,face-.595,1,1,1,'!#f7f5ed')
+ const lightbox=curved(new BoxGeometry(p.w,1.508,face-seam,64))
+ lightbox.name='Konami curved lightbox'
+ b.item(lightbox,0,ledge+.754,(face+seam)/2,1,1,1,'!#f7f5ed')
  b.item(curved(new PlaneGeometry(5.61,1.025,48)),0,3.598,face+.018,1,1,1,transfer('konami-word'))
  for(const x of [-3.62,-1.79,0,1.79,3.62]){
    const z=face+bow(x)
@@ -234,8 +249,9 @@ export function exhibitionStands(b,kit,surface,stream,halo){
    halo(x,4.32,z+.22,.62)
  }
  for(const s of [-1,1]){
-   box(s*(p.w/2-.219),1.812,-1.579,.38,3.623,.648,'#bec0ca')
-   box(s*(p.w/2-.22),1.463,-1.244,.259,2.793,.064,'!#d4f9ff')
+   const postFace=face+bow(p.w/2)-.058
+   box(s*(p.w/2-.219),ledge/2,postFace-.324,.38,ledge,.648,'#bec0ca')
+   box(s*(p.w/2-.22),1.438,postFace+.012,.259,2.652,.064,'!#d4f9ff')
    for(let i=0;i<4;i++){
      const x=s*(i+.5)*1.019
      pole(x,2.838,face+bow(x)-.35,.155,.044,'!#fffce9')
@@ -253,7 +269,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
    // display without a controller, and make the inference clear in the note.
    local(a,0,-2.133,0,()=>{
     box(0,.519,1.535,.832,1.038,.683,col)
-    kit.display(0,1.057,1.426,false,platform!=='video')
+    kit.display(0,1.05,1.426,false,platform!=='video')
    })
    exhibit(p,i,a,-.26,4.9)
  }

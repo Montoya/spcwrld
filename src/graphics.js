@@ -12,7 +12,9 @@ export const signFile=key=>{
 // card must never use a reconstruction as evidence for the sign.
 export const redraws=new Set([
  'tomy-header','seta-front','bottom-up','kemco-front','jss-front','video-system',
- 'race-title','race-legend','human-prize','banpresto-jp','jaleco','coconuts','compile-word','race-medallion'
+ 'race-title','race-legend','human-prize','banpresto-jp','jaleco','coconuts','compile-word','race-medallion',
+ 'compile','sammy','enix','jwing','epoch','puyo','human-front','bandai',
+ 'koei','gamebank','ascii','jss','chalvo-word'
 ])
 const crops={
  // The small back sign uses just the central word from the front.
@@ -88,6 +90,11 @@ export function printed(key,aspect,paper=white){
    ctx.translate((width-factor*w)/2,(height-factor*h)/2)
    ctx.imageSmoothingQuality='high'
    if(redraw&&paper===white&&key!=='tomy-header')ctx.globalCompositeOperation='multiply'
+   if(key==='jss'){
+     ctx.beginPath()
+     ctx.ellipse(factor*w/2,factor*h/2,factor*w*.472,factor*h*.468,0,0,Math.PI*2)
+     ctx.clip()
+   }
    if(key==='culture'){
      ctx.beginPath()
      ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
@@ -143,7 +150,7 @@ export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
 export const publisherMarks={
  1:'seta-front',2:'konami-word',3:'tomy',4:'imagineer-word',5:'victor',6:'banpresto-jp',
  7:'human-front',8:'jaleco',9:'acclaim',10:'koei',11:'capcom',12:'hudson-sign',13:'bottom-up',
- 14:'gamebank',15:'sammy',16:'compile-word',17:'epoch',18:'coconuts',19:'bandai',
+ 14:'gamebank',15:'sammy',16:'compile',17:'epoch',18:'coconuts',19:'bandai',
  20:'jss-front',21:'enix',22:'athena',23:'video-system',24:'ascii',25:'kemco-front',
  26:'jwing',27:'culture'
 }

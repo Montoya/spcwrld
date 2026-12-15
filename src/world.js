@@ -260,16 +260,17 @@ export function createWorld(){
  box(0,roof/2,(back+seam)/2,w,roof,seam-back,col)
  b.wall((back+seam)/2,w,roof)
  // Give booths a rear fascia and lighting so they read from either cross aisle.
+ box(0,h-.62,back-.026,w-.35,.93,.052,white)
  panel(0,h-.62,-4.724,w-.38,.9,id===25?printed('kemco',(w-.38)/.9):header(id,(w-.38)/.9),pi)
  for(const k of [-1,1]){
  box(k*(w/2-.1),h/2,-4.68,.12,h,.06,steel)
  }
- box(0,.17,-4.68,w,.33,.15,dark)
+ box(0,.17,back-.048,w,.33,.096,dark)
  for(let k=0;k<4;k++)box(-w*.375+k*w/4,roof+.045,(back+frontFace)/2,w/4,.09,frontFace-back,colors[k])
  box(0,.54,-2.255,w,1.08,1.05,'#d9deea')
  box(0,1.104,-2.225,w+.012,.048,1.11,white)
  box(0,.95,-1.72,w,.075,.025,col)
- box(0,h-1.1,-2.18,w-.4,.04,.18,'!#fff7d2')
+ box(0,h-1.088,-2.18,w-.4,.04,.18,'!#fff7d2')
  shadow(0,-1,w*1.48,5)
  box(0,roof-.56,(seam+frontFace)/2,w,1.12,frontFace-seam,white)
  const headerH=id===4?.72:id===25?.81:.92

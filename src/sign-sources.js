@@ -22,7 +22,7 @@ const inferred = 'Position estimated'
 // [mark credit, source of mark, type of evidence, caption, optional photograph]
 const records = {
   1: ['NicoNico · 3:00', nico+'?start=180', photo,
-    'The illuminated blue SETA lettering comes from the camera pan. The rear sign uses the printed contest advertisement.'],
+    'The illuminated blue SETA lettering comes from the camera pan. The same lettering is repeated on the estimated rear panel.'],
   2: ['Konami wordmark', 'https://worldvectorlogo.com/logo/konami', matched,
     'The name on the curved white fascia uses the black, slanted lettering seen in the December television report.', tvURL+'?start=218'],
   3: ['64 Mario Stadium · 4:36', stadiumURL+'?start=276', photo,
@@ -52,7 +52,7 @@ const records = {
   15: ['Jissen! Pachi-Slot Classic · box', closeup('sammy'), inferred,
     'The atom emblem and the Sammy name come from a Japanese Super Famicom box in the same series.'],
   16: ['Compile Club 61 · Dec 1996', ad('compile-club-1996-12-vol-61-game-magazine-scan-jp',48), inferred,
-    'The lettering comes from Compile’s newsletter. The next issue shows the awards area and the pair of screens on its right.', ad('compile-club-1997-02-vol-63-game-magazine-scan-jp',12)],
+    'The full pink mark and yellow mascot come from Compile’s newsletter. The photograph in issue 63 shows the awards sign and two stations on the right. The raised sign above them is an estimate.', ad('compile-club-1997-02-vol-63-game-magazine-scan-jp',12)],
   17: ['Doraemon 2 · manual', closeup('epoch'), inferred,
     'The Japanese company name is from the cover of an Epoch Game Boy manual. The original sign color is unknown.'],
   18: ['Coconuts Japan · press kit', stationery, inferred,

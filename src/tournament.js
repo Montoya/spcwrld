@@ -102,7 +102,7 @@ export function tournamentGate(b, halo) {
     for (const s of [-1, 1]) {
       panel(0, 0, s * .379, 6.106, .868, legend, s < 0 ? Math.PI : 0)
       panel(0, 1.751, s * .144, 4.488, 1.154, title, s < 0 ? Math.PI : 0)
-      box(s * 1.49, 1.371, -.155, .049, 1.868, .061, trim)
+      box(s * 1.49, 1.371, 0, .049, 1.868, .061, trim)
       rod([s * 3.278, .33, .137], [s * 3.278, .62, .418], .039, trim)
       pole(s * 3.278, .6, .452, .207, .303, '#575a68', -.56, 0, s * .61)
       pole(s * 3.355, .516, .515, .177, .016, '!#fffbdb', -.56, 0, s * .61)
@@ -111,8 +111,11 @@ export function tournamentGate(b, halo) {
     // Align the lower edge with the lightbox just as in photo 8.
     const scale = 2.853 / 1024
     item(board.back, -1.4265, 2.317, -.058, scale, scale, .115, '#c7c5be')
-    panel(0, 2.317 + 468 * scale, .067, 2.853, 936 * scale, board.face)
-    box(0, 3.327, -.087, .105, 1.998, .06, trim)
+    // At 1:16, the inside of the return also carries the print. Keep
+    // mounting bars between the two faces, clear of the reverse lettering.
+    for (const side of [-1, 1]) {
+      panel(0, 2.317 + 468 * scale, side * .067, 2.853, 936 * scale, board.face, side < 0 ? Math.PI : 0)
+    }
     pole(0, -.61, 0, .297, .372, '#161821')
     pole(0, -.806, 0, .24, .036, '!#fffbe2')
     halo(0, -.847, 0, .761)

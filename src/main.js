@@ -6,6 +6,8 @@ import {gallery} from './gallery.js'
 import {stamp,printSources,posterCredit,cutTimes} from './evidence.js'
 import {createWorld} from './world.js'
 import {lineup} from './lineup.js'
+import {stationNote,readingFor} from './station.js'
+import {releaseFor} from './releases.js'
 import {gameIndex} from './game-index.js'
 import {rooms,seatPose} from './theater.js'
 import {archiveScreen,cabinetCut} from './projection.js'
@@ -134,6 +136,18 @@ dialog.onclick=e=>{
 }
 const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`
 const refs=ids=>'<div class="references">'+ids.map(id=>link(sources[id][1],sources[id][0])).join('')+'</div>'
+function gameHistory(t,chip,release) {
+ if(!release)return chip+'<p class="intro">'+stationNote(t)+'</p>'
+ const {date,market,source,note}=release
+ const when=date?(date==='1998'?date:'Japan · '+date):'Project history'
+ const meta='<div class="release-meta">'+chip+link(source,when)+'</div>'
+ const marketText=market==='Japan, North America and Europe'?'Also in North America and Europe':market
+ const about='<p class="release-market">'+marketText+'</p>'
+ const intro='<p class="intro">'+note+'</p>'
+ // The corner’s screen assignments are speculative. Show that caveat up front.
+ const caveat=t.key==='corner'?'<p class="intro">'+stationNote(t)+'</p>':''
+ return meta+about+caveat+intro
+}
 function comparison(key){
  return '<div class="evidence" data-subject="'+key+'"></div>'
 }
@@ -191,19 +205,20 @@ function inspect(){
  program();return
  }
  const cue=t.chapter
+ const timeTrial=cue==='timetrial'
  const episode=stadiumCue(t)
  const gameID=sequenceFor(t.still)[0]
  const shopTime=shopChapters[gameID]
  const headline=t.displayTitle||t.title
  const label=t.id?'Booth '+String(t.id).padStart(2,'0')+'  /  '+t.name:t.jp
- const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Video display'}[t.platform]
+ const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Nintendo 64 · Video'}[t.platform]
  const chip=platform?'<span class="format">'+platform+'</span>':''
  let detail='',actions=''
  if(t.key==='dd'){
    detail=`<details class="tryPhoto"><summary>Try the photo cube</summary><p class="note">This interactive approximation replaces the archival photograph with a rotating cube. Your picture stays in this tab until you reset it or reload.</p><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="row"><button class="btn" id="reset">Restore archival picture</button></div></details>`
  }
- if(t.key==='dd'||t.key==='rumble'||t.id===1||t.key==='star'||t.key==='blast'){
-   actions+='<button class="btn primary" id="recording">'+(t.id===1?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
+ if(t.key==='dd'||t.key==='rumble'||timeTrial||t.key==='star'||t.key==='blast'){
+   actions+='<button class="btn primary" id="recording">'+(timeTrial?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
  }
  if(episode!==undefined){
    actions+='<button class="btn '+(actions?'':'primary')+'" id="stadium-screening">Watch 64 Mario Stadium · '+stamp(episode)+'</button>'
@@ -218,7 +233,7 @@ function inspect(){
    const individual=!!source?.primary
    const type=individual?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
    const seconds=chapter?reels[cue].excerpt[0]:null
-   const credit=source?.credit?link(source.url,source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
+   const credit=source?.credit?link(source.url+(source.input==='vgl'?'?start='+Math.ceil(seconds):''),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
    const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
    if(source?.source==='stadium'){
@@ -238,13 +253,15 @@ function inspect(){
    }
    if(pages)detail+='<div class="paper-links">'+pages+'</div>'
  }
- const origin=t.displayTitle&&t.displayTitle!==t.title&&t.id?'<small class="context">At the booth</small>':''
- const text=t.still==='17-goemon'?'Both the official guide and Famimaga 64 list Goemon 5 as a video exhibit. No controls are offered. The console under glass is a reconstruction based on other stations. The surviving sources do not identify what played the tape.':t.still==='16-mrc'?'Imagineer listed Multi Racing Championship without the green video designation. The console and controller here follow photographs of other playable stations. The exact setup for this title is uncertain.':t.upright?'The television crew filmed an upright with the console under a curved cover and a tethered controller to the right. The number and order of these kiosks are estimates.':t.text||''
- const extra=(actions?'<div class="row">'+actions+'</div>':'')+detail
- const references=['13-gallery','13-dk','13-kirby','17-compile','17-jwing','17-tomgb'].includes(gameID)?[...t.refs,'boyAds']:t.refs
- show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(references)+'</details>','exhibit')
+ const release=releaseFor(t)
+ const context=release&&t.key!=='corner'?'<p class="station-note">'+stationNote(t)+'</p>':''
+ const extra=(actions?'<div class="row">'+actions+'</div>':'')+context+detail
+ const releaseLinks=release?'<div class="references">'+link(release.source,'Release history')+
+   (release.extraSource?link(release.extraSource,'Additional release record'):'')+'</div>':''
+ show(title(label,headline)+gameHistory(t,chip,release)+'<div class="evidence"></div>'+extra+
+   '<details class="reading"><summary>Sources and further reading</summary>'+releaseLinks+refs(readingFor(t))+'</details>','exhibit')
  gallery($('.evidence'),t)
- if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=defaultSeat;sit(t.id===1?402:0)}
+ if($('#recording'))$('#recording').onclick=()=>{room=timeTrial?'stage':'press';film=timeTrial?tvFilm:panelFilm;seat=defaultSeat;sit(timeTrial?402:0)}
  if($('#stadium-screening'))$('#stadium-screening').onclick=()=>{
    room='stage';film=stadiumFilm;seat=defaultSeat
    if(t.key==='tournament')sit(episode,null,null,{...films[film],excerpt:'stadium-tournament',poster:'stadium-76.2'})
