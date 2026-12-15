@@ -3,7 +3,8 @@ import { pathToFileURL } from 'node:url'
 import { loadFloor } from './floor-model.mjs'
 import { lineup, systems } from '../src/lineup.js'
 import { signSource } from '../src/sign-sources.js'
-import { signFile } from '../src/graphics.js'
+import { signFile, redrawFile } from '../src/graphics.js'
+import { releases } from '../src/releases.js'
 import { booths, films, tvFilm } from '../src/archive.js'
 import { pageRef, posterCredit } from '../src/evidence.js'
 import { reelFor } from '../src/displays.js'
@@ -38,9 +39,10 @@ function media(game) {
   if (!reel) return link(game.media, posterCredit(game.still).url)
   const tape = reel.source === 'tv' ? films[tvFilm] : films[0]
   const source = reel.url || tape.url
+  const start = reel.input === 'vgl' ? Math.ceil(reel.excerpt[0]) : Math.floor(reel.excerpt[0])
   return link(
     game.media,
-    source + (source.includes('archive.org/') ? '?start=' + Math.floor(reel.excerpt[0]) : '')
+    source + (source.includes('archive.org/') ? '?start=' + start : '')
   )
 }
 export function gameList(games) {
@@ -49,7 +51,7 @@ export function gameList(games) {
     '',
     '**' +
       games.length +
-      ' distinct titles** across three systems. Repeated stations count once. The [game index](http://127.0.0.1:5173/#games) and title links open the local walkthrough. Page links open the official publisher catalogue. A dash marks a preview absent from pages 28–34. The last column links to the picture or recording used at that stop.',
+      ' distinct titles** across three systems. Repeated stations count once. The [game index](https://spaceworld.homerow.club/#games) and titles open the walkthrough. A dash marks a preview absent from pages 28–34 of the official catalogue. Each screen links to its visual source. The release column covers the original platform, with Japanese dates where applicable. Open a title and press E for later names, translations and canceled projects.',
     '',
     '“Demo station” means a controller is on the reconstructed stand. “Video preview” means the selected screen is for viewing. No game software runs in this museum. A title may have appeared in several formats during the three days. The surviving records establish some placements more confidently than others.',
     '',
@@ -61,21 +63,23 @@ export function gameList(games) {
     rows.push(
       '## ' + label + ' · ' + titles.length,
       '',
-      '| Title | Guide | Locations in the hall | Selected display | Screen source |',
-      '| --- | --- | --- | --- | --- |'
+      '| Title | Guide | Locations in the hall | Selected display | Screen source | Release |',
+      '| --- | --- | --- | --- | --- | --- |'
     )
     for (const game of titles) {
       let title = game.name
       if (title === 'Mother 3') title += ' / EarthBound 64'
       if (title === 'Zelda 64') title += ' / Ocarina of Time'
       if (title === 'Trouble Makers') title += ' / Mischief Makers'
-      const name = link(title, 'http://127.0.0.1:5173/#game/' + game.slug) + (game.uncertain ? ' †' : '')
+      const history = releases[game.name]
+      const release = link(history.market, history.source) + (history.date ? '<br>' + history.date : '')
+      const name = link(title, 'https://spaceworld.homerow.club/#game/' + game.slug) + (game.uncertain ? ' †' : '')
       const areas = [game.location, ...game.locations.filter((x) => x !== game.location)]
       const page = guidePages.get(game.slug)
       const guide = page ? link('p. ' + page, pageRef('swguide', 16 + Math.floor((page - 28) / 2)).url) : '—'
       rows.push(
         '| ' +
-          [name, guide, areas.join('<br>'), game.video ? 'Video preview' : 'Demo station', media(game)].join(' | ') +
+          [name, guide, areas.join('<br>'), game.video ? 'Video preview' : 'Demo station', media(game), release].join(' | ') +
           ' |'
       )
     }
@@ -87,7 +91,7 @@ export function logoList() {
   const rows = [
     '# Publisher signs at Space World ’96',
     '',
-    'Use the [local floor map](http://127.0.0.1:5173/) to visit a numbered booth. Open its notes and step back once from the first image for the mark and its source. Each booth number below opens the corresponding local image file.',
+    'Use the [floor map](https://spaceworld.homerow.club/) to visit a numbered booth. Open its notes and step back once from the first image for the mark and its source. Each booth number opens the original. The redraw link opens the separate artwork used inside the hall. See [redraws and source images](REDRAWS.md) for details.',
     '',
     '**Photographed sign** means the front sign was extracted from a recording at the show. **Matched to a photograph** means a clearer version of the lettering or symbol was used to match a photo or broadcast. **Position estimated** means the company mark is documented, but its appearance at this location is uncertain. Dimensions and mounting details are reconstructed throughout.',
     '',
@@ -99,7 +103,8 @@ export function logoList() {
     const mark = link(String(id).padStart(2, '0'), 'public/' + signFile(record.sign))
     const source = link(record.name, record.url)
     const evidence = record.comparison ? link(record.date, record.comparison) : record.date
-    rows.push('| ' + [mark, name, source, evidence, record.caption].join(' | ') + ' |')
+    const print = record.redraw ? link('Redraw', 'public/' + redrawFile(record.redraw)) + ' · ' : ''
+    rows.push('| ' + [mark, name, source, evidence, print + record.caption].join(' | ') + ' |')
   }
   rows.push('', 'See [the research notes](RESEARCH.md) for additional signs, extraction methods and film credits. The [third-party rights notice](NOTICE.txt) applies to these materials.', '')
   return rows.join('\n')

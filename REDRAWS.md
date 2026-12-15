@@ -2,6 +2,10 @@
 
 These static signs are interpretations of the linked sources. The gallery keeps the original images. The built-in ImageGen tool made the redraws. The prompts below describe the print work and do not establish historical facts.
 
+## Tournament medallion
+
+The [finished medallion](public/signs/redrawn/race-medallion.webp) combines the [contributor’s kart artwork](public/signs/race-kart.png) with the [bare tire](public/signs/redrawn/race-tire.webp). The [print script](scripts/tournament-print.mjs) adds the lettering and flags using the [tournament advertisement](public/references/fam11-116.jpg) and [photo of the sign](public/references/8.jpg) as references. Only the tire was generated for this composite.
+
 ## tomy-header
 
 [Displayed artwork](public/signs/redrawn/tomy-header.webp) · [Reference 1](public/references/nico-201.03.jpg) · [Reference 2](public/signs/macross.jpg) · [Reference 3](public/references/stadium-280.5.jpg) · [Reference 4](public/signs/tomy.jpg) · [Reference 5](public/signs/makibao.jpg)
@@ -311,6 +315,160 @@ Output only a single clean, flat, rectified, print-ready face of the sign on pur
 ```text
 Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. On a flat white unprinted page, reproduce one vermilion red nearly square badge with gently rounded corners and exactly the geometric white two lines BAN and DAI in the 1996 style, with the triangular counters in the capital A. No yellowed paper edge, no stroke.
 Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: square 1:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## jss
+
+[Displayed artwork](public/signs/redrawn/jss.webp) · [Reference 1](public/signs/jss.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Restore the JAPAN SYSTEM SUPPLY logo exactly like the photographed printed badge. Center the navy oval on white unseen print stock around it. Keep the x and dot face, red bow tie and the three words exactly where they are along the lower curve, all centered inside the oval.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform lemon yellow #ffde3e right to the edges. Format: landscape 1.65:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## chalvo-word
+
+[Displayed artwork](public/signs/redrawn/chalvo-word.webp) · [Reference 1](public/signs/chalvo-word.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Restore the Japanese title mark チャルボ55 and small TM at lower right. Preserve the red round glossy ball at left and black calligraphic outlines on the big right-leaning yellow-to-vermilion characters, metallic white and teal pair of 5s. Remove the horizontal blue rule running through the text and the yellow paper.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide horizontal 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## koei
+
+[Displayed artwork](public/signs/redrawn/koei.webp) · [Reference 1](public/signs/koei.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Preserve the four white capitals KOEI above the white underline with long green diamond-shaped opening, all as in the reference. Casing, corners, thin lines, margins and alignment are essential. Let the rich medium deep green extend to the edges.
+Output only a single clean, flat, rectified, print-ready face of the sign on solid uniform deep green #00694e right to the edges. Format: horizontal 1.82:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## gamebank
+
+[Displayed artwork](public/signs/redrawn/gamebank.webp) · [Reference 1](public/signs/gamebank.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. All white on black. Precisely preserve the GameBank sharp italic joined GAMEBANK lettering including the very large soaring G and the lowered oversized B cut into the E. Exact slant and tight spacing of the reference.
+Output only a single clean, flat, rectified, print-ready face of the sign on solid jet black #101012 right to the edges. Format: wide 3:1 with black margin. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## ascii
+
+[Displayed artwork](public/signs/redrawn/ascii.webp) · [Reference 1](public/signs/ascii.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Precisely match the heavy square black ASCII mark, with sharp diagonal A, geometric S with chamfered corners, block C and two identical narrow rectangular I characters. Preserve tight type spacing.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide horizontal 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## athena
+
+[Displayed artwork](public/signs/redrawn/athena.webp) · [Reference 1](public/signs/athena.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Replicate the word Athena in blue with its thin white keyline, the exceptionally long left leg of the capital A, slotted t bar, and flat-sided lowercase letters. Preserve the original smooth amber gradient background, dark burnt umber at the ends and a luminous golden yellow band in the center behind the h. Do not add more visual elements.
+Output only a single clean, flat, rectified, print-ready face of the sign on a smooth horizontal gradient like the original ochre gold label right to the edges. Format: wide 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## victor
+
+[Displayed artwork](public/signs/redrawn/victor.webp) · [Reference 1](public/signs/victor.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. The exact two lines of Japanese company lettering in black are as follows. Upper line, small, tightly spaced: 株式会社 ビクター インタラクティブ ソフトウェア. Lower line, heavy and stretched: パック イン ソフト. Preserve exact angular katakana logo forms, the small gap between each of the three words and the small handakuten on パ. Keep both lines the same width with the top row smaller in height. Both lines together have width:height ratio 5.7:1.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide horizontal 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## kemco
+
+[Displayed artwork](public/signs/redrawn/kemco.webp) · [Reference 1](public/signs/kemco.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Only the dark ultramarine KEMCO custom geometric wordmark including precise letter spacing and curved E shape on white. Remove the gold pattern. Keep all blue letters intact. The unpadded logo width should be about six times its height.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide horizontal 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## culture
+
+[Displayed artwork](public/signs/redrawn/culture.webp) · [Reference 1](public/signs/culture.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Restore the complete oval emblem with fine navy outline, cyan bar with a centered angular blue delta and b with magenta dot in the middle, small TM on right. Keep the word CULTURE BRAIN in the same slant and connected blue lettering. Carefully match the long curved leg of the R under the stylized E. Complete both ends of the ellipse.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide horizontal 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## acclaim
+
+[Displayed artwork](public/signs/redrawn/acclaim.webp) · [Reference 1](public/signs/acclaim.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Reproduce white Acclaim lettering with the orange yellow and blue underline, tiny registered trademark, matching the exact negative spaces and slanted wedges. Include the smaller second line in narrow uppercase ACCLAIM JAPAN LTD. Preserve both angular C forms.
+Output only a single clean, flat, rectified, print-ready face of the sign on uniform solid near-black #161618 right to the edges. Format: wide landscape 2.8:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## turok
+
+[Displayed artwork](public/signs/redrawn/turok.webp) · [Reference 1](public/signs/turok.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. A white booth sign with the TUROK logotype as it appears in the source and DINOSAUR HUNTER in small widely spaced rough black lettering below the word. Remove the INTERACTIVE SHOOTING line and the outer black background, retaining the bold connected black silhouette tight around the letters, green inks outlined in lime and the black ring-shaped letter O with fine white rings and small ticks. Preserve the blade-like angles and triangular terminal of the K in the kerning. No other elements.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: wide 2.44:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
 ```
 
 </details>

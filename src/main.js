@@ -143,7 +143,7 @@ function gameHistory(t,chip,release) {
  const meta='<div class="release-meta">'+chip+link(source,when)+'</div>'
  const marketText=market==='Japan, North America and Europe'?'Also in North America and Europe':market
  const about='<p class="release-market">'+marketText+'</p>'
- const intro='<p class="intro">'+note+'</p>'
+ const intro='<p class="'+(t.key==='corner'?'station-note':'intro')+'">'+note+'</p>'
  // The corner’s screen assignments are speculative. Show that caveat up front.
  const caveat=t.key==='corner'?'<p class="intro">'+stationNote(t)+'</p>':''
  return meta+about+caveat+intro

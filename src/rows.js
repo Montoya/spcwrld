@@ -68,8 +68,8 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
    }else if(info.chapter==='zelda'){
      info.jp='ゼルダの伝説64   /   Video preview'
-     info.refs=['z96','report','tv','fam','next','nms','vg2']
-     info.text='Dan Owsen reported that Zelda was shown only on video. Watch the shield, the sword fight and the glowing Triforce. The November 1996 preview shows a much earlier design than the game released as Ocarina of Time in 1998.'
+     info.refs=['z96','zManual','zCompare','report','tv','fam','next','nms','vg2']
+     info.text='Look at the top right during the skeleton fight. The preview has just two icons, a bomb counter at 99 and a sword. The 1998 game added an action prompt and three item slots for the C buttons. Compare the two layouts in the gallery.'
    }else if(info.chapter==='trouble'){
      info.jp='ゆけゆけ!! トラブルメーカーズ  /  Enix'
      info.refs=['guide','advance','club','vg2']

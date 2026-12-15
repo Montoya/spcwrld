@@ -26,6 +26,8 @@ export const sources={
   prototype:['Rev Limit · prototype recorded by コアラ’s GAME SHOW','https://www.youtube.com/watch?v=Gjet-4S0gAI'],
   m96:['MOTHER Forever · N64 1996 promotional film',reels.mother.url],
   z96:['Zelda 64 · Hard4Games transfer, November 1996',reels.zelda.url],
+  zManual:['Nintendo · Ocarina of Time manual, pp. 13–14','https://www.nintendo.com/eu/media/downloads/games_8/emanuals/nintendo_8/Manual_Nintendo64_TheLegendOfZeldaOcarinaOfTime_EN.pdf#page=8'],
+  zCompare:['Zelda Universe · the 1996 preview and the blue chest','https://zeldauniverse.net/2019/06/03/early-ocarina-of-time-footage-from-spaceworld-1996-surfaces-online/'],
   retro:['Retro Gamer · issue 224, retrospective','https://www.gamesradar.com/how-the-n64-confidently-signposted-our-way-into-the-3d-future/'],
   joypad:['Joypad · January 1997, pp. 24–25','https://www.abandonware-magazines.org/affiche_mag.php?mag=84&num=1826&album=oui'],
   plus:['Consoles+ · January 1997, pp. 34–49','https://www.abandonware-magazines.org/affiche_mag.php?mag=51&num=6971&album=oui'],

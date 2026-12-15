@@ -136,7 +136,16 @@ const collections={
  golf:[pageRef('swguide',12,'The top center listing describes the St Andrews demo in Nintendo’s own zone.'),rows,pageRef('vg01',31,'The report places golf among the titles at SETA’s stand.')],
  wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
  mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts in the promotional transfer, presented at the recorded speed with the original sound.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
- zelda:[previewFilm('zelda',562,'This silent November 1996 transfer includes the skeleton fight and the Triforce. Only the side mattes were removed.',8.5),floorPreviews,pageRef('fam12',10,'The December Japanese feature opens with a fight against two skeletons. The shield and the Triforce are visible below.'),pageRef('fam12',11,'The following page continues the sequence and describes changes of camera angle.'),pageRef('nms53',51,'The UK pull-out follows the footage from the shield close-up to the outdoor scenes.'),pageRef('vg02',9,'The German follow-up shows the dungeon, the shield and the Triforce.')],
+ zelda:[
+   previewFilm('zelda',562,'Look for the two icons in the upper right, then the chest at the end. The next source shows what the TV crew saw in the hall.',8.5),
+   floorPreviews,
+   {id:'zelda-chest',name:'Zelda 64 · Hard4Games transfer',date:'Nov 1996',ref:'0:07.98',url:reels.zelda.url,
+     caption:'The Triforce floats above the open chest. This shot survives in the preview. It does not establish that players could obtain the Triforce in a working build.'},
+   {id:'zelda-hud',name:'Zelda 64 · Hard4Games transfer',date:'Nov 1996',ref:'0:02.12',url:reels.zelda.url,
+     caption:'Two icons during combat. A bomb marked 99 sits beside the sword, with the rupee count at lower left. Compare the upper right with the next page.'},
+   {id:'zelda-manual',name:'Nintendo · Ocarina of Time manual',date:'1998',ref:'pp. 13–14',url:sources.zManual[1],
+     caption:'Nintendo’s manual labels the B button, the action icon and three C buttons for items on page 13. Zoom in on the screen diagram at left.'},
+   pageRef('fam12',10,'The December Japanese feature opens with a fight against two skeletons. The shield and the Triforce are visible below.'),pageRef('fam12',11,'The following page continues the sequence and describes changes of camera angle.'),pageRef('nms53',51,'The UK pull-out follows the footage from the shield close-up to the outdoor scenes.'),pageRef('vg02',9,'The German follow-up shows the dungeon, the shield and the Triforce.')],
  trouble:[
    troubleListing,troubleReport,
    previewFilm('trouble',519,'Three scenes from the Japanese preview tape, starting at 8:39. The first carries the title ゆけゆけ!! トラブルメーカーズ and the name Enix.',4.5),
@@ -370,6 +379,11 @@ export function evidenceFor(t){
    items.splice(1,0,{id:'comparison-'+film.id,youtube:film,poster:t.still,name:film.author,date:'19 Aug 2014',ref:'Japanese version',caption:film.caption,url:watchURL(film)})
  }
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
+ if(t.id===9)items.push({...pageRef('swguide',10,'The Turok title in Acclaim’s advertisement is the source for the white cube over the jungle stand.'),
+   id:'turok-print',sign:'turok',redraw:'turok',
+   redrawNote:'The mark on the suspended cube was adapted to a white background. Its shape comes from the advertisement and its position from the French booth photo.'})
+ if(t.id===25)items.push({...pageRef('swguide',24,'The darker KEMCO mark from the guide appears on the back wall.'),
+   id:'kemco-print',sign:'kemco',redraw:'kemco'})
  if(t.id===16){
    items.unshift(awards)
    items.push({...pageRef('fam12',92,'The title at the top of this preview supplied the green signs at the play desks and on the awards platform.'),

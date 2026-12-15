@@ -14,7 +14,8 @@ export const redraws=new Set([
  'tomy-header','seta-front','bottom-up','kemco-front','jss-front','video-system',
  'race-title','race-legend','human-prize','banpresto-jp','jaleco','coconuts','compile-word','race-medallion',
  'compile','sammy','enix','jwing','epoch','puyo','human-front','bandai',
- 'koei','gamebank','ascii','jss','chalvo-word'
+ 'koei','gamebank','ascii','jss','chalvo-word',
+ 'victor','athena','culture','acclaim','turok','kemco'
 ])
 const crops={
  // The small back sign uses just the central word from the front.
@@ -42,34 +43,12 @@ const parts={
  'banpresto-mask':['banpresto',.086,.421,.83,.571]
 }
 
-function mountTurok(c,photo,w,h){
- // The full 1996 ad is printed on black. Mat the lettering onto the white
- // suspended sign, leaving the small line above the title off the cube.
- c.save()
- c.scale(w/344,h/141)
- c.beginPath()
- const trim=[[3,53],[43,14],[129,14],[120,23],[133,17],[174,21],[206,17],
- [206,23],[222,15],[242,10],[265,17],[282,29],[313,19],[341,0],[341,54],
- [335,61],[341,63],[341,137],[307,111],[279,113],[273,101],[253,114],
- [227,116],[208,106],[207,120],[178,106],[173,104],[170,106],[85,106],[83,114],[44,137],[44,53]]
- for(const [x,y] of trim)c.lineTo(x,y)
- c.closePath()
- c.clip()
- c.drawImage(photo,0,0,344,141)
- c.restore()
- // The printed subtitle is white reversed out of black stock.
- c.save()
- c.filter='invert(1)'
- c.drawImage(photo,photo.width*82/344,photo.height*120/141,photo.width*227/344,photo.height*16/141,
-  w*82/344,h*120/141,w*227/344,h*16/141)
- c.restore()
-}
-
 // Retain the proportions of the printed piece even on a long fascia.
 export function printed(key,aspect,paper=white){
  const redraw=redrawFor(key)
  const [source,x,y,sw,sh]=crops[key]||(!redraw&&parts[key])||[key,0,0,1,1]
- const width=key==='tomy-header'?2000:key==='race-medallion'?1024:Math.round(Math.min(1344,Math.max(384,aspect*320)))
+ const width=key==='tomy-header'?2000:key==='race-medallion'?1024:
+   Math.round(Math.min(1344,Math.max(redraw?640:384,aspect*320)))
  const height=Math.round(width/aspect)
  const cacheKey='print:'+key+':'+aspect+':'+paper
  const mat=paint(cacheKey,width,height,c=>{
@@ -95,13 +74,7 @@ export function printed(key,aspect,paper=white){
      ctx.ellipse(factor*w/2,factor*h/2,factor*w*.472,factor*h*.468,0,0,Math.PI*2)
      ctx.clip()
    }
-   if(key==='culture'){
-     ctx.beginPath()
-     ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
-     ctx.clip()
-   }
-   if(key==='turok')mountTurok(ctx,photo,factor*w,factor*h)
-   else ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
+   ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
    ctx.restore()
    mat.map.needsUpdate=true
  }

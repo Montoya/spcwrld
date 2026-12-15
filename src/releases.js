@@ -130,7 +130,7 @@ export const releases = {
     'The working title gave way to Yoshi’s Story. The Japanese game arrived in December 1997, followed by the North American and European editions in 1998.',
     data('n64/199386-yoshis-story'), 'Yoshi’s Story · ヨッシーストーリー'),
   'Zelda 64': world('21 Nov 1998',
-    'Two years after this preview, The Legend of Zelda: Ocarina of Time reached Japan and North America in November 1998. Europe followed in December.',
+    'Watch the last second of the preview. Three golden pieces rise from a glowing blue chest and form the Triforce. That scene never appeared in The Legend of Zelda: Ocarina of Time, released two years later.',
     data('n64/197771-the-legend-of-zelda-ocarina-of-time'), 'The Legend of Zelda: Ocarina of Time · ゼルダの伝説 時のオカリナ'),
   // Super Famicom
   'Bass Fishing No. 1': jp('21 Feb 1997',

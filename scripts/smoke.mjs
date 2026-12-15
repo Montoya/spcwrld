@@ -13,6 +13,9 @@ try{
  if(process.argv.includes('--share')){
    const {shareImage}=await import('./share-image.mjs')
    await shareImage(browser,base)
+ }else if(process.argv.includes('--history')){
+   const {historyCheck}=await import('./history-check.mjs')
+   await historyCheck(browser,base)
  }else if(process.argv.includes('--marks')){
    const {marksCheck}=await import('./marks-check.mjs')
    await marksCheck(browser,base)

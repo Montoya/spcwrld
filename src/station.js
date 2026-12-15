@@ -3,7 +3,7 @@ import {sequenceFor} from './paper.js'
 // A visitor inspects one screen at a time. Shared stalls and Nintendo banks
 // still have an overall description for the map and the architecture.
 const stationNotes = {
-  '17-seta': 'SETA put golf on a pair of monitors beside its central contest platform. The guide also lists it in the Nintendo 64 Zone. “St Andrews” is our short label for the same Japanese title.',
+  '17-seta': 'The guide lists the same golf game here and in the Nintendo 64 Zone. “St Andrews” is our short label for the Japanese title. We estimated the position of the two monitors beside the contest platform.',
   '17-shogi': 'This cartridge had a built-in modem. Players could connect a phone line and face a distant shogi opponent.',
   '17-ika': 'The guide and a Japanese magazine preserve images of SETA’s Go board. It was one of two strategy games at this end of the stand.',
   '17-wild': 'The guide shows the helicopter’s instrument panel. Compare those gauges with the magazine stills and the later overseas recording.',
@@ -24,7 +24,7 @@ const stationNotes = {
 }
 export function stationNote(t) {
   if (t.upright) return 'The television crew filmed an upright with the console under a curved cover and a tethered controller to the right. The number and order of these kiosks are estimates.'
-  if (t.key === 'reel' && !['promo','trouble'].includes(t.chapter))
+  if (t.key === 'reel' && !['promo','trouble','zelda','mother'].includes(t.chapter))
     return 'The sign above the monitor reads “Video playing.” This excerpt is from the preview shown in the gallery. The precise order of films in the hall is unknown.'
   if (t.id === 2 && t.chapter === 'mahjong') return 'Konami showed Mahjong Master under its curved white sign. The Japanese preview tape preserves a hand in progress.'
   return (t.id && stationNotes[sequenceFor(t.still)[0]]) || t.text || ''
