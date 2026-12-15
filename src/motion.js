@@ -90,6 +90,7 @@ export function sequences(screens){
    if(now-lastPaper>=150){
      lastPaper=now
      for(const s of paper){
+       if(s.visible===false)continue
        relative.subVectors(camera.position,s.p)
        if(relative.lengthSq()>24**2||relative.dot(s.n)<=0||relative.dot(forward)>s.width*.54)continue
        const frame=printFrame(s.id,now)
@@ -99,6 +100,7 @@ export function sequences(screens){
    for(const group of groups.values()){
      if(group.failed)continue
      const seen=group.members.some(s=>{
+       if(s.visible===false)return false
        relative.subVectors(camera.position,s.p)
        const range=relative.lengthSq()
        return range<group.limit**2&&relative.dot(s.n)>0&&relative.dot(forward)<s.width*.54

@@ -2,6 +2,7 @@ import * as T from 'three'
 import {TessellateModifier} from 'three/addons/modifiers/TessellateModifier.js'
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js'
 import {paint,yellow} from './art.js'
+import {transfer} from './graphics.js'
 
 // Front-view landmarks on a 760 px pad. Compare the silhouette and control
 // placement with Nintendo's photo of the 64DD truss and Edge (Jan. 1997).
@@ -13,7 +14,7 @@ const controls=[
  [625,179,.215,yellow,'▲'],[584,220,.215,yellow,'◀'],[669,222,.215,yellow,'▶'],[628,262,.215,yellow,'▼']
 ]
 const smooth=T.MathUtils.smootherstep
-function shell(detail){
+function shell(detail,distant=false){
  const outline=new T.Shape()
  outline.moveTo(X(380),Y(35))
  // One continuous silhouette, including the curved cutouts between grips.
@@ -35,11 +36,11 @@ function shell(detail){
  opening.absarc(stickX,stickY,.379,0,tau,false)
  outline.holes.push(opening)
  const raw=new T.ExtrudeGeometry(outline,{depth:.19,bevelSize:.072,bevelThickness:.185,
-     bevelSegments:detail?13:3,curveSegments:detail?18:4})
+     bevelSegments:distant?1:detail?13:3,curveSegments:distant?2:detail?18:4})
  raw.translate(0,0,-.095)
  raw.deleteAttribute('normal')
  raw.deleteAttribute('uv')
- const geo=mergeVertices(new TessellateModifier(detail?.086:.39,14).modify(raw))
+ const geo=mergeVertices(distant?raw:new TessellateModifier(detail?.086:.39,14).modify(raw))
  const pos=geo.attributes.position
  for(let i=0;i<pos.count;i++){
    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i)
@@ -56,7 +57,7 @@ function shell(detail){
    pos.setZ(i,depth-sweep+front*(.094*bridge-.024*dpad))
  }
  geo.computeVertexNormals()
- geo.name=detail?'Suspended controller shell':'Counter controller shell'
+ geo.name=distant?'Distant controller shell':detail?'Suspended controller shell':'Counter controller shell'
  return geo
 }
 
@@ -169,7 +170,7 @@ function controllerParts(detail){
    socket:turn([[.567,0],[.567,.008],[.556,.012],[.52,.016],[.48,.016],[.465,.009],[0,.009]],detail?64:16),
    disc:new T.CylinderGeometry(.5,.5,1,detail?64:16).rotateX(Math.PI/2)}
 }
-const large=controllerParts(true),small=controllerParts(false)
+const large=controllerParts(true),small=controllerParts(false),silhouette=shell(false,true)
 const caseColor=plastic('#e3d6be'),padColor=plastic('#c2c3c9')
 const rim=plastic(0xffffff,'#262630')
 rim.vertexColors=true
@@ -182,23 +183,11 @@ const inset=new T.TorusGeometry(.273,.006,8,64)
 const badge=new T.PlaneGeometry(.853,.225,8,10)
 const points=badge.attributes.position
 for(let i=0;i<points.count;i++)points.setZ(i,.094*smooth(1.3+points.getY(i),.76,1.42))
-function maker(){
- const m=paint('controller-brand',512,135,(c,w,h)=>{
-   c.strokeStyle='#8a8885';c.fillStyle='#8a8885'
-   c.lineWidth=9;c.beginPath();c.roundRect(16,14,w-32,h-28,56);c.stroke()
-   c.font='900 94px Barlow, sans-serif'
-   c.textAlign='center';c.textBaseline='middle'
-   c.fillText('Nintendo',w/2,h*.46,w*.802)
- })
- m.alphaTest=.42
- return m
-}
-export function controller({item,local,round,box}){
+export function controller({item,local,round,box,lod}){
  return function pad(x,y,z,scale,tilt=0,rumble=false){
    const big=scale>1
-   const parts=big?large:small
-   const disc=(a,b,c,d,h,col)=>item(parts.disc,a,b,c,d,d,h,col)
-   local(x,y,z,0,()=>{
+   function full(parts){
+     const disc=(a,b,c,d,h,col)=>item(parts.disc,a,b,c,d,d,h,col)
      item(parts.body,0,0,0,1,1,1,big?caseColor:padColor)
      round(0,.85,-.318,1.055,1.02,.29,'#a1a3ae')
      round(0,.051,-.326,.415,.495,.23,'#676873',-.35)
@@ -208,7 +197,7 @@ export function controller({item,local,round,box}){
        box(0,1.38,-1.111,.5,.079,.083,'#666773')
      }
      for(const s of [-1,1])round(s*1.065,1.327,-.125,.86,.19,.22,'#535663',0,0,-s*.15)
-     item(badge,0,1.3,.284,1,1,1,maker())
+     item(badge,0,1.3,.284,1,1,1,transfer('nintendo','#837e7d'))
      item(parts.cross,crossX,crossY,.238,1.072,1.072,.66,dark)
      item(parts.cross,crossX,crossY,.289,1,1,1,gray)
      if(big){
@@ -226,6 +215,15 @@ export function controller({item,local,round,box}){
      item(parts.pivot,stickX,stickY,0,1,1,1,dark)
      item(parts.thumb,stickX,stickY,0,1,1,1,light)
      if(big)disc(stickX,stickY,.577,.022,.01,black)
+   }
+   local(x,y,z,0,()=>{
+     if(big)lod(35,()=>full(large),()=>full(small))
+     else lod(12,()=>full(small),()=>{
+       item(silhouette,0,0,0,1,1,1,padColor)
+       for(const roll of [0,Math.PI/2])box(crossX,crossY,.3,.205,.65,.09,gray,0,0,roll)
+       item(small.disc,stickX,stickY,.229,.792,.792,.12,dark)
+       for(const [u,v,r,col] of controls)item(small.disc,X(u),Y(v),.312,r,r,.091,col)
+     })
    },scale,tilt)
  }
 }

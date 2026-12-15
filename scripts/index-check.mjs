@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict'
+
+// Test the public directory and links, including search with the same keys
+// that control movement, against either Vite or the production preview.
+export async function indexCheck(browser, base) {
+  const errors = []
+  for (const mobile of [false, true]) {
+    const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 760 }
+    const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile })
+    page.setDefaultTimeout(15000)
+    page.on('pageerror', (e) => {
+      errors.push(e.message)
+      console.error(e.message)
+    })
+    page.on('request', (r) => {
+      if (r.url().includes('/embed/')) errors.push('Unexpected embed ' + r.url())
+    })
+    const press = async (selector) => page.locator(selector)[mobile ? 'tap' : 'click']()
+    const snap = async (name) =>
+      page.screenshot({
+        path: '/tmp/sw-index-' + name + '-' + page.viewportSize().width + '.jpg',
+        quality: 94,
+      })
+    await page.goto(new URL('#games', base).href)
+    await page.locator('#load').waitFor({ state: 'hidden' })
+    const items = page.locator('button[data-game]:visible')
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('.catalogue-grid img')].every((i) => i.naturalWidth)
+    )
+    assert.equal(await items.count(), 64)
+    await snap('all')
+    for (const [system, n] of [
+      ['n64', 38],
+      ['sfc', 14],
+      ['gb', 12],
+      ['all', 64],
+    ]) {
+      await press('[data-system=' + system + ']')
+      assert.equal(await items.count(), n)
+    }
+    const input = page.locator('input[type=search]')
+    await input.pressSequentially('moth')
+    assert.equal(await items.count(), 1)
+    await input.fill('Earthbound')
+    assert.equal(await items.first().getAttribute('data-game'), 'mother-3')
+    await snap('earthbound')
+    await press('[data-guidebook]')
+    const guide = page.locator('#viewer .original img')
+    for (const leaf of [12, 13, 15, 16, 17, 18, 19]) {
+      if (leaf !== 12) await press('#viewer [data-next]')
+      await guide.evaluate((image) => image.decode())
+      assert.ok((await guide.getAttribute('src')).endsWith('swguide-' + leaf + '.jpg'))
+      if (leaf === 16) {
+        await snap('catalogue')
+        await press('#viewer [data-zoom]')
+        assert.ok(await guide.evaluate((image) => image.clientWidth >= image.naturalWidth))
+        await press('#viewer [data-zoom]')
+      }
+    }
+    await press('#viewer [data-dismiss]')
+    assert.equal(await input.inputValue(), 'Earthbound')
+    assert.equal(await items.count(), 1)
+    await input.press('Enter')
+    await page.waitForFunction(() => document.querySelector('#action span').textContent === 'Mother 3')
+    await snap('mother')
+    await press('#map')
+    await snap('map')
+    await press('#browse-games')
+    await input.fill('Ocarina')
+    await press('[data-game=zelda-64]')
+    await page.waitForFunction(() => document.querySelector('#action span').textContent === 'Zelda 64')
+    await press('#map')
+    await press('#browse-games')
+    await input.fill('Not a game')
+    assert.equal(await items.count(), 0)
+    await input.fill('')
+    for (const size of mobile
+      ? [{ width: 320, height: 568 }, { width: 568, height: 320 }, { width: 844, height: 390 }, viewport]
+      : [{ width: 868, height: 665 }, viewport]) {
+      await page.setViewportSize(size)
+      await page.waitForTimeout(200)
+      await snap('all')
+      const first = await items.first().boundingBox()
+      assert.ok(first.y + first.height <= size.height, 'First game is clipped at ' + size.width)
+      assert.ok(
+        await page.evaluate(
+          () => document.querySelector('#dialog').scrollWidth <= document.querySelector('#dialog').clientWidth
+        ),
+        'Index overflows at ' + size.width
+      )
+    }
+    await press('[data-system=sfc]')
+    await press('[data-game=momotaro-dentetsu-happy]')
+    await page.waitForFunction(
+      () => document.querySelector('#action span').textContent === 'Momotaro Dentetsu HAPPY'
+    )
+    for (const [slug, expected] of [
+      ['rev-limit', 'Rev Limit'],
+      ['turok', 'Turok'],
+      ['pocket-puyo-puyo-tsu', 'Pocket Puyo Puyo Tsū'],
+      ['game-boy-gallery', 'Game Boy Gallery'],
+      ['shining-scorpion', 'Shining Scorpion'],
+    ]) {
+      await page.evaluate((slug) => {
+        location.hash = 'game/' + slug
+      }, slug)
+      await page.waitForFunction(
+        (expected) => document.querySelector('#action span').textContent === expected,
+        expected
+      )
+    }
+    console.log(mobile ? 'Mobile' : 'Desktop', '64 game entries, three filters, aliases and direct links OK')
+    await page.close()
+  }
+  assert.deepEqual(errors, [])
+}

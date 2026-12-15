@@ -1,5 +1,48 @@
 import {demoPath} from './crt.js'
 import {chapters} from './archive.js'
+import {sequenceFor} from './paper.js'
+import {pathFor} from './displays.js'
+import {posterCredit} from './evidence.js'
+import reels from './reels.json' with {type:'json'}
+
+// A second, explicitly selected program for a cabinet. Replace the iframe
+// completely before starting a clip or a slide. No overlay on the host.
+export function cabinetCut(container,screen,describe,credit){
+ const {chapter,id}=screen
+ const reel=reels[chapter]
+ if(reel){
+   const video=document.createElement('video')
+   video.controls=true
+   video.playsInline=true
+   video.loop=true
+   video.dataset.playback='excerpt'
+   video.title=reel.title
+   video.poster=pathFor(id)
+   video.src=demoPath(chapter)
+   container.replaceChildren(video)
+   credit(reel.url+'?start='+Math.floor(reel.excerpt[0]))
+   describe(reel.title+' · '+(reel.label||'Later gameplay recording'))
+   video.play().catch(()=>{})
+   return ()=>{video.pause();video.removeAttribute('src');video.load()}
+ }
+ const ids=sequenceFor(id)
+ let index=ids.indexOf(id)
+ const next=document.createElement('button')
+ next.className='print-step'
+ next.ariaLabel='Next period screenshot'
+ const img=document.createElement('img')
+ next.append(img)
+ container.replaceChildren(next)
+ function show(){
+   const frame=ids[index]
+   img.src=pathFor(frame)
+   img.alt='Period screenshot '+(index+1)+' of '+ids.length
+   credit(posterCredit(frame).url)
+   describe('Period screenshots · '+(index+1)+' / '+ids.length+' · Tap picture to advance')
+ }
+ next.onclick=()=>{index=(index+1)%ids.length;show()}
+ show()
+}
 
 // Keep source-hosted controls intact. A short on-site excerpt remains
 // available if the host times out, refuses a range request, or goes offline.

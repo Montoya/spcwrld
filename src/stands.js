@@ -33,7 +33,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
   const lip=w*.38
   box(0,-.329,lip,w*1.23,.066,.255,'#d2d4dd')
   if(platform!=='video'){
-   const wire=[[.052,-.328,lip-.062],[.114,-.271,lip-.10],[.084,-.238,lip-.148],[.034,-.197,lip-.144],[0,-.221,lip-.074]]
+   const wire=[[.052,-.328,lip-.062],[.114,-.271,lip-.10],[.084,-.238,lip-.148],[.034,-.197,lip-.144],platform==='gb'?[0,-.222,lip-.048]:[0,-.221,lip-.074]]
    for(let i=1;i<wire.length;i++)rod(wire[i-1],wire[i],.009,'#1a1c26')
    if(platform==='gb')kit.sfcPad(0,-.248,lip+.02)
    else{
@@ -58,6 +58,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  // and a large TV at one side. Edge 40 p. 7 shows the raked monitors.
  const dark='#182d23'
  box(0,2.024,-3.66,p.w,4.05,2.09,dark)
+ b.wall(-3.66,p.w,4.04)
  box(0,1.946,-2.565,p.w-.09,3.892,.22,'#223d2b')
  box(0,3.875,-2.369,p.w-.3,.314,.46,'#292c23')
  for(const s of [-1,1]){
@@ -109,6 +110,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  function seta(p){
  const silver='#b7b8bf',purple='#373c91'
  box(0,2.084,-3.683,p.w,4.17,2.047,silver)
+ b.wall(-3.683,p.w,4.16)
  box(0,3.465,-2.232,p.w,.328,1.13,purple)
  box(0,3.983,-2.205,p.w,.778,1.45,white)
  panel(0,4.007,-1.464,1.702,.735,printed('seta',2.316))
@@ -144,9 +146,70 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  block(0,-.312,3.934,.893)
  shadow(0,-1,p.w*1.6,5.1)
  }
+ function compile(p){
+   // Compile Club 63, p. 10. The photograph stops after the second bank
+   // on the right. The pair at left and the colors are interpretive.
+   const whiteCase='#eeece7',green='#157058',navy='#16273e',metal='#a1a7b6'
+   const stations=publisherDisplays[p.id]
+   const width=p.w
+   box(0,1.949,-3.557,width,3.898,2.197,whiteCase)
+   b.wall(-3.557,width,3.897)
+   box(0,4.118,-2.998,width+.034,.44,3.33,green)
+   box(0,3.527,-2.006,width+.025,.822,.915,whiteCase)
+   for(const side of [-1,1]){
+     const edge=side*(width/2-.44)
+     box(edge,1.551,-1.997,.886,3.103,1.012,green)
+     panel(edge,2.552,-1.482,.771,.767,sign('16',green,white,1))
+     panel(edge,3.526,-1.527,.765,.515,sign('GB',green,white,1.49,true))
+     panel(edge+side*.46,2.419,-3.045,1.727,.752,printed('compile',2.31),side*half)
+   }
+   // A low awards platform and freestanding backdrop. Its size follows
+   // the width of the winners in the photo. The visible sign reads 表彰式.
+   box(0,.107,-1.482,6.569,.21,3.01,navy)
+   box(0,.22,-1.45,6.536,.025,2.99,'#3e5279')
+   box(0,.069,.226,4.483,.135,.421,'#575c6c')
+   box(0,1.753,-2.216,6.386,3.04,.451,'#262b37')
+   box(0,1.017,-1.953,6.236,1.52,.098,whiteCase)
+   panel(0,2.388,-1.971,3.854,.938,sign('表 彰 式','#262b37',white,4.1))
+   panel(0,1.088,-1.895,2.529,.957,printed('puyo',2.642,'#7aaf84'))
+   panel(0,3.525,-1.536,3.34,.771,printed('compile',4.33))
+   panel(0,2.714,-4.668,3.85,1.67,printed('compile',2.31),Math.PI)
+   for(const side of [-1,1]){
+     box(side*3.146,1.662,-1.965,.061,2.785,.087,metal)
+     for(let j=0;j<3;j++){
+       const x=side*(1.178+2.316*j)
+       pole(x,3.09,-1.686,.207,.093,metal)
+       pole(x,3.039,-1.686,.18,.026,'!#fffbe8')
+       halo(x,3.026,-1.682,.836)
+     }
+   }
+   for(let i=0;i<4;i++){
+     const a=[-6.002,-4.252,4.252,6.002][i]
+     const [upper]=stations[i*2],[lower]=stations[i*2+1]
+     local(a,0,-2.206,0,()=>{
+       box(0,1.54,.013,1.736,3.08,.527,whiteCase)
+       box(0,2.193,.298,1.247,.899,.069,navy)
+       surface(0,2.193,.341,1.092,upper)
+       for(const s of [-1,1]){
+         box(.644*s,2.195,.305,.044,.918,.067,metal)
+         for(let j=0;j<9;j++)box(.576*s,2.36-j*.043,.337,.037,.014,.006,'#777c83')
+       }
+       panel(0,2.872,.288,1.223,.242,sign('ゲームボーイ',navy,white,5.06))
+       box(0,1.511,.31,1.069,.371,.059,metal)
+       panel(0,1.505,.351,.953,.356,printed('puyo',2.68,'#7aaf84'))
+       counter(0,1.027,.968,lower,.925,'gb')
+       stop(0,1.503,{...p,still:lower,partner:upper,platform:'gb',displayTitle:p.title,...stream(lower)},4.7)
+     })
+   }
+   exhibit(p,4,0,.36,5)
+   block(0,-2.488,width,4.425)
+   block(0,-.097,6.58,1.064)
+   shadow(0,-.88,width*1.44,5.65)
+ }
  function konami(p){
  const col='#d9dbe0'
  box(0,1.873,-3.24,p.w,3.74,2.861,col)
+ b.wall(-3.24,p.w,3.74)
  box(0,3.333,-1.789,p.w,.972,.89,'!#f7f5ed')
  panel(0,3.343,-1.331,4.077,.852,printed('konami-word',4.785,'#f7f5ed'))
  for(const s of [-1,1]){
@@ -173,5 +236,5 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  block(0,-2.482,p.w,4.512)
  shadow(0,-1,p.w*1.5,4.7)
  }
- return {acclaim,konami,seta,counter,stool}
+ return {acclaim,compile,konami,seta,counter,stool}
 }

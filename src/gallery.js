@@ -1,3 +1,4 @@
+import {youtubePlayer} from './recordings.js'
 import {evidenceFor,imageURL} from './evidence.js'
 
 // The note and the full-page viewer share a page number. Reading never
@@ -7,10 +8,9 @@ export function gallery(host,subject){
  if(!pages.length||!host)return
  const viewer=document.querySelector('#viewer')
  let index=0
- const small=document.createElement('section')
- small.className='archive'
- small.setAttribute('aria-label','Historical sources')
- host.replaceChildren(small)
+ // The game index opens the original guide directly. Leave its search
+ // results intact while the full-size viewer is open.
+ const small=host.matches('button')?null:document.createElement('section')
  const step=direction=>{
    index=(index+pages.length+direction)%pages.length
    update()
@@ -23,8 +23,6 @@ export function gallery(host,subject){
    e.stopPropagation()
    e.preventDefault()
  }
- host.closest('dialog').onkeydown=keys
- viewer.onkeydown=keys
  function zoom(on,event){
    const surface=viewer.querySelector('.original')
    if(!surface||surface.hidden)return
@@ -38,12 +36,21 @@ export function gallery(host,subject){
    control.setAttribute('aria-pressed',String(on))
    if(on){
      const scale=Math.min(surface.clientWidth/img.naturalWidth,surface.clientHeight/img.naturalHeight)
-     const width=Math.max(2*scale*img.naturalWidth,Math.min(img.naturalWidth,1.5*surface.clientWidth))
+     // Allow the small print on a two-page spread to reach native size
+     // on phones. Short archival stills still get a 2× enlargement.
+     const width=Math.max(2*scale*img.naturalWidth,img.naturalWidth)
      img.style.setProperty('--zoom-width',Math.ceil(width)+'px')
      const x=surface.scrollWidth*p[0]-surface.clientWidth*.5
      const y=surface.scrollHeight*p[1]-surface.clientHeight*.5
      surface.scrollTo(x,y)
    }else surface.scrollTo(0,0)
+ }
+ function open(){
+    viewer.onkeydown=keys
+    attach(viewer,true)
+    viewer.showModal()
+    update()
+    viewer.querySelector('[data-dismiss]').focus({preventScroll:true})
  }
  function attach(root,expanded){
    const many=pages.length>1
@@ -61,7 +68,7 @@ export function gallery(host,subject){
      <img draggable="false" alt="">
      ${expanded?'':'<span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span>'}
     </${expanded?'div':'button'}>
-    ${expanded?'<video controls playsinline hidden preload="none"></video>':''}
+    ${expanded?'<video controls playsinline hidden preload="none"></video><div class="host-film" hidden></div>':''}
     <div class="credit" aria-live="polite">
       <a target="_blank" rel="noopener"></a><small></small><p></p>
     </div>`
@@ -95,14 +102,14 @@ export function gallery(host,subject){
        if(img.naturalWidth)zoom(!magnified(),e)
        return
      }
-     attach(viewer,true)
-     viewer.showModal()
-     update()
-     viewer.querySelector('[data-dismiss]').focus({preventScroll:true})
+     open()
    }
    if(expanded){
      const movie=root.querySelector('video')
-     root.onclose=()=>movie.pause()
+     root.onclose=()=>{
+       movie.pause()
+       root.querySelector('.host-film').replaceChildren()
+     }
      root.querySelector('[data-dismiss]').onclick=()=>viewer.close()
      root.querySelector('[data-zoom]').onclick=()=>zoom(!magnified())
      root.onclick=e=>{if(e.target===root)viewer.close()}
@@ -119,31 +126,38 @@ export function gallery(host,subject){
  function update(){
    const item=pages[index]
    if(viewer.open)zoom(false)
-   for(const root of viewer.open?[small,viewer]:[small]){
+   for(const root of [small,viewer.open&&viewer].filter(Boolean)){
      root.querySelector('[data-count]').textContent=(index+1)+' / '+pages.length
      const img=root.querySelector('img')
      img.alt=item.caption
      const url=imageURL(item)
      const surface=root.querySelector('.original')
      if(root===small){
-       surface.setAttribute('aria-label',item.video?'Play archival clip':'Enlarge source')
-       if(item.video)surface.dataset.movie='▶  Play clip · '+item.duration+' s'
+       const label=item.youtube?'Play '+item.ref:item.video?'Play archival clip':'Enlarge source'
+       surface.setAttribute('aria-label',label)
+       surface.classList.toggle('comparison',!!item.youtube)
+       if(item.youtube)surface.dataset.movie='▶  '+item.ref+' · YouTube'
+       else if(item.video)surface.dataset.movie='▶  Play clip · '+item.duration+' s'
        else delete surface.dataset.movie
      }else{
        const movie=root.querySelector('video')
-       surface.hidden=!!item.video
+       const external=root.querySelector('.host-film')
+       const motion=!!(item.video||item.youtube)
+       surface.hidden=motion
        movie.hidden=!item.video
-       root.querySelector('[data-zoom]').hidden=!!item.video
+       external.hidden=!item.youtube
+       external.replaceChildren()
+       if(item.youtube){
+         external.append(youtubePlayer(item.youtube,item.ref+' · '+item.name))
+       }
+       root.querySelector('[data-zoom]').hidden=motion
+       root.querySelector('[data-dismiss]').setAttribute('aria-label',motion?'Close video viewer':'Close image viewer')
        if(item.video){
          movie.poster=url
          movie.title=item.caption
          movie.src=(import.meta.env.BASE_URL||'./')+(item.demo?'demos/':'references/')+item.video
          movie.play().catch(()=>{})
-         root.querySelector('[data-dismiss]').setAttribute('aria-label','Close video viewer')
-       }else{
-         movie.pause()
-         root.querySelector('[data-dismiss]').setAttribute('aria-label','Close image viewer')
-       }
+       }else movie.pause()
      }
      if(img.getAttribute('src')!==url){
        img.classList.add('loading')
@@ -157,6 +171,25 @@ export function gallery(host,subject){
      root.querySelector('.credit p').textContent=item.caption
    }
  }
+ if(!small){
+    host.onclick=open
+    return
+ }
+ host.closest('dialog').onkeydown=keys
+ small.className='archive'
+ small.setAttribute('aria-label','Historical sources')
+ host.replaceChildren(small)
  attach(small,false)
  update()
+ const comparison=pages.findIndex(p=>p.youtube)
+ if(comparison>=0){
+    const page=pages[comparison]
+    const watch=document.createElement('button')
+    watch.className='btn compare-film'
+    watch.type='button'
+    watch.textContent=page.ref==='Gameplay comparison'?'▶  Compare gameplay':('▶  '+page.ref)
+    watch.setAttribute('aria-label',watch.textContent.slice(3)+' on YouTube')
+    watch.addEventListener('click',()=>{index=comparison;open()})
+    small.append(watch)
+ }
 }

@@ -41,6 +41,7 @@ export function televisionBank(camera,screens,touch,audio){
    const nearby=[]
    camera.getWorldDirection(forward)
    if(!paused&&enabled)for(const t of playable){
+     if(t.visible===false)continue
      relative.subVectors(camera.position,t.p)
      t.dist=relative.length()
      if(t.dist>(t.chapter==='stage'?25:9.5)||relative.dot(t.n)<.1)continue

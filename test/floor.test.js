@@ -2,14 +2,16 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {clear,nearest,places,start} from '../src/navigation.js'
 import {booths,sources} from '../src/archive.js'
-import {createWorld} from '../src/world.js'
+import {readFileSync} from 'node:fs'
+import * as T from 'three'
+import {behindWall,builder} from '../src/model.js'
+import {loadFloor} from '../scripts/floor-model.mjs'
+import {gameList,guidePages} from '../scripts/catalogue.mjs'
+import {lineup,matches} from '../src/lineup.js'
 
-// Build the real collision geometry and tour stops without a browser GPU.
-const ctx=new Proxy({}, {get:(target,key)=>target[key]||(()=>ctx)})
-ctx.getImageData=()=>({data:[]})
-globalThis.document={createElement:()=>({getContext:()=>ctx})}
-const {targets,obstacles,screens}=createWorld()
-delete globalThis.document
+const floor=loadFloor()
+const {targets,obstacles,screens}=floor
+const directory=lineup(floor)
 
 test('the foldout has 27 numbered publishers with sources',()=>{
  assert.equal(new Set(booths.map(b=>b.id)).size,27)
@@ -25,7 +27,7 @@ test('all jump points clear the scenery and face the intended exhibit',()=>{
  if(!clear(x,z,obstacles))failures.push(name+' inside object')
  const target=nearest(targets,{x,z},yaw)
  if(i>=6&&i<33&&target?.id!==i-5)failures.push(name+' facing '+target?.name)
- if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc','sfc'][i-33])failures.push(name+' wrong demo')
+ if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc'][i-33])failures.push(name+' wrong demo')
  if([1,2,5].includes(i)&&target?.key!==({1:'dd',2:'stage',5:'reel'})[i])failures.push(name+' not in range')
  }
  assert.deepEqual(failures,[])
@@ -49,4 +51,96 @@ test('walls and seats stop the visitor',()=>{
  for(const [x,z] of [[56,0],[0,-45],[0,44],[-56,0],[-32.35,26],[14,21]]){
  assert.equal(clear(x,z,obstacles),false)
  }
+})
+
+test('one index entry per title across the hall, with both print and search aliases',()=>{
+ assert.equal(directory.length,64)
+ assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[38,14,12])
+ assert.equal(directory.filter(t=>t.video).length,18)
+ assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['64 Ōzumō','Mahjong 64','Pro Mahjong Kiwame 64'])
+ assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
+ assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
+ for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion']]){
+   assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
+ }
+ assert.equal(screens.length,221)
+ assert.equal(screens.filter(s=>s.chapter).length,182)
+ assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
+})
+
+test('published game list distinguishes 58 catalogue entries from six extra previews',()=>{
+ const listed=directory.filter(game=>guidePages.has(game.slug))
+ assert.equal(guidePages.size,58)
+ assert.deepEqual(['n64','sfc','gb'].map(key=>listed.filter(g=>g.system===key).length),[32,14,12])
+ const extra=directory.filter(game=>!guidePages.has(game.slug))
+ assert.ok(extra.every(game=>game.video))
+ assert.deepEqual(extra.map(game=>game.slug),['goldeneye-007','kirbys-air-ride','mother-3','shadows-of-the-empire','yoshis-island-64','zelda-64'])
+})
+
+test('each game link faces a visible, reachable screen on desktop and portrait phones',()=>{
+ for(const aspect of [16/9,390/844]){
+   const cam=new T.PerspectiveCamera(aspect>1?65:90,aspect,.045,158)
+   for(const {pose:[x,z,yaw,pitch],name,still} of directory){
+     assert.ok(clear(x,z,obstacles),name)
+     const info=nearest(targets,{x,z},yaw)
+     assert.equal(info?.displayTitle||info?.title,name)
+     assert.equal(info.still,still)
+     cam.position.set(x,1.67,z)
+     cam.rotation.set(pitch,yaw,0,'YXZ')
+     cam.updateMatrixWorld()
+     floor.updateBatches(cam)
+     const screen=screens.find(s=>s.id===still)
+     assert.ok(screen.visible,name)
+     const center=screen.p.clone().project(cam)
+     assert.ok(Math.abs(center.x)<1&&Math.abs(center.y)<1&&center.z<1,name)
+   }
+ }
+})
+
+test('partial cover, gaps, tall displays and both sides of a wall remain safe',()=>{
+ const walls=[{left:-2,right:2,bottom:0,top:3,z:0}]
+ const eye=new T.Vector3(0,1.6,2)
+ const hidden=(x,y,z,w=1,h=1,d=1)=>behindWall(new T.Box3().setFromCenterAndSize(new T.Vector3(x,y,z),new T.Vector3(w,h,d)),eye,walls)
+ assert.ok(hidden(0,1,-2))
+ assert.ok(!hidden(0,1,.15))
+ assert.ok(!hidden(0,1,1))
+ assert.ok(!hidden(0,3.9,-1,1,2))
+ assert.ok(!hidden(-3.7,1,-2))
+ assert.ok(!hidden(3.7,1,-2))
+ eye.z=-2
+ assert.ok(hidden(0,1,2))
+ assert.ok(!hidden(0,1,-4))
+ eye.z=0
+ assert.ok(!hidden(0,1,-4))
+})
+
+test('near and distant hardware swap together even across material batches',()=>{
+ const scene=new T.Scene(),b=builder(scene)
+ const camera=new T.PerspectiveCamera(60,1,.045,100)
+ for(const z of [0,-5])b.local(0,0,z,0,()=>{
+   b.lod(12,()=>{
+     b.box(0,0,0,1,1,1,'#fff')
+     b.pole(0,.5,0,.1,.2,'#000')
+   },()=>b.box(0,0,0,1,1,1,'!#fff'))
+ })
+ const update=b.bake()
+ for(const [z,near] of [[3,2],[7,1],[12,0],[11,1],[6,2]]){
+   camera.position.z=z
+   camera.updateMatrixWorld()
+   update(camera)
+   const count=predicate=>scene.children.filter(m=>m.visible&&predicate(m)).reduce((n,m)=>n+m.count,0)
+   assert.equal(count(m=>m.geometry.type==='CylinderGeometry'),near)
+   assert.equal(count(m=>m.material.isMeshBasicMaterial),2-near)
+   assert.equal(count(m=>m.geometry.type==='BoxGeometry'),2)
+ }
+})
+
+test('the map and the scene keep hardware stops intact',()=>{
+ const booths=screens.filter(s=>s.handheld)
+ assert.equal(booths.length,6)
+ for(const screen of booths){
+   assert.ok(screen.handheld.distanceTo(screen.p)>.5)
+   assert.ok(screen.p.y>screen.handheld.y)
+ }
+ assert.ok(floor.scene.children.some(x=>x.geometry?.name==='Suspended controller shell'&&x.geometry.index.count/3>50000))
 })

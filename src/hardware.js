@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {printed,wordmark} from './graphics.js'
+import {classicHardware} from './classic.js'
 import {controller} from './controller.js'
 import {sign,white,ink,red,yellow,blue,green} from './art.js'
 
@@ -33,7 +34,9 @@ export function hardware(b){
  }
  round(s*.104,.07,-.007,.037,.012,.151,shell)
  round(s*.102,.077,.045,.021,.007,.028,s===1?'#505365':black)
- for(let i=0;i<10;i++)box(s*.129,.034,-.048+i*.01,.003,.015,.004,'#11121a')
+ b.detail(9,()=>{
+   for(let i=0;i<10;i++)box(s*.129,.034,-.048+i*.01,.003,.015,.004,'#11121a')
+ })
  }
  ball(0,.061,-.004,.24,.046,.179,shell)
  round(0,.079,-.036,.136,.012,.042,black)
@@ -42,11 +45,15 @@ export function hardware(b){
  panel(0,.1,-.026,.082,.022,wordmark(3.73))
  }
  round(0,.082,.038,.075,.007,.046,'#484955')
- for(let i=0;i<7;i++)box(0,.086,.027+i*.0035,.06,.001,.0015,black)
+ b.detail(9,()=>{
+   for(let i=0;i<7;i++)box(0,.086,.027+i*.0035,.06,.001,.0015,black)
+ })
  for(const a of [-.101,-.051,.051,.101]){
  pole(a,.037,.099,.028,.012,'#b0b2b8',half)
  pole(a,.037,.106,.022,.004,'#272730',half)
- for(let n=-1;n<=1;n++)pole(a+n*.005,.037,.108,.0025,.001,'#adaeaa',half)
+ b.detail(9,()=>{
+   for(let n=-1;n<=1;n++)pole(a+n*.005,.037,.108,.0025,.001,'#adaeaa',half)
+ })
  }
  round(0,.044,.094,.036,.032,.005,black)
  panel(0,.044,.097,.031,.027,printed('n64',1.148))
@@ -185,35 +192,6 @@ export function hardware(b){
  shadow(0,0,2.32,1.71)
  })
  }
- function sfc(){
- round(0,1.048,1.428,.367,.101,.29,'#b4b6bd')
- round(0,1.099,1.416,.274,.042,.221,'#898f98')
- round(0,1.139,1.38,.184,.072,.03,'#bebdc2')
- for(const a of [-1,1])box(.1*a,1.118,1.469,.052,.027,.041,'#656674')
- cover(0,1.005,1.43,.433,.2,.34)
- sfcPad(0,1.062,1.782)
- }
- function sfcPad(x,y,z){
- local(x,y,z,0,()=>{
- round(0,0,0,.235,.113,.04,'#dadbe1')
- for(const a of [-1,1])pole(.09*a,0,0,.14,.043,'#c7cad1',half)
- for(const a of [0,half])box(-.09,0,.025,.083,.026,.017,black,0,0,a)
- for(let i=0;i<4;i++)pole(.09+.032*Math.cos(i*half),.028*Math.sin(i*half),.026,.025,.021,[red,blue,green,yellow][i],half)
- for(const a of [-1,1])round(.018*a,-.012,.024,.023,.008,.006,'#414753',0,0,.5)
- },1,-1.22)
- }
- function gb(x,y,z,i){
- round(x,1.023,z,.155,.04,.193,'#515560')
- round(x,1.071,z-.048,.074,.099,.053,'#444a53')
- local(x,y,z,0,()=>{
- const col=['#b2b7bf',red,blue,yellow,black][i%5]
- round(0,0,0,.138,.231,.035,col)
- round(0,.044,.017,.125,.106,.012,black)
- box(-.037,-.042,.022,.044,.014,.012,black)
- box(-.037,-.042,.023,.014,.044,.012,black)
- for(const s of [-1,1])pole(.037+.015*s,-.04-.007*s,.022,.02,.014,'#373240',half)
- for(const a of [-1,1])box(.013*a,-.084,.02,.018,.006,.007,black,0,0,.3)
- },1,-.61)
- }
+ const {sfc,sfcPad,gb}=classicHardware(b,cover)
  return {pad,upright,driveStand,driveRack,rumbleCase,display,sfc,sfcPad,gb,cover,console64}
 }

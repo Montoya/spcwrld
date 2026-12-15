@@ -128,6 +128,10 @@ async function liveChecks(browser,base){
    assert.ok(versions.length&&versions.every(v=>v>0),'Uninitialized texture for '+key)
    await page.screenshot({path:'/tmp/sw-test-'+key+'.jpg',quality:89})
    await page.keyboard.press('e')
+   if(key==='puyo'){
+     assert.match(await page.locator('#dialog .credit').innerText(),/Compile Club/)
+     await page.locator('#dialog [data-next]').click()
+   }
    await page.locator('#dialog .original[data-movie]').waitFor()
    await page.locator('#dialog .original').click()
    await page.waitForFunction(k=>{

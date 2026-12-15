@@ -88,7 +88,7 @@ export function createWorld(){
  box(0,13.88,z,112,.25,.18,steel)
  if(z%12===0)truss(0,12.1,z,112,0,.09)
  }
- for(let x=-45;x<=45;x+=15)for(const z of [-35,-7,4,19,37]){
+ for(let x=-45;x<=45;x+=15)for(const z of [-35,-7,4,19,39.8]){
  if((x===15||x===-45)&&z>10)continue
  local(x,0,z,half,()=>{
  for(const s of [0,pi])panel(0,7.95,0,2.3,4.32,banner('vertical'),s)
@@ -126,8 +126,9 @@ export function createWorld(){
  shadow(0,1.66,1.41,1.18)
  shadow(0,1.54,.71,.53,1.006)
  if(platform==='gb'){
- kit.gb(0,1.124,1.54,index)
- panel(0,1.177,1.54,.091,.073,still(id),0,-.61)
+ const screen=screens.find(s=>s.id===id)
+ screen.handheld=point(0,1.124,1.54)
+ kit.gb(0,1.124,1.54,index,screen.material)
  }else if(platform==='sfc')kit.sfc()
  else kit.display(0,1.01,1.461,label==='Star Fox 64'||label==='Blast Corps')
  if(card&&platform==='n64'){
@@ -252,15 +253,17 @@ export function createWorld(){
  if(id===1)return stands.seta(p)
  if(id===2)return stands.konami(p)
  if(id===9)return stands.acclaim(p)
+ if(id===16)return stands.compile(p)
  const col=id===4?'#24285b':id===25?'#6c6153':['#12479b','#e22839','#117e80','#4a469b','#da5021','#216dba'][id%6]
- const big=[4,12,16,25].includes(id)
+ const big=[4,12,25].includes(id)
  const h=id===4?6.47:id===25?5.01:big?4.55:3.74
  // Butt the rear wall, fascia and top trim together. Their outer side
  // faces used to share the same plane over part of their area.
  const seam=-2.78,back=-4.66,frontFace=-1.65,roof=h+.05
  box(0,roof/2,(back+seam)/2,w,roof,seam-back,col)
+ b.wall((back+seam)/2,w,roof)
  // Give booths a rear fascia and lighting so they read from either cross aisle.
- panel(0,h-.62,-4.724,w-.38,.9,sign(name.toUpperCase(),col,white,Math.min(10,w),true),pi)
+ panel(0,h-.62,-4.724,w-.38,.9,header(id,name,col,(w-.38)/.9,true),pi)
  for(const k of [-1,1]){
  box(k*(w/2-.1),h/2,-4.68,.12,h,.06,steel)
  }
@@ -299,7 +302,7 @@ export function createWorld(){
     panel(a,.821,-1.653,1.11,.16,sign('ビデオ放映中',white,ink,6.94))
  }
  }
- if(platform!=='video')local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,i))
+ if(platform!=='video')local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,id+i))
  stop(a,-.38,info,id<=4?4.86:3.94)
  }
  for(const a of [-1,1]){
@@ -406,6 +409,6 @@ export function createWorld(){
  gl_Position=projectionMatrix*mvPosition;`)
  }
  for(const [p,size] of bulbs)panel(p.x,p.y,p.z,size,size,glow)
- b.bake()
- return {scene,cube,drawCube,screens,obstacles:b.obstacles,targets:b.targets}
+ const updateBatches=b.bake(screens)
+ return {scene,updateBatches,cube,drawCube,screens,obstacles:b.obstacles,targets:b.targets}
 }

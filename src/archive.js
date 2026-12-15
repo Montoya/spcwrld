@@ -3,6 +3,7 @@ const root='https://web.archive.org/web/19961222150158/http://www.nintendo.com/n
 export const tvURL='https://archive.org/details/game-catalogue-2-1996-12-11'
 export const guide='https://archive.org/details/nintendo-64-96-images'
 export const sources={
+  shopMirror:['Super Famicom Major Software Collection · Galka, Niconico','https://www.nicovideo.jp/watch/sm23141734'],
   logo:['Space World ’96 · vector lettering by ZZT32','https://commons.wikimedia.org/wiki/File:SpaceWorld96.svg'],
   next:['Next Generation · US, February 1997, pp. 18–20','https://archive.org/details/nextgen-issue-26/page/n19/mode/2up'],
   interview:['Shigeru Miyamoto · Next Generation, p. 10','https://archive.org/details/nextgen-issue-26/page/n11/mode/1up'],
@@ -11,7 +12,12 @@ export const sources={
   lincoln:['N64.com · Howard Lincoln on the 64DD','https://www.ign.com/articles/1996/12/07/n64com-interviews-howard-lincoln'],
   disk:['Super Mario 64 · later recording of the disk version','https://www.youtube.com/watch?v=5rd6_5HoJd8'],
   dream:['Tim Stamper · a possible Project Dream teaser','https://www.nintendolife.com/news/2023/04/random-rare-co-founder-tim-stamper-teases-dream-64-development-cartridge'],
+  creator:['Time Extension · the developers of Creator recall the 1995 demo','https://www.timeextension.com/features/the-making-of-mario-artist-paint-studio-the-japan-exclusive-mario-paint-successor'],
+  symbolic:['Official guide · Super Famicom and Game Boy, pp. 22–23',guide+'/page/n12/mode/1up'],
+  scorpion:['Famimaga 64 · Shining Scorpion exhibition preview','https://archive.org/details/famimaga-64-issue-11-november-29th-1996/page/n81/mode/1up'],
   compile:['Compile Club · awards photograph, p. 10','https://archive.org/details/compile-club-1997-02-vol-63-game-magazine-scan-jp/page/n11/mode/1up'],
+  boyAds:['Game Boy commercials · 1995–97 collection','https://www.youtube.com/watch?v=CvNQwOPzJrU'],
+  motherTV:['Game Catalogue II · off-screen Mother 3 on 11 December','https://www.youtube.com/watch?v=NKBhnImy4Jw'],
   prototype:['Rev Limit · prototype recorded by コアラ’s GAME SHOW','https://www.youtube.com/watch?v=Gjet-4S0gAI'],
   m96:['MOTHER Forever · N64 1996 promotional film',reels.mother.url],
   z96:['Zelda 64 · Hard4Games transfer, November 1996',reels.zelda.url],
@@ -48,6 +54,7 @@ export const photoLink=id=>root+id+'.jpg'
 export const panelFilm=4, floorFilm=5, tvFilm=6, shopFilm=7
 // Chapter markers supplied by the archivist of this in-store cassette.
 export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337}
+export const shopEnds={'13-dkk':137,'13-quest':237,'13-train':336}
 export const shopURL='https://www.youtube.com/watch?v=NIsdzP9VHsA'
 export const films=[
   {name:'New Software ’96–’97',type:'Internet Archive',duration:'14:19',url:'https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996',stream:'https://archive.org/download/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996/Nintendo%2064%20%2796%20~%20%2797%20Shinsaku%20Software%20Intro%20Video%20%5BVHS%20%201996%5D.ia.mp4',desc:'A preserved Japanese VHS preview. The archivist suggests it was made for the press after the show.'},
@@ -93,7 +100,7 @@ const exhibitors=[
  ['Enix',1342,1426,345,-1,'Wonder Project J2','Owsen described an unusual way to play. You influenced the central character’s decisions instead of steering her directly.','city'],
  ['Athena',1433,1492,345,-1,'Pro Mahjong Kiwame 64','Famimaga 64 listed a video preview of Athena’s mahjong game. Club Nintendo México’s reporters could not locate it in the hall. This station follows the advance listing.','board'],
  ['Video System',1499,1576,345,-1,'3D Shooting','The guide used a provisional title. Owsen called the project Sonicwings Assault in his report and described it as a video-only preview.','sky'],
- ['ASCII',1406,1494,306,1,'Mini 4WD Shining Scorpion','ASCII’s Super Famicom miniature racers also appear in the Symbolic Zone listing. Its AV selector is pictured in the peripheral guide.','road'],
+ ['ASCII',1406,1494,306,1,'Mini 4WD Shining Scorpion','ASCII listed two miniature racing games. Shining Scorpion was for Super Famicom and also appeared in the Symbolic Zone. The Game Boy title on the same page was a separate project.','road'],
  ['Kemco',1294,1399,306,1,'Blade & Barrel','Owsen reports that visitors could play on the first day. On the following two days the game appeared only on video. Look for the split-screen view on the CRT.','sky'],
  ['J-Wing',1070,1143,306,1,'Mini 4 Boy','A full-page guidebook advertisement promoted this Game Boy racing game with exploded diagrams of miniature cars.','gb'],
  ['Culture Brain',991,1063,306,1,'Nintama Rantarō 3','The guide paired Super Famicom releases with two portable games from this publisher. Look near the top left of the publisher grid.','city']
@@ -110,12 +117,12 @@ export const games={
  soccer:['Perfect Striker','実況Jリーグ','field','Konami’s soccer players drew on motion capture. The team had to deliver animation and commentary quickly enough to keep up with the match.',['games','panel']],
  wonder:['Wonder Project J2','ワンダープロジェクトJ2','city','The guide put this Enix adventure in the same zone as three sports games. Its indirect controls made a distinctive contrast with the racing and flight stations.',['games','report']],
  golf:['St Andrews','栄光のセントアンドリュース','field','SETA brought the Scottish links to this hall. A separate publisher stand near the north gate showed how far the company hoped to extend cartridge technology.',['games','panel']],
- bass:['Bass Fishing No. 1','糸井重里のバス釣りNo.1','sfc','The show guide listed this fishing simulation among eight Super Famicom titles. The overhead map, lure, hooked fish and catch record come from the official guide, Famimaga 64 and Club Nintendo México. The TV report below shows the display as the camera crew saw it.',['guide','fam','club','tv']],
- sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['games']],
- gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['games']],
+ bass:['Bass Fishing No. 1','糸井重里のバス釣りNo.1','sfc','The show guide listed this fishing simulation among eight Super Famicom titles. The overhead map, lure, hooked fish and catch record come from the official guide, Famimaga 64 and Club Nintendo México. The TV report below shows the display as the camera crew saw it.',['symbolic','fam','club','tv']],
+ sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['symbolic']],
+ gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['symbolic']],
  rumble:['Prototype vibration pack','振動パック','hardware','An early vibration accessory fitted into the expansion socket behind the controller. Visitors could feel it in Star Fox 64 and Blast Dozer. Nintendo of America called it the Jolting Pack. The display here is based on the close-up at 2:55 in the panel film. Its position beside the drive is approximate.',['report','panel','floorFilm']],
- dd:['64DD demonstration','体験コーナー','cube','Staff took digital photographs and mapped them onto a rotating cube. Club Nintendo México photographed the four-part image you see here. Next Generation caught the same screen showing a diagram. Howard Lincoln also described Super Mario 64 running from disk at the exhibition. The surviving accounts do not establish which screen showed it. Try the face-mapping effect with a photo of your own.',['next','interview','lincoln','disk','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
- reel:['Video previews','ビデオ出展','sky','The label above the CRT in the TV report reads “Video playing.” This selection brings together clips from Nintendo’s 1996 preview material. Some titles, including Zelda 64, were only shown on video. Others also had playable demos in the hall.',['clips','report','next','dream']]
+ dd:['64DD demonstration','体験コーナー','cube','Staff mapped visitors’ photos onto a rotating cube. Try it with a photo of your own. Club Nintendo México photographed the four-part image on the big screen. Next Generation caught a diagram there. Howard Lincoln also described Super Mario 64 running from disk at the show, but the screen is unknown. The famous dinosaur demo of the graphics tool Creator dates to the previous exhibition in 1995.',['next','interview','lincoln','disk','creator','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
+ reel:['Video previews','ビデオ出展','sky','The sign above the CRT in the TV report reads “Video playing.” Some games here, including Zelda 64, appeared only on video. Others also had playable demos. Rare’s Tim Stamper recalled a Project Dream teaser that may have been prepared for this show. Whether visitors saw it remains unclear.',['clips','report','next','dream']]
 }
 export function feature(key){
  const [title,jp,theme,text,refs]=games[key]

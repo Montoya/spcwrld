@@ -10,6 +10,7 @@ struct Entry: Decodable {
     var matte: [Double]? = nil
     var additional: [[Double]]? = nil
     var silent: Bool? = nil
+    var renderWidth: Double? = nil
 }
 guard CommandLine.arguments.count > 2 else {
     fatalError("Usage: swift scripts/excerpts.swift /path/to/transfer.mp4 /path/to/tv.mp4 [names...]")
@@ -68,9 +69,9 @@ for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name
         let bounds = entry.matte ?? [240,0,1440,1080]
         let area = CGRect(x:bounds[0],y:bounds[1],width:bounds[2],height:bounds[3])
         precondition(CGRect(origin:.zero,size:size).contains(area))
-        let scale = wide ? CGFloat(2.0/3.0) : CGFloat(1)
+        let scale = entry.renderWidth.map { CGFloat($0)/area.width } ?? (wide ? CGFloat(2.0/3.0) : CGFloat(1))
         let trim = AVMutableVideoComposition()
-        trim.renderSize = CGSize(width:area.width*scale,height:area.height*scale)
+        trim.renderSize = CGSize(width:area.width*scale,height:2*(area.height*scale/2).rounded())
         trim.frameDuration = CMTime(value:1,timescale:30)
         let cut = AVMutableVideoCompositionInstruction()
         cut.timeRange = session.timeRange

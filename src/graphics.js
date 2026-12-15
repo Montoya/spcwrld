@@ -73,11 +73,39 @@ export function printed(key,aspect,paper=white){
  return mat
 }
 
+// Printed branding on the casings. Use alpha cutouts so the molded
+// plastics show through the counters of the letters, even at an angle.
+export function transfer(name,inkColor='',crop=[0,0,1,1]){
+ const key=['vector',name,inkColor,...crop].join(':')
+ const mat=paint(key,768,name==='sfc-mark'?544:192,()=>{})
+ mat.alphaTest=.245
+ if(mat.name||typeof Image==='undefined')return mat
+ mat.name=key
+ const image=new Image()
+ image.onload=()=>{
+   const [x,y,w,h]=crop
+   const source=mat.map.image
+   const ctx=source.getContext('2d')
+   ctx.imageSmoothingQuality='high'
+   ctx.drawImage(image,x*image.width,y*image.height,w*image.width,h*image.height,0,0,source.width,source.height)
+   if(inkColor){
+     ctx.globalCompositeOperation='source-in'
+     ctx.fillStyle=inkColor
+     ctx.fillRect(0,0,source.width,source.height)
+   }
+   mat.map.needsUpdate=true
+ }
+ image.src=(import.meta.env.BASE_URL||'./')+'signs/'+name+'.svg'
+ return mat
+}
+
 export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
-const headers={4:'imagineer',11:'capcom',25:'kemco'}
-export function header(id,name,color,ratio){
+// Extracts of period advertising. Print dimensions and sign positions
+// remain estimates unless the stand itself appears in a photograph.
+const headers={4:'imagineer',11:'capcom',12:'hudson',19:'bandai',20:'jss',24:'ascii',25:'kemco',26:'jwing'}
+export function header(id,name,color,ratio,reverse=false){
  if(headers[id])return printed(headers[id],ratio)
- return sign(name.toUpperCase(),white,color,ratio,true)
+ return reverse?sign(name.toUpperCase(),color,white,ratio,true):sign(name.toUpperCase(),white,color,ratio,true)
 }
 const titles={kart:'kart',baseball:'baseball',soccer:'perfect'}
 export function railCard(key,title){

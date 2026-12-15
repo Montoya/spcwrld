@@ -42,6 +42,15 @@ const spotChecks={
  mother:[13.34,36.613,Math.PI,.021],
  zelda:[6.14,36.613,Math.PI,.021],
  sfc:[-15.223,-17.73,2.012,.072],
+ // Last two values are a tighter lens and eye height for inspection only.
+ desk:[-22.38,-25.377,.593,-.568],
+ shvc:[-22.38,-25.377,.525,-.485,25,1.647],
+ joypad:[-22.38,-25.377,.697,-.557,12,1.61],
+ pocket:[9.2,-30.72,Math.PI,-.431,17,1.64],
+ blue:[3.65,-34.01,0,-.402,16,1.665],
+ silver:[2.30,-30.764,Math.PI,-.39,16,1.59],
+ handheld:[-43.48,-18.575,half,-.615,15,1.522],
+ terminals:[9.2,-31.74,Math.PI,-.151],
  stage:[-14.987,25.94,half,.11],
  long:[40.77,28.332,half,.084],
  theater:[-31.238,23.02,1.883,.109]
@@ -61,6 +70,12 @@ export async function walkthrough(browser,url){
     window.auditVisit=async pose=>{
        if(!clear(pose[0],pose[1],obstacles))return false
        visit(pose)
+       resize()
+       if(pose[4]){
+          camera.fov=pose[4]
+          camera.updateProjectionMatrix()
+          pos.y=pose[5]
+       }
        tv.activate()
        hud.hidden=true
        for(let i=0;i<3;i++)await new Promise(requestAnimationFrame)

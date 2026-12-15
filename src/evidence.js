@@ -1,3 +1,4 @@
+import {comparisonFor,watchURL} from './recordings.js'
 import {guide,photoLink,sources,tvURL,films} from './archive.js'
 import {reelFor,pathFor,filmCuts,filmSeconds} from './displays.js'
 import {sequenceFor} from './paper.js'
@@ -6,6 +7,7 @@ import reels from './reels.json' with {type:'json'}
 const archive='https://archive.org/details/'
 const french='https://www.abandonware-magazines.org/affiche_mag.php?'
 export const magazines={
+ cc61:['Compile Club · Japan','Dec 1996',archive+'compile-club-1996-12-vol-61-game-magazine-scan-jp'],
  cc63:['Compile Club · Japan','Feb 1997',archive+'compile-club-1997-02-vol-63-game-magazine-scan-jp'],
  next26:['Next Generation · US','Feb 1997',archive+'nextgen-issue-26'],
  swguide:['Official guide','Nov 1996',guide],
@@ -14,6 +16,7 @@ export const magazines={
  vg01:['Video Games · Germany','Jan 1997',archive+'Video_Games_1997-01_Magna_Media_DE'],
  vg02:['Video Games · Germany','Feb 1997',archive+'Video_Games_1997-02_Magna_Media_DE'],
  fg:['Fun Generation · Germany','Jan 1997',archive+'fun-generation-1997-01'],
+ fam10:['Famimaga 64 · Japan','15 Nov 1996',archive+'famimaga-64-issue-10-november-15th-1996-600dpi-ozidual'],
  fam11:['Famimaga 64 · Japan','29 Nov 1996',archive+'famimaga-64-issue-11-november-29th-1996'],
  fam14:['Famimaga 64 · Japan','10–24 Jan 1997',archive+'famimaga-64-issue-14-january-10th-24th-1997'],
  fam12:['Famimaga 64 · Japan','13 Dec 1996',archive+'famimaga-64-issue-12-december-13th-1996-600dpi-ozidual'],
@@ -30,8 +33,8 @@ export function stamp(seconds){
 export function pageRef(key,leaf,caption='',id){
  const [name,date,base]=magazines[key]
  const french=key==='joy'||key==='plus'
- const printed=((key==='fam13'&&leaf>=107)||key==='fam14'||(key==='fam11'&&leaf>=86))?leaf+2:leaf-({cc63:2,next26:2,mex97:2,vg01:1,vg02:1,nms53:42}[key]||0)
- const ref=key==='swguide'||key==='egm'?'scan '+leaf:key==='nms53'?'pull-out p. '+printed:'p. '+printed
+ const printed=((key==='fam13'&&leaf>=107)||key==='fam14'||(key==='fam11'&&leaf>=86))?leaf+2:leaf-({cc61:2,cc63:2,next26:2,mex97:2,vg01:1,vg02:1,nms53:42}[key]||0)
+ const ref=(key==='cc61'&&leaf===48)||(key==='fam11'&&leaf===116)?'Back cover':key==='swguide'||key==='egm'||(key.startsWith('fam')&&leaf<4)||(key==='fam11'&&leaf===82)?'scan '+leaf:key==='nms53'?'pull-out p. '+printed:'p. '+printed
  const num=String(leaf).padStart(3,'0')
  const downloads='https://download.abandonware.org/magazines/'
  const url=key==='plus'?downloads+'Consoles%20Plus/consoleplus_numero061/Consoles%20%2B%20061%20-%20Page%20'+num+'%20%28janvier%201997%29.jpg':
@@ -69,21 +72,32 @@ function previewFilm(key,still,caption,duration){
  name:entry.credit,date:'1996',ref:'Promotional footage',url:entry.url}
 }
 const nextReport=pageRef('next26',20,'Despite the headline year, page 18 describes 22–24 November 1996. The reporters saw both Mother 3 and Zelda 64 briefly on tape.')
-const awards=pageRef('cc63',12,'Look behind the prizewinners on the right. Two Game Boy marquees sit above high screens and angled play stations. The photograph ends there.')
+const awards=pageRef('cc63',12,'Look behind the prizewinners on the right. Two Game Boy signs sit above high screens and angled play stations. The report describes the crowd calling out “Fire!” together.')
+const kartPoster=pageRef('fam11',116,'Nintendo advertised Mario Kart 64 with the dates of the two public days, 23 and 24 November, at Makuhari Messe. Admission was free.')
+const wonderAd=pageRef('fam11',108,'The Enix advertisement dates the release of Wonder Project J2 to 22 November, press day at the show.')
 const collections={
- hall:[plan,pageRef('fam11',7,'The advance map adds a return bank of monitors on the right. This recreation follows the foldout distributed at the show.'),pageRef('fam11',6,'The preview announces Hall 1 and the public hours of 9 a.m. to 5 p.m. The inset hall photo is from the previous show.'),rows,hall,finView,stage,drive,gb],
+ catalogue:[
+   pageRef('swguide',12,'Pages 20–21. The Nintendo 64 Zone promoted seven games. Look for Blast Dozer, the Japanese title of Blast Corps.'),
+   pageRef('swguide',13,'Pages 22–23. The Symbolic Zone had eight Super Famicom and five Game Boy listings. Shining Scorpion is on the left and Momotaro Dentetsu HAPPY on the right.'),
+   pageRef('swguide',15,'The key on page 27 explains the 78 entries that follow. Green ビデオ出展 marks a video presentation. The catalogue records plans and includes titles without a confirmed display.'),
+   pageRef('swguide',16,'Pages 28–29. Compare ASCII’s two Mini 4WD entries. One was for Super Famicom and one for Game Boy. The yellow placeholders mean a picture was unavailable for printing.'),
+   pageRef('swguide',17,'Pages 30–31. Konami lists Goemon 5 as a video. On the right, SETA’s Saikyō Habu Shōgi and Morita Shogi 64 are separate games.'),
+   pageRef('swguide',18,'Pages 32–33. Hudson marked all three Nintendo 64 entries for video, though a British reporter photographed a visitor trying Dual Heroes.'),
+   pageRef('swguide',19,'Page 34. Six final titles sit above the peripheral listings. The Game Boy advertisements opposite repeat two titles from the Symbolic Zone.')
+ ],
+ hall:[plan,kartPoster,pageRef('fam11',7,'The advance map adds a return bank of monitors on the right. This recreation follows the foldout distributed at the show.'),pageRef('fam11',6,'The preview announces Hall 1 and the public hours of 9 a.m. to 5 p.m. The inset hall photo is from the previous show.'),rows,hall,finView,stage,drive,gb],
  upright:[pod,drive,pageRef('edge',7,'A separate upright kiosk is visible on the right of this page.','edge-pods'),rumble],
- dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),drive,pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
+ dd:[noa('image4','The front of the 64DD exhibit. The controller is attached to a lighting truss above the blue and white backdrop.'),drive,pageRef('next26',20,'The photograph at the top right shows the system diagram under the giant controller. The article describes visitors’ faces on rotating cubes.'),pageRef('mex97',13,'The photograph at the top shows the four views on the video screen, with visitors’ faces on rotating objects.'),pageRef('egm',2,'The right column of the American report describes the photographs and the rotating cube.'),noa('image2','A loose drive and a disk beside a complete Nintendo 64 and 64DD unit.'),tv(488.8,'The camera shows the four controller ports and the drive mounted beneath the console.'),pageRef('nms53',46,'The British magazine shows both the front of the stand and the equipment inside it.'),pageRef('mex97',12,'The photograph on the left shows the green diagram on the 64DD screen. The report also describes a disk-loading test.'),pageRef('edge',6,'The full page puts the booth photograph in the context of the British report.')],
  rumble:[rumble,pod,pageRef('vg01',31,'The January issue shows the accessory under glass and several of the games displayed in the hall.'),pageRef('mex97',14,'The Mexican report pairs the press discussion with close-ups of the vibration pack.')],
  stage:[stage,noa(8,'The tournament stage seen from the audience.'),hall,panels,pageRef('mex97',13,'The November 22 discussion and photographs from the digital camera demonstration.')],
- press:[panels,pageRef('next26',12,'In an interview at the show, Miyamoto explains Nintendo’s decision to emphasize cartridge games.'),pageRef('next26',21,'The magazine reports on the press discussion and the 64DD. A SETA time trial is pictured at the top left.'),pageRef('mex97',13,'The Mexican visitors photographed the panel from the audience.'),pageRef('mex97',14,'The second half of the table and the large projection screen behind it.'),pageRef('nms53',45,'A page from the British pull-out with the press panel and the Dual Heroes station.')],
- kart:[noa(10,'Separate pedestals, covered consoles, a tubular rail and chains between queue posts in the Mario Kart 64 row.'),rows,finView,tv(97.5,'The camera looks across the main Nintendo 64 aisle on the public day.'),pageRef('fg',28,'A wide-angle view of the queue lanes beneath the kart preview.'),stage,hall],
+ press:[panels,pageRef('next26',12,'In an interview at the show, Miyamoto explains Nintendo’s decision to emphasize cartridge games.'),pageRef('next26',21,'A visitor tries an upright Nintendo 64 kiosk at the upper left. Below, a presenter holds a microphone beside the 64DD emblem.'),pageRef('mex97',13,'The Mexican visitors photographed the panel from the audience.'),pageRef('mex97',14,'The second half of the table and the large projection screen behind it.'),pageRef('nms53',45,'A page from the British pull-out with the press panel and the Dual Heroes station.')],
+ kart:[noa(10,'Separate pedestals, covered consoles, a tubular rail and chains between queue posts in the Mario Kart 64 row.'),kartPoster,rows,finView,tv(97.5,'The camera looks across the main Nintendo 64 aisle on the public day.'),pageRef('fg',28,'A wide-angle view of the queue lanes beneath the kart preview.'),stage,hall],
  baseball:[cabinets,noa(11,'The same title on the four-panel installation at Imagineer’s own booth.'),pageRef('fg',26,'The baseball and soccer stations appeared on the opening page of the German report.')],
  star:[pod,rumble,rows,pageRef('nms53',44,'The British report includes several close views of the Nintendo 64 rows.'),pageRef('fam12',14,'The Japanese report pairs the flight demo with the vibration pack.')],
  blast:[pageRef('edge',7,'Two distinct kiosk designs, a sloping unit for Turok and an upright unit for Blast Corps.','edge-pods'),pageRef('vg02',8,'The German reporters distinguish two places to see Blast Dozer, one with the vibration accessory.'),rumble,rows],
  soccer:[pageRef('vg01',33,'A hands-on report from the show, including the different camera angles.'),tv(454.7,'Konami’s own booth was across the aisle from Nintendo’s stations.'),pageRef('fg',26,'The opening photograph shows the soccer game on a row of CRTs.')],
  golf:[pageRef('swguide',12,'The top center listing describes the St Andrews demo in Nintendo’s own zone.'),rows,pageRef('vg01',31,'The report places golf among the titles at SETA’s stand.')],
- wonder:[pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
+ wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
  mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts in the promotional transfer, presented at the recorded speed with the original sound.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
  zelda:[previewFilm('zelda',562,'This silent November 1996 transfer includes the skeleton fight and the Triforce. Only the side mattes were removed.',8.5),floorPreviews,pageRef('fam12',10,'The December Japanese feature opens with a fight against two skeletons. The shield and the Triforce are visible below.'),pageRef('fam12',11,'The following page continues the sequence and describes changes of camera angle.'),pageRef('nms53',51,'The UK pull-out follows the footage from the shield close-up to the outdoor scenes.'),pageRef('vg02',9,'The German follow-up shows the dungeon, the shield and the Triforce.')],
  reel:[preview,tv(634.5,'The Mother 3 teaser visible on a show-floor CRT.'),pageRef('fam12',15,'The Japanese report shows several moments from the short teaser.'),pageRef('joy',25,'The opening of the French show report, including two views of the hall.')],
@@ -101,21 +115,21 @@ const collections={
  9:[pageRef('plus',36,'Foliage around the large video screen, a suspended white Turok cube and the event notice on the floor.','fr-acclaim'),pageRef('edge',7,'The white sloping kiosks on the left were used to play Turok. On the right is a Nintendo upright.','edge-pods'),pageRef('swguide',10,'The ad promises eight playable stations, a 60-inch monitor and three daily events.'),pageRef('vg01',29,'The German team also photographed the jungle booth.'),pageRef('plus',36,'The complete French page shows Turok and the Game Boy bank.')],
  10:[pageRef('fam12',15,'The top left of the Japanese report shows the provisional mahjong game.')],
  11:[pageRef('mex97',32,'The Mexican team reported three Capcom titles for Super Famicom.')],
- 12:[hudson,pageRef('fam11',47,'The advance list at booth 12 specifies video for Soccer 64 and Power League 64. Dual Heroes was still undecided.'),pageRef('mex97',28,'The Mexican team reports that they could not find the announced Power League 64 display.'),tv(382.6,'Hudson’s stage and decorations across the aisle from Jaleco.'),pageRef('nms53',45,'At the bottom right, a visitor tries the Dual Heroes station.')],
+ 12:[hudson,pageRef('fam13',5,'The lower strip of this Bomberman B-Daman ad supplies Hudson’s December 1996 wordmark.'),pageRef('fam11',47,'The advance list at booth 12 specifies video for Soccer 64 and Power League 64. Dual Heroes was still undecided.'),pageRef('mex97',28,'The Mexican team reports that they could not find the announced Power League 64 display.'),tv(382.6,'Hudson’s stage and decorations across the aisle from Jaleco.'),pageRef('nms53',45,'At the bottom right, a visitor tries the Dual Heroes station.')],
  13:[pageRef('vg02',14,'The German report includes a screenshot of the sumo preview.')],
  14:[pageRef('mex97',28,'Hexen appears below Blade & Barrel in this show report.'),pageRef('mex97',29,'More images continue at the top of the following page.')],
  15:[pageRef('swguide',19,'The dedicated slot-machine controller is pictured in the peripherals section.'),pageRef('mex97',34,'The Mexican team included the slot machine demo in its Super Famicom coverage.')],
- 16:[awards,pageRef('fam12',92,'The Japanese preview shows a two-player match and the decorated Super Game Boy frame. The top right image resembles the upper monitor in Compile’s photograph.'),pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.')],
+ 16:[awards,pageRef('fam12',92,'The Japanese preview shows a two-player match and the decorated Super Game Boy frame. The top right image resembles the upper monitor in Compile’s photograph.'),pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.'),pageRef('cc61',13,'The events calendar lists the three dates in November, Makuhari Messe and opening hours.'),pageRef('cc63',31,'The middle column describes the small team of Compile Supporters Association members who helped run the booth.'),pageRef('cc61',48,'The company mark at the foot of this cover supplies the lettering above the booth.')],
  17:[pageRef('vg02',13,'Screens from the German team’s look at Doraemon.'),pageRef('mex97',30,'The same project photographed in the Mexican report.')],
  18:[pageRef('fam11',94,'The stamp at the top right identifies this as a Space World exhibit. The page covers the four games in the collection.'),pageRef('mex97',34,'A different Coconuts Japan title, the baseball puzzle game, appears in this report.')],
- 19:[pageRef('mex97',37,'The Game Boy roundup includes the Bandai titles.')],
- 20:[pageRef('swguide',21,'Japan System Supply promoted its two forthcoming Nintendo 64 previews.'),pageRef('mex97',29,'Several pictures from the demonstrations.')],
- 21:[pageRef('vg02',13,'The German reporters discuss Wonder Project J2 and Trouble Makers.'),pageRef('mex97',28,'The Mexican report describes the two projects at Enix.')],
+ 19:[pageRef('fam10',2,'Bandai advertised Detective Conan and Crayon Shin-chan together. The square Bandai mark is at the bottom right.'),pageRef('mex97',37,'The Game Boy roundup includes the Bandai titles.')],
+ 20:[pageRef('fam13',58,'The December advertisement shows the publisher mark below the two planned Nintendo 64 games.'),pageRef('swguide',21,'Japan System Supply promoted its two forthcoming Nintendo 64 previews.'),pageRef('mex97',29,'Several pictures from the demonstrations.')],
+ 21:[wonderAd,pageRef('vg02',13,'The German reporters discuss Wonder Project J2 and Trouble Makers.'),pageRef('mex97',28,'The Mexican report describes the two projects at Enix.')],
  22:[pageRef('fam11',49,'The Japanese preview identifies booth 22 and marks the proposed display as video.'),pageRef('mex97',30,'The team lists this title among the games they had difficulty locating.')],
  23:[pageRef('nms53',57,'The lower half of the page shows the Sonic Wings Assault preview.'),pageRef('vg02',14,'The German edition also printed a view of the aircraft.')],
- 24:[pageRef('mex97',33,'The racing, tuning and shop screens in this report document the Super Famicom demo.')],
+ 24:[pageRef('fam11',2,'The Shining Scorpion advertisement supplies the ASCII mark near the foot of the page.'),pageRef('mex97',33,'The racing, tuning and shop screens in this report document the Super Famicom demo.')],
  25:[noa(14,'Two large monitors, a smaller one below and the title board above. The title screen was visible on all three at this moment.'),pageRef('vg01',31,'The German photo catches the wall playing the helicopter footage.'),pageRef('mex97',28,'Multiple pictures from the split-screen demonstration.')],
- 26:[pageRef('swguide',14,'The right-hand page is J-Wing’s Mini 4 Boy advertisement, including an in-game image and the proposed release date.'),pageRef('mex97',36,'Mini 4 Boy appears beside the other Game Boy titles.')],
+ 26:[pageRef('swguide',14,'The right-hand page is J-Wing’s Mini 4 Boy advertisement. The small blue logotype at the bottom appears on this stand.'),pageRef('mex97',36,'Mini 4 Boy appears beside the other Game Boy titles.')],
  27:[pageRef('mex97',34,'The last paragraph of the Super Famicom section lists Culture Brain’s games.')]
 }
 // A timecode identifies the documentary fallback image separately from
@@ -139,6 +153,8 @@ export function posterCredit(id,title='this station'){
  let caption='This page of the show report is a source for the pictures of '+title+'.'
  if(key==='swguide')caption=leaf===13?'The two halves of the Symbolic Zone share this spread. Look for '+title+'.':'The exhibition guide includes a screen from '+title+'.'
  if(key==='fam11')caption='The Japanese Space World preview for '+title+'. This November issue appeared before the event.'
+ if(key==='fam11'&&leaf===82)caption='The red Space World stamp identifies Shining Scorpion. Three screenshots show the different modes on the left.'
+ if(key==='fam11'&&leaf===3)caption='Five screenshots run below the Shining Scorpion title in this ASCII ad. The large date at the bottom is 20 December.'
  if(key==='fam14')caption='The January 1997 issue includes more screens from '+title+'. These were published after the show. The build may differ.'
  if(key==='fam13'||key==='fam12'&&![14,15,16].includes(leaf))caption='A December 1996 preview or advertisement supplies additional views of '+title+'. It was published after the show.'
  return pageRef(key,leaf,caption)
@@ -164,12 +180,18 @@ export function evidenceFor(t){
      caption:recording.note,duration:Number(filmSeconds(recording).toFixed(1)),
      url:recording.url+'?start='+Math.floor(start)})
  }
+ const related=comparisonFor(t)
+ if(related){
+   const kind=related.kind||'Gameplay comparison'
+   items.splice(t.key==='dd'?3:1,0,{id:'comparison-'+related.id,youtube:related,poster:t.still,photo:t.key==='dd'?'image2':null,
+     name:related.author,date:related.date||'Later recording',ref:kind,caption:related.caption,url:watchURL(related)})
+ }
  if(t.id===16)items.unshift(awards)
  if(chapter==='mother'||chapter==='zelda'||t.key==='reel')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){
    items.push(pageRef('next26',22,'The accompanying column reproduces five games including Zelda, Star Fox and Wild Choppers. The list on the right is a release schedule, not a floor plan.'))
  }
- if(chapter==='timetrial'||t.id===1)items.push(pageRef('next26',21,'The report covers the panel and time trials. Compare the sloping bank of screens in the lower left photograph.'))
+ if(chapter==='timetrial'||t.id===1)items.push(pageRef('next26',21,'Compare the steering wheel on the upright kiosk at the top left with the angled console below. The photograph does not identify the game.'))
  if(t.still==='17-goemon')items.unshift(pageRef('fam11',20,'The Japanese preview identifies Goemon as a video exhibit. The hardware used to show it is unconfirmed.'))
  if(t.still==='16-mrc')items.unshift(pageRef('swguide',16,'The Imagineer entry lists Multi Racing Championship without the green video mark.'))
  if(['kart','star','blast','baseball','soccer','golf','wonder'].includes(t.key))items.push(pageRef('swguide',12,'The original listing supplies the illustrated card on the reconstructed pedestal. The actual cards are too small to read in photographs.'))
@@ -177,5 +199,5 @@ export function evidenceFor(t){
  if(['sfc','bass','gb','kart','star','blast','reel'].includes(t.key))items.push(plan)
  return items.filter((item,i)=>items.findIndex(e=>e.id===item.id)===i)
 }
-export const imageURL=item=>item.poster?pathFor(item.poster):(import.meta.env?.BASE_URL||'./')+'references/'+item.id+'.jpg'
+export const imageURL=item=>item.poster?pathFor(item.poster):(import.meta.env?.BASE_URL||'./')+'references/'+(item.photo||item.id)+'.jpg'
 export const collectionItems=Object.values(collections).flat()

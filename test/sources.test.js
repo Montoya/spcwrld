@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync,existsSync} from 'node:fs'
-import {allStills,reelFor,fileFor,titleFor,stations,setaUpper} from '../src/displays.js'
+import {allStills,reelFor,fileFor,titleFor,stations,setaUpper,filmCuts} from '../src/displays.js'
+import {comparisonFor} from '../src/recordings.js'
+import {shopChapters,shopEnds,shopFilm,shopURL,films} from '../src/archive.js'
 import {sequenceFor,printFrame,printSets,portablePairs} from '../src/paper.js'
 import {collectionItems,evidenceFor,posterCredit,imageURL} from '../src/evidence.js'
 import {frameAt,reelSize} from '../src/motion.js'
@@ -55,9 +57,35 @@ test('each movie has a local recording, a sampled sheet and distinct time offset
    assert.equal(mp4.toString('ascii',4,8),'ftyp')
    assert.ok(mp4.includes('vide'),key)
    assert.equal(mp4.includes('soun'),!entry.silent,key)
-   assert.ok(entry.excerpt[0]>=entry.from&&entry.excerpt[1]<=entry.to&&entry.excerpt[0]<entry.excerpt[1],key)
+   const cuts=filmCuts(entry)
+   for(const [start,end] of cuts)assert.ok(start>=entry.from&&end<=entry.to&&start<end,key)
+   assert.ok(entry.fps>0,key)
+   for(const [start,n] of entry.runs){
+     assert.ok(Number.isInteger(n)&&n>0,key)
+     const last=start+(n-1)/entry.fps
+     // The VHS has additional in-title shots outside the playable excerpt.
+     // Cropped broadcasts and individual transfers use only the edited shots.
+     assert.ok(start>=entry.from&&last<entry.to,key)
+     if(entry.source)assert.ok(cuts.some(([a,b])=>start>=a&&last<b),key)
+   }
    assert.equal(bytes('reels/'+key+'.jpg').readUInt16BE(0),0xffd8)
  }
+})
+test('comparison recordings and shop tape cues stay separate from floor feeds',()=>{
+ assert.equal(shopURL,'https://www.youtube.com/watch?v='+films[shopFilm].id)
+ assert.deepEqual(shopChapters,{'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337})
+ const cues=Object.entries(shopChapters)
+ for(const [i,[id,start]] of cues.entries()){
+   assert.equal(sequenceFor(id)[0],id)
+   if(i<cues.length-1)assert.ok(shopEnds[id]>start&&shopEnds[id]<cues[i+1][1])
+ }
+ for(const still of [529,530])assert.equal(comparisonFor({still}).id,'Gjet-4S0gAI')
+ assert.deepEqual([529,530].map(reelFor),['rev','timetrial'])
+ assert.equal(reelFor('13-train'),'happy')
+ assert.equal(reels.happy.input,'hudson96')
+ assert.equal(sequenceFor('13-mini').length,13)
+ assert.equal(reelFor('13-bass'),undefined)
+ assert.equal(reels.turok.excerpt[1],543.26)
 })
 test('paper sequences cannot show the same frame on two monitors in one set',()=>{
  for(const set of printSets){

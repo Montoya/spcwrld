@@ -1,13 +1,16 @@
 import './style.css'
 import * as T from 'three'
 import {createIcons,Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight} from 'lucide'
+import {youtubePlayer} from './recordings.js'
 import {gallery} from './gallery.js'
 import {stamp,printSources,posterCredit,cutTimes} from './evidence.js'
 import {createWorld} from './world.js'
+import {lineup} from './lineup.js'
+import {gameIndex} from './game-index.js'
 import {rooms,seatPose} from './theater.js'
-import {archiveScreen} from './projection.js'
+import {archiveScreen,cabinetCut} from './projection.js'
 import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
-import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,shopChapters,shopURL} from './archive.js'
+import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,shopChapters,shopEnds,shopURL} from './archive.js'
 import {pathFor} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
@@ -30,14 +33,15 @@ try{
  throw e
 }
 await Promise.all(['900 22px Barlow','italic 900 22px Barlow','700 22px Barlow'].map(v=>document.fonts.load(v)))
-const {scene,cube,drawCube,screens,obstacles,targets}=createWorld()
+const {scene,updateBatches,cube,drawCube,screens,obstacles,targets}=createWorld()
+const directory=lineup({targets,screens,obstacles})
 const camera=new T.PerspectiveCamera(68,1,.045,158)
 const audio=soundscape()
 const tv=televisionBank(camera,screens,touch,audio)
 const animateScreens=sequences(screens)
 const mini=$('#mini canvas').getContext('2d')
 const pos=camera.position
-let redraw=true,room='stage',stopStream
+let redraw=true,room='stage',stopStream,closeup
 let yaw,pitch,current,watching=false,seat=2,film=panelFilm,returnTo,ambient=true,photo
 let quiet=false,hideTimer
 function interfaceMode(hide){
@@ -79,22 +83,32 @@ function resize(){
  camera.aspect=w/h
  camera.fov=w<h?Math.min(101,Math.max(75,T.MathUtils.radToDeg(2*Math.atan(.465*h/w)))):65
  if(watching){
- const pose=seatPose(room,seat)
- const width=Math.min(w*(.96-seat*.017),h*(1.315-seat*.056)),height=width*9/16
- const dist=pose.distance
- const f=width*dist/pose.width
+ // For a close-up the lens and player share the physical 4:3 screen.
+ // Measure the bottom controls after layout, including the phone safe area.
+ const pose=closeup?{width:closeup.width,height:closeup.p.y,distance:.86*closeup.width}:seatPose(room,seat)
+ const aspect=closeup?4/3:16/9
+ const space=$('#bar').getBoundingClientRect().top-9
+ const targetWidth=closeup?Math.min(w*.856,h*.96):Math.min(w*(.96-seat*.017),h*(1.315-seat*.056))
+ const minHeight=films[film].id?200:0
+ const width=Math.min(w,Math.max(Math.min(minHeight*aspect,w),Math.min(targetWidth,aspect*(space-10))))
+ const height=Math.max(minHeight,width/aspect)
+ const f=width*pose.distance/pose.width
  camera.fov=T.MathUtils.radToDeg(2*Math.atan(.5*h/f))
- const top=(h-height)/2-(h<500?15:0)
+ const top=Math.max(0,Math.min(space-height,(h-height)/2-(h<500?15:0)))
  Object.assign($('#projection').style,{width:width+'px',height:height+'px',left:(w-width)/2+'px',top:top+'px'})
  camera.updateProjectionMatrix()
  // Shift the lens vertically so the screen stays rectangular from each seat.
- camera.projectionMatrix.elements[9]=((pose.height-pos.y)*f/dist+top+height/2-h/2)*2/h
+ camera.projectionMatrix.elements[9]=((pose.height-pos.y)*f/pose.distance+top+height/2-h/2)*2/h
  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
  }else camera.updateProjectionMatrix()
 }
-visit(arrival(location.hash));resize()
+const requestedPose=()=>directory.find(game=>location.hash==='#game/'+game.slug)?.pose||arrival(location.hash)
+visit(requestedPose());resize()
 window.addEventListener('hashchange',()=>{
- if(!watching&&!dialog.open)visit(arrival(location.hash))
+ if(!watching&&!dialog.open){
+   if(location.hash==='#games')openGames()
+   else visit(requestedPose())
+ }
 })
 window.addEventListener('resize',resize)
 function show(html,cls=''){
@@ -123,14 +137,25 @@ function go(n){
  close();visit(places[n][1]);tv.activate()
 }
 function openMap(){
- show(title('Makuhari Messe  /  Chiba, Japan','Floor map')+`
+ show(mapHeading(false)+`
  <div class="map-layout"><div>${floorMap(pos,yaw)}
  <p>Select a zone or booth to move there. The yellow arrow marks your position. North is on the right, as in the ${link(sources.guide[1],'1996 guide')}.</p>
  </div><div class="list">${places.map(([name,,num],i)=>`<button data-go="${i}"><span>${num}</span>${name}</button>`).join('')}</div></div>`,'map')
+ $('#browse-games').onclick=openGames
  main.querySelectorAll('[data-go]').forEach(el=>{
  el.onclick=()=>go(+el.dataset.go)
  if(el.tagName==='g')el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();go(+el.dataset.go)}}
  })
+}
+function mapHeading(games){
+ return `<small class="eyebrow">Makuhari Messe  /  Chiba, Japan</small>
+ <div class="map-title"><h2>${games?'Game index':'Floor map'}</h2>
+ <button class="btn" id="browse-games">${games?'← Floor map':'Games · '+directory.length+' →'}</button></div>`
+}
+function openGames(){
+ show(mapHeading(true)+'<section class="catalogue"></section>','map')
+ $('#browse-games').onclick=openMap
+ gameIndex($('.catalogue'),directory,game=>{close();visit(game.pose);tv.activate()})
 }
 $('#map').onclick=$('#mini').onclick=openMap
 function help(){
@@ -138,10 +163,11 @@ function help(){
  <p>Welcome to Makuhari Messe in Chiba. The Nintendo 64 had already made its debut the previous year. At the eighth Shoshinkai exhibition, visitors queued to race four at a time and tried a controller that could shake.</p>
  <h3>Exploring the hall</h3>
  <p>Click once inside the hall to lock the mouse. Move the mouse to look around and press Esc to free your cursor. Walk with WASD, hold Shift to move faster, or use the arrow keys to walk and turn. On touchscreens, use the left stick and swipe to look.</p>
- <p>Face a nearby station and press E or tap its prompt. M opens the map, H this guide and F full screen. Sound starts automatically or on your first interaction. Use the speaker (V) to mute or restore the crowd and nearby videos. The Zelda transfer is silent. Press I or use the crossed eye to hide the interface. Click or tap to restore it. Approach a theater row to take a seat.</p>
+ <p>Face a nearby station and press E or tap its prompt. M opens the floor map. Choose Games to search all ${directory.length} titles, including video previews. H opens this guide and F full screen. Sound starts automatically or on your first interaction. Use the speaker (V) to mute or restore the crowd and nearby videos. The Zelda transfer is silent. Press I or use the crossed eye to hide the interface. Click or tap to restore it. Approach a theater row to take a seat.</p>
  <div class="row"><button class="btn primary" id="tour">Floor map</button><button class="btn" id="visitStage">Event theater</button><button class="btn" id="visitPress">Press room</button></div>
  <h3>What the evidence shows</h3>
  <p>The guidebook places the zones, 27 exhibitors and stage. Contemporary photos show the colored fins, hanging banners, separate covered console stands and the truss-mounted giant controller. The public guide calls the event Space World ’96. Nintendo also used Shoshinkai for the trade show.</p>
+ <p>Choose Games on the map, then View 1996 catalogue to read the original listings. The guide lists 78 titles on pages 28–34. This walkthrough represents 58 of them, plus six more from the video previews, including Mother 3 and Zelda 64. A listing alone cannot tell us what visitors actually found.</p>
  <p>Dimensions, the exact game at each station, the 64DD location, seating and lighting are interpretations. The empty hall combines three days. Hardware sizes are enlarged for legibility. We apply the covered pedestal design to playable N64 stations, though few publisher stands were photographed. The illustrated cards on Nintendo 64 pedestals use the corresponding guide listings. Prints on the booths come from the exhibition guide where available. The CRTs use footage and frames from the preview tape, Japanese television, the official guide and contemporary press. Some also show later gameplay recordings. The individual station notes identify them and link to the original sources. After interaction, nearby CRTs play short local excerpts from these recordings. Other sets run sampled sequences or show a documented still. Exact screen assignments are interpretive. The screening program is curated for this reconstruction.</p>
  <p>The crowd ambience is a later field recording by ${link('https://freesound.org/people/gchase/sounds/144045/','gchase · Freesound 144045')} (CC0). It evokes a trade show. The original sound from the 1996 clips comes through as you approach.</p>
  ${comparison('hall')}${refs(Object.keys(sources))}
@@ -157,7 +183,8 @@ function inspect(){
  program();return
  }
  const cue=t.chapter
- const shopTime=shopChapters[sequenceFor(t.still)[0]]
+ const gameID=sequenceFor(t.still)[0]
+ const shopTime=shopChapters[gameID]
  const headline=t.displayTitle||t.title
  const label=t.id?'Booth '+String(t.id).padStart(2,'0')+'  /  '+t.name:t.jp
  const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Video display'}[t.platform]
@@ -192,18 +219,22 @@ function inspect(){
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
    }
    if(shopTime){
-     actions+='<button class="btn primary" id="shop-tape">Watch the 1996 shop tape · '+stamp(shopTime)+'</button>'
-     detail+='<p class="note">A separate '+link(shopURL+'&t='+shopTime+'s','in-store preview')+' shows this game that same season. Its use at the show is unconfirmed.</p>'
+     actions+='<button class="btn primary" id="shop-tape">Watch shop tape on this CRT · '+stamp(shopTime)+'</button>'
+     detail+='<p class="note">The '+link(shopURL+'&t='+shopTime+'s','autumn/winter 1996 shop tape')+' shows this game in a four-title program. Open the YouTube chapter above or see the '+link(sources.shopMirror[1],'Niconico transfer')+'. If playback stalls, choose '+(source?'Local clip':'1996 stills')+' below the player. The show’s exact edit is unknown.</p>'
    }
    if(pages)detail+='<div class="paper-links">'+pages+'</div>'
  }
  const origin=t.displayTitle&&t.displayTitle!==t.title&&t.id?'<small class="context">At the booth</small>':''
  const text=t.still==='17-goemon'?'Both the official guide and Famimaga 64 list Goemon 5 as a video exhibit. No controls are offered. The console under glass is a reconstruction based on other stations. The surviving sources do not identify what played the tape.':t.still==='16-mrc'?'Imagineer listed Multi Racing Championship without the green video designation. The console and controller here follow photographs of other playable stations. The exact setup for this title is uncertain.':t.upright?'The television crew filmed an upright with the console under a curved cover and a tethered controller to the right. The number and order of these kiosks are estimates.':t.text||''
- const extra=detail+(actions?'<div class="row">'+actions+'</div>':'')
- show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(t.refs)+'</details>','exhibit')
+ const extra=(actions?'<div class="row">'+actions+'</div>':'')+detail
+ const references=['13-gallery','13-dk','13-kirby','17-compile','17-jwing','17-tomgb'].includes(gameID)?[...t.refs,'boyAds']:t.refs
+ show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(references)+'</details>','exhibit')
  gallery($('.evidence'),t)
  if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=2;sit(t.id===1?402:0)}
- if($('#shop-tape'))$('#shop-tape').onclick=()=>{room='stage';film=shopFilm;seat=2;sit(shopTime)}
+ if($('#shop-tape'))$('#shop-tape').onclick=()=>{
+   room='stage';film=shopFilm;seat=2
+   sit(shopTime,null,screens.find(s=>s.id===t.still),{...films[shopFilm],name:headline+' · 1996 shop tape',end:shopEnds[gameID]})
+ }
  if($('#screening'))$('#screening').onclick=()=>{room='stage';film=chapters[cue][3]?tvFilm:0;seat=2;sit(reels[cue].reportStart??chapters[cue][1],cue)}
  if($('#photo')){
  $('#photo').onchange=async e=>{
@@ -251,28 +282,67 @@ function slide(i){
  if(i)$('#prev').onclick=()=>slide(i-1)
  $('#next').onclick=()=>i+1<slides.length?slide(i+1):changeFilm()
 }
-function sit(from=0,chapter=null){
+function sit(from=0,chapter=null,screen=null,f=films[film]){
  close();release()
  returnTo=[pos.x,pos.z,yaw,pitch]
  watching=true;hud.hidden=true;$('#theater').hidden=false
  audio.mix(0)
- const pose=seatPose(room,seat)
- pos.set(pose.x,1.24,pose.z);yaw=pose.yaw;pitch=0;resize()
- const f=films[film]
- const describe=label=>$('#bar span').textContent='Row '+ 'ABCDE'[seat]+'  /  '+label
+ closeup=screen
+ $('#theater').classList.toggle('closeup',!!screen)
+ $('#leave').firstChild.textContent=screen?'Back to aisle ':'Stand up '
+ $('#program').hidden=!!screen
+ const alternate=$('#local-cut')
+ alternate.hidden=!screen
+ alternate.textContent=screen?.chapter?'Local clip':'1996 stills'
+ alternate.onclick=null
+ const describe=label=>$('#bar span').textContent=(screen?'':'Row '+'ABCDE'[seat]+'  /  ')+label
  describe(f.name)
+ pitch=0
+ if(screen){
+   pos.copy(screen.p).addScaledVector(screen.n,.86*screen.width)
+   yaw=Math.atan2(screen.n.x,screen.n.z)
+ }else{
+   const pose=seatPose(room,seat)
+   pos.set(pose.x,1.24,pose.z);yaw=pose.yaw
+ }
+ resize()
  const start=Math.floor(from||f.start||0)
  const url=f.url||'https://www.youtube.com/watch?v='+f.id
- $('#bar a').href=f.stream&&from?url+'?start='+start:f.id&&from?url+'&t='+start+'s':url
+ const source=$('#bar a')
+ const originalURL=f.stream&&from?url+'?start='+start:f.id&&from?url+'&t='+start+'s':url
+ source.href=originalURL
+ source.textContent=screen?'YouTube ↗':'Source ↗'
  if(f.stream){
  stopStream=archiveScreen($('#projection'),f,from,chapter,describe)
  }else if(f.id){
- $('#projection').innerHTML=`<iframe title="${f.name}" src="https://www.youtube-nocookie.com/embed/${f.id}?autoplay=1&playsinline=1&rel=0${start?'&start='+start:''}${f.end?'&end='+f.end:''}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+ const container=$('#projection')
+ const tape=()=>{
+   stopStream?.()
+   stopStream=null
+   container.replaceChildren(youtubePlayer({...f,start},f.name))
+   describe(f.name)
+   source.href=originalURL
+   if(screen){
+     source.textContent='YouTube ↗'
+     alternate.textContent=screen.chapter?'Local clip':'1996 stills'
+     alternate.onclick=()=>{
+       alternate.onclick=tape
+       alternate.textContent='Shop tape'
+       source.textContent='Source ↗'
+       stopStream=cabinetCut(container,screen,describe,url=>source.href=url)
+       resize()
+     }
+     resize()
+   }
+ }
+ tape()
  }else slide(0)
 }
 function stand(){
  stopStream?.();stopStream=null
  $('#projection').replaceChildren()
+ closeup=null
+ $('#local-cut').onclick=null
  watching=false;hud.hidden=false;$('#theater').hidden=true
  visit(returnTo);resize()
 }
@@ -380,6 +450,7 @@ window.addEventListener('keydown',e=>{
  }
  if($('#viewer').open)return
  if(dialog.open){
+   if(e.target instanceof HTMLInputElement)return
    if(!e.repeat&&((e.code==='KeyM'&&dialog.className==='map')||(e.code==='KeyE'&&dialog.className==='exhibit')))close()
    return
  }
@@ -428,6 +499,7 @@ function frame(now){
  }
  camera.rotation.set(pitch,yaw,0,'YXZ')
  camera.updateMatrixWorld()
+ updateBatches(camera)
  if(!watching){drawCube(renderer,now,camera);animateScreens(camera,now)}
  const gain=tv.update(ambient&&!dialog.open,watching||document.hidden)
  audio.mix(crowdGain(ambient&&!watching&&!document.hidden,dialog.open,zone(pos.x,pos.z)==='Press room',gain))
@@ -437,3 +509,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)tv.update(f
 frame(prev)
 $('#load').hidden=true
 renderer.setAnimationLoop(frame)
+if(location.hash==='#games')openGames()

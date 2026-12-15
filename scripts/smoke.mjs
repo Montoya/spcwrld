@@ -10,7 +10,13 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--cuts')){
+ if(process.argv.includes('--index')){
+   const {indexCheck}=await import('./index-check.mjs')
+   await indexCheck(browser,base)
+ }else if(process.argv.includes('--exhibits')){
+   const {exhibits}=await import('./exhibits.mjs')
+   await exhibits(browser,base,process.argv.includes('--online'))
+ }else if(process.argv.includes('--cuts')){
    const {cuts}=await import('./cuts.mjs')
    await cuts(browser,base)
  }else if(process.argv.includes('--tour')){

@@ -2,7 +2,7 @@ import {TorusGeometry,CylinderGeometry} from 'three'
 import {bannerRun} from './banners.js'
 import {rowAssignments,titleFor} from './displays.js'
 import {portablePairs,olderBanks} from './paper.js'
-import {wordmark,railCard} from './graphics.js'
+import {wordmark,railCard,transfer,printed} from './graphics.js'
 import {feature} from './archive.js'
 import {sign,white,ink,portableCard} from './art.js'
 const pi=Math.PI,half=pi/2
@@ -41,34 +41,46 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      pole(x,.87,z,.065,.101,'#d9dad8')
      pole(x,.934,z,.075,.029,white)
      if(!n)continue
-     const count=Math.ceil(step/.039)
-     for(let i=0;i<count;i++){
-       const t=(i+.5)/count
-       const angle=Math.atan2((2*t-1)*.65,step)
-       const px=x-step+step*t,y=.877-.65*t*(1-t)
-       item(chainLink,px,y,z,1.56,1,1,rail,i%2?.33:1.19,0,angle)
-     }
+     // From across the aisle keep the same sag and endpoints without
+     // drawing dozens of links whose openings are smaller than a pixel.
+     const point=t=>[step*(t-.5),-.65*t*(1-t),0]
+     local(x-step*.5,.877,z,0,()=>b.lod(13,()=>{
+       const count=Math.ceil(step/.039)
+       for(let i=0;i<count;i++){
+         const t=(i+.5)/count
+         const angle=Math.atan2((2*t-1)*.65,step)
+         item(chainLink,...point(t),1.56,1,1,rail,i%2?.33:1.19,0,angle)
+       }
+     },()=>{
+       for(let i=0;i<8;i++)rod(point(i/8),point((i+1)/8),.019,rail,'box')
+     }))
    }
    block((left+right)/2,z,span+.205,.123)
  }
  function station(key,id,i,stride){
    const isSfc=key==='sfc',video=key==='reel'
    const platform=video?'video':isSfc?'sfc':'n64'
-   const label=isSfc?'SUPER FAMICOM':'NINTENDO 64'
    const game=feature(key),title=titleFor(id)||game.title
    const info={...(isSfc&&title==='Bass Fishing No. 1'?feature('bass'):game),title,still:id,platform,...stream(id)}
    if(info.chapter==='mother'){
      info.jp='マザー3   /   EarthBound 64'
-     info.refs=['m96','tv','fam','next','rediscovery','timeline','vg','egm']
+     info.refs=['m96','tv','fam','motherTV','next','rediscovery','timeline','vg','egm']
      info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
    }else if(info.chapter==='zelda'){
      info.jp='ゼルダの伝説64   /   Video preview'
      info.refs=['z96','report','tv','fam','next','nms','vg2']
      info.text='Dan Owsen reported that Zelda was shown only on video. Watch the shield, the sword fight and the glowing Triforce. The November 1996 preview shows a much earlier design than the game released as Ocarina of Time in 1998.'
+   }else if(title==='Shining Scorpion'){
+     info.jp='ミニ四駆 シャイニングスコーピオン'
+     info.refs=['symbolic','scorpion','club']
+     info.text='Look for the Space World ’96 stamp in the November Famimaga 64 preview. Free Battle, Story and Race modes appear down the left side. The show guide lists this Super Famicom game twice, here in the Symbolic Zone and under ASCII at booth 24.'
+   }else if(info.chapter==='happy'){
+     info.jp='桃太郎電鉄HAPPY'
+     info.refs=['symbolic','shopMirror']
+     info.text='Hudson’s railway game appears beside the Game Boy section on page 23 of the guide. The CRT shows a 1996 Hudson promotion. You can compare it with the chapter at 3:58 on Nintendo’s shop tape. We don’t know which edit visitors saw.'
    }
    // A high bank of CRT receivers. The fascia names the platform.
    // Smaller strips carry each title, as in the Japanese broadcast.
-   box(0,1.168,0,stride-.005,2.336,1.202,'#363638')
    box(0,.62,.62,stride-.012,1.204,.081,'#484749')
    box(0,.084,.664,stride,.135,.009,'#201f24')
    box(0,1.211,.633,stride,.043,.266,silver)
@@ -79,14 +91,20 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    crt(0,1.694,.801,.977,id)
    box(0,2.447,.058,stride,.208,1.371,white)
    box(0,2.573,.053,stride,.043,1.41,edge)
-   if(i%2===0)panel(.13,2.441,.748,1.178,.143,isSfc?sign(label,white,ink,8.2):wordmark(8.2))
+   if(i%2===0){
+     if(isSfc)panel(.13,2.441,.748,1.166,.106,transfer('sfc',ink,[.218,.172,.782,.387]))
+     else panel(.13,2.441,.748,1.178,.143,wordmark(8.2))
+   }
    box(0,2.264,.735,1.045,.159,.078,edge)
    panel(0,2.262,.777,1.039,.146,sign(video?'ビデオ放映中':title,white,video?'#23242d':ink,7.6,!video))
-   panel(.353,1.116,.669,.596,.107,isSfc?sign(label,white,ink,6):wordmark())
+   if(isSfc){
+     box(.353,1.116,.665,.596,.107,.01,white)
+     panel(.353,1.116,.673,.555,.0917,transfer('sfc'))
+   }else panel(.353,1.116,.669,.596,.107,wordmark())
    if(!video){
     pedestal(platform,id,title,i,key)
     box(0,.984,2.001,.24,.082,.13,'#1a1a20')
-    panel(0,.871,2.096,.315,.184,railCard(key,title),0,-.246)
+    panel(0,.871,2.096,.315,.184,title==='Shining Scorpion'?printed('mini',1.712):railCard(key,title),0,-.246)
     // The count and seat locations are inferred from individual bays.
     const z=i%2?2.574:2.48
     stands.stool(-.064,z)
@@ -99,6 +117,9 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
   const count=contents.length,w=count*stride
   local(x,0,z,r,()=>{
    shadow(0,0,w*1.22,5)
+   // One uninterrupted cabinet back behind the separate bay fronts.
+   box(0,1.168,0,w-.005,2.336,1.202,'#363638')
+   b.wall(0,w-.005,2.336)
    for(let i=0;i<count;i++){
     const [key,id]=contents[i]
     local((i-(count-1)/2)*stride,0,0,0,()=>station(key,id,i,stride))
@@ -130,7 +151,7 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    }
    if(index>4){
     box(0,2.73,.72,2.9,.39,.062,white)
-    panel(0,2.73,.755,2.848,.382,sign('SUPER FAMICOM',white,ink,7))
+    panel(0,2.73,.756,2.156,.356,transfer('sfc'))
    }
    if(index<4){
      plant(-w/2-.37,1.968)
@@ -148,7 +169,7 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
   box(0,1.488,0,w,2.976,1.205,'#babac0')
   box(0,2.852,.684,w,.244,.189,'#f6f5ed')
   box(0,3.133,.762,3.04,.51,.11,edge)
-  panel(0,3.131,.823,2.97,.482,sign('GAME BOY',white,ink,5.67,true))
+  panel(0,3.131,.823,2.436,.427,transfer('gameboy'))
   portablePairs.forEach(([upper,lower],i)=>{
    local((i-(portablePairs.length-1)/2)*stride,0,0,0,()=>{
     const title=titleFor(lower)
@@ -159,7 +180,7 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
     surface(0,2.217,.653,.817,upper)
     box(0,1.55,.621,.826,.52,.032,'#cdc9c4')
     panel(0,1.55,.643,.816,.51,portableCard(title))
-    if(i%4===1)panel(0,2.852,.783,1.2,.164,sign('GAME BOY',white,ink,7,true))
+    if(i%4===1)panel(0,2.852,.783,1.035,.181,transfer('gameboy'))
     stands.counter(0,1.039,1.073,lower,.843,'gb')
     stop(0,1.517,info,3.78)
    })
