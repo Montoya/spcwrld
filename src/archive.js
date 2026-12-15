@@ -1,8 +1,13 @@
 import reels from './reels.json' with {type:'json'}
 const root='https://web.archive.org/web/19961222150158/http://www.nintendo.com/newsroom/features/show/'
+export const stadiumURL='https://archive.org/details/64-19961128'
+export const stadiumFile="64マリオスタジアム　1996年11月28日 [foqQ2axOfpI].mp4"
 export const tvURL='https://archive.org/details/game-catalogue-2-1996-12-11'
 export const guide='https://archive.org/details/nintendo-64-96-images'
 export const sources={
+  stadium:['64 Mario Stadium · 28 November 1996',stadiumURL],
+  stadiumMirror:['64 Mario Stadium · YouTube copy','https://www.youtube.com/watch?v=foqQ2axOfpI'],
+  nico96:['NINTENDO64 Space World ’96 · panel and show floor','https://archive.org/details/niconico-sm9026786'],
   shopMirror:['Super Famicom Major Software Collection · Galka, Niconico','https://www.nicovideo.jp/watch/sm23141734'],
   logo:['Space World ’96 · vector lettering by ZZT32','https://commons.wikimedia.org/wiki/File:SpaceWorld96.svg'],
   next:['Next Generation · US, February 1997, pp. 18–20','https://archive.org/details/nextgen-issue-26/page/n19/mode/2up'],
@@ -51,7 +56,7 @@ export const sources={
 }
 export const photoLink=id=>root+id+'.jpg'
 
-export const panelFilm=4, floorFilm=5, tvFilm=6, shopFilm=7
+export const panelFilm=4, floorFilm=5, tvFilm=6, shopFilm=7, stadiumFilm=8
 // Chapter markers supplied by the archivist of this in-store cassette.
 export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337}
 export const shopEnds={'13-dkk':137,'13-quest':237,'13-train':336}
@@ -64,7 +69,8 @@ export const films=[
   {name:'Miyamoto and the 64DD',type:'YouTube',duration:'03:38',id:'1ZXA2pzrLlo',desc:'Part of the opening discussion. Shigeru Miyamoto talks through demonstrations on the stage screen. At 2:38 the camera cuts to the giant controller, 64DD hardware and prototype vibration accessory.'},
   {name:'On the show floor',type:'YouTube',duration:'01:03',id:'d9mg4KpzcpM',start:225,end:288,url:sources.floorFilm[1],desc:'The MPEG Special vol. 4 recording, presented by Hard4Games. Look for the stacked drive units at 3:51 and SETA’s display at 4:09. This segment ends before the promo reel.'},
   {name:'Game Catalogue II',type:'Internet Archive',duration:'25:00',url:tvURL,stream:'https://archive.org/download/game-catalogue-2-1996-12-11/'+encodeURIComponent('ゲームカタログ２　1996年12月11日-cpTLXvHT8rE.mp4'),desc:'A Japanese TV crew visits on 24 November. The floor reports start at 1:30, 6:02 and 10:25. Look for the Mario Kart pedestals, SETA’s time trial, then the video, Super Famicom and Game Boy rows. This episode also includes unrelated studio segments.',start:90},
-  {name:'Super Famicom · Autumn/Winter ’96',type:'YouTube',duration:'4 chapters',id:'NIsdzP9VHsA',url:shopURL,desc:'A Japanese shop tape preserved by wadelyjp. Super Donkey Kong 3 starts at 0:37, Dragon Quest III at 2:18, Momotaro Dentetsu HAPPY at 3:58 and Shining Scorpion at 5:37. All four titles were in the exhibition guide. Use of this particular tape at the show is unconfirmed.'}
+  {name:'Super Famicom · Autumn/Winter ’96',type:'YouTube',duration:'4 chapters',id:'NIsdzP9VHsA',url:shopURL,desc:'A Japanese shop tape preserved by wadelyjp. Super Donkey Kong 3 starts at 0:37, Dragon Quest III at 2:18, Momotaro Dentetsu HAPPY at 3:58 and Shining Scorpion at 5:37. All four titles were in the exhibition guide. Use of this particular tape at the show is unconfirmed.'},
+  {name:'64 Mario Stadium',type:'Internet Archive',duration:'26:15',url:stadiumURL,stream:'https://archive.org/download/64-19961128/'+encodeURIComponent(stadiumFile),poster:'stadium-48',excerpt:'stadium-floor',desc:'The 28 November 1996 episode opens at the exhibition. Watch the booth tour from 4:18, the rotating photo cube at 7:24, the Game Boy wall at 12:43 and the Mario Kart final from 20:37. The original commercials are included.'}
 ]
 export const slides=[
   ['22 November 1996','How would the Nintendo 64 change games?','After a promotional tape, moderator Hisakazu Hirabayashi put the question to five people building the system and its software. The conversation lasted about 90 minutes.'],

@@ -9,7 +9,8 @@ export function mediaLimits({mobile=false,cores,memory,saveData=false}={}){
 const nav=globalThis.navigator
 export const device=mediaLimits({
  mobile:!!nav?.userAgentData?.mobile||/Android|iPhone|iPad|iPod/i.test(nav?.userAgent)||
-   (nav?.maxTouchPoints>0&&(nav?.platform==='MacIntel'||Math.min(globalThis.innerWidth,globalThis.innerHeight)<=540)),
+   (nav?.maxTouchPoints>1&&nav?.platform==='MacIntel')||
+   (nav?.maxTouchPoints>0&&Math.min(globalThis.innerWidth,globalThis.innerHeight)<=540),
  cores:nav?.hardwareConcurrency,memory:nav?.deviceMemory,saveData:nav?.connection?.saveData
 })
 

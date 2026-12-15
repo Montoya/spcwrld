@@ -10,7 +10,10 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--performance')){
+ if(process.argv.includes('--approach')){
+   const {approachCheck}=await import('./approach.mjs')
+   await approachCheck(browser,base)
+ }else if(process.argv.includes('--performance')){
    const {performanceCheck}=await import('./performance.mjs')
    await performanceCheck(browser)
  }else if(process.argv.includes('--programs')){

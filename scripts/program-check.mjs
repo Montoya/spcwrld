@@ -1,10 +1,32 @@
 // Works against either the development server or a built preview. Keep
 // third-party players offline and exercise the Archive fallback with real video.
 import assert from 'node:assert/strict'
-import { films, panelFilm, tvFilm } from '../src/archive.js'
+import { films, panelFilm, tvFilm, stadiumFilm } from '../src/archive.js'
 
 export async function programCheck(browser, base) {
   const errors = []
+  if (process.argv.includes('--online')) {
+    for (const mobile of [false,true]) {
+      const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1220,height:750},isMobile:mobile,hasTouch:mobile})
+      page.on('pageerror',e=>errors.push(e.message))
+      await page.goto(new URL('#theater',base).href)
+      const press=selector=>page.locator(selector)[mobile?'tap':'click']()
+      await press('#action')
+      await press('[data-film="'+stadiumFilm+'"]')
+      if(!mobile)await press('#sit')
+      const film=page.locator('#projection video')
+      await page.waitForFunction(()=>document.querySelector('#projection video')?.currentTime>.4,null,{timeout:30000})
+      const data=await film.evaluate(v=>({src:v.currentSrc,duration:v.duration,mode:v.dataset.playback}))
+      console.log('Stadium stream',mobile?'mobile':'desktop',data)
+      assert.equal(data.mode,'stream')
+      assert.ok(Math.abs(data.duration-1575)<1)
+      await film.evaluate(v=>{v.currentTime=280})
+      await page.waitForFunction(()=>{const v=document.querySelector('#projection video');return v.currentTime>280.4&&!v.seeking})
+      await page.screenshot({path:'/tmp/sw-stadium-'+(mobile?'mobile':'desktop')+'.jpg',quality:92})
+      await press('#leave')
+      await page.close()
+    }
+  }
   const page = await browser.newPage({ viewport: {width:390,height:844}, isMobile:true, hasTouch:true })
   page.setDefaultTimeout(12000)
   page.on('pageerror', (e) => errors.push(e.message))

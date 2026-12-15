@@ -10,7 +10,7 @@ import {gameIndex} from './game-index.js'
 import {rooms,seatPose} from './theater.js'
 import {archiveScreen,cabinetCut} from './projection.js'
 import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
-import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,shopChapters,shopEnds,shopURL} from './archive.js'
+import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,shopChapters,shopEnds,shopURL} from './archive.js'
 import {pathFor} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
@@ -268,7 +268,7 @@ let original=null
 $('#action').onclick=inspect
 function program(){
  const press=room==='press'
- const order=press?[panelFilm,3,tvFilm,floorFilm,0,1,2,shopFilm]:[tvFilm,0,shopFilm,1,2,floorFilm,panelFilm,3]
+ const order=press?[panelFilm,3,stadiumFilm,tvFilm,floorFilm,0,1,2,shopFilm]:[tvFilm,stadiumFilm,0,shopFilm,1,2,floorFilm,panelFilm,3]
  const roomNote=`<p class="note">${press?'The six places at the table follow the press photographs. The room location and seating are estimated.':'This stage hosted the public tournament. The film program and audience seating are additions to the reconstruction.'} Full videos require a connection to the host.</p>${comparison(room)}`
  const choices=order.map(i=>{
    const {name,type,duration}=films[i]

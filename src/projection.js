@@ -1,4 +1,5 @@
 import {demoPath} from './crt.js'
+import {device} from './quality.js'
 import {chapters} from './archive.js'
 import {sequenceFor} from './paper.js'
 import {pathFor} from './displays.js'
@@ -53,7 +54,7 @@ export function archiveScreen(container,film,from,chapter,describe){
  function clear(){
    clearTimeout(timer)
    if(!active)return
-   active.onerror=null;active.onplaying=null;active.onloadedmetadata=null
+   active.onerror=null;active.onplaying=null;active.onloadedmetadata=null;active.oncanplay=null
    active.pause();active.removeAttribute('src');active.load()
    active=null
  }
@@ -63,11 +64,12 @@ export function archiveScreen(container,film,from,chapter,describe){
    active=video
    video.controls=true;video.playsInline=true
    video.dataset.playback=local?'excerpt':'stream'
-   video.title=local?chapters[fallback][0]:film.name
+   video.title=local&&!film.excerpt?chapters[fallback][0]:film.name
+   if(film.poster)video.poster=import.meta.env.BASE_URL+'references/'+film.poster+'.jpg'
    container.replaceChildren(video)
    if(local){
      describe(video.title+' · Local excerpt')
-     video.src=demoPath(fallback)
+     video.src=film.excerpt?import.meta.env.BASE_URL+'references/'+film.excerpt+'.mp4':demoPath(fallback,device.compact)
      video.onerror=()=>{
        container.innerHTML='<div class="slide"><p>This recording could not play. Open the original with Source or return to the program.</p></div>'
      }

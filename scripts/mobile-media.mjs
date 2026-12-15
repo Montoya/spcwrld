@@ -17,11 +17,13 @@ for(const [name,reel] of Object.entries(reels)){
  run('-i','public/reels/'+name+'.jpg','-vf','scale=768:-1:flags=area','-q:v','5','-frames:v','1',sheet)
  const maximum=name==='zelda'?448:352
  const rate=name==='zelda'?'640k':'400k'
+ // Preserve the source timing and avoid 60 Hz texture uploads on phones.
+ const maxFPS=['bgb','dkk','jleague','manhole','maui','pin'].includes(name)?',fps=30':''
  run('-i',original,'-map','0:v:0','-map','0:a:0?','-map_metadata','-1',
-   '-vf',"scale='min("+maximum+",iw)':-2:flags=lanczos,setsar=1",'-pix_fmt','yuv420p',
+   '-vf',"scale='min("+maximum+",iw)':-2:flags=lanczos,setsar=1"+maxFPS,'-pix_fmt','yuv420p',
    '-c:v','libx264','-preset','medium','-crf','23','-maxrate',rate,'-bufsize',rate,
    '-g','60','-movflags','+faststart','-c:a','aac','-ac','1','-b:a','64k',dest)
- if(statSync(original).size<=statSync(dest).size)copyFileSync(original,dest)
+ if(!maxFPS&&statSync(original).size<=statSync(dest).size)copyFileSync(original,dest)
  console.log(name,statSync(dest).size,statSync(sheet).size,reel.silent?'silent':'audio')
 }
 // The same CC0 crowd recording, at a lower sample rate and bitrate. Keep
