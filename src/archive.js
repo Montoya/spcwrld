@@ -57,6 +57,10 @@ export const sources={
 export const photoLink=id=>root+id+'.jpg'
 
 export const panelFilm=4, floorFilm=5, tvFilm=6, shopFilm=7, stadiumFilm=8
+// Episode cues lead into the booth shot, before the program cuts to game footage.
+const stadiumBooths={3:276,9:258,12:343,13:298,20:384,23:322,25:364}
+const stadiumZones={dd:409,gb:763,sfc:118,bass:146,kart:1237}
+export const stadiumCue=t=>reels[t.chapter]?.stageStart??stadiumBooths[t.id]??stadiumZones[t.key]
 // Chapter markers supplied by the archivist of this in-store cassette.
 export const shopChapters={'13-dkk':37,'13-quest':138,'13-train':238,'13-mini':337}
 export const shopEnds={'13-dkk':137,'13-quest':237,'13-train':336}
@@ -85,27 +89,27 @@ export const slides=[
 const exhibitors=[
  ['SETA',1444,1553,645,1,'Morita Shogi 64','SETA advertised Rev Limit time trials at 11 a.m. and 1 p.m. Tickets were handed out 30 minutes before each race. Dan Owsen tried two tracks. Nearby, Morita Shogi 64 used a modem built into a cartridge.','board'],
  ['Konami',1337,1436,645,1,'J.League Perfect Striker','Konami’s Katsuya Nagae described recording 500 commentary calls. The soccer game was one of the hits singled out by Nintendo’s Dan Owsen.','field'],
- ['Tomy',1274,1330,645,1,'Macross','The catalogue marks Tomy’s N64 project as a video exhibit. Its other listing, a horse racing title, was for Game Boy.','sky'],
+ ['Tomy',1274,1330,645,1,'Macross','The sign reads Macross Another Dimension. The floor report shows a video high on a black wall, another screen tilted up below it and a blue bank of Game Boy stations to the right. Tomy’s handheld entry was a horse racing game.','sky'],
  ['Imagineer',1025,1216,645,1,'Pro Yakyuu King','Nintendo’s photographs show a baseball diamond spread across a wall of four monitors. Owsen especially liked the camera cuts on close plays.','field'],
- ['Victor',1048,1158,512,-1,'Mission: Impossible','The catalogue paired this N64 video preview with a Super Famicom fishing game. Look for the green video designation in the guide.','city'],
- ['Banpresto',1166,1216,512,-1,'Dragon Knight 4','This Super Famicom title shared the catalogue with a new N64 project, Super Robot Spirits. Its listing has a “Now Printing” placeholder, so there is no reconstruction of that screen here.','sky'],
+ ['Victor',1048,1158,512,-1,'Mission: Impossible','The guide pairs the Mission: Impossible video with a Super Famicom fishing game. The 28 November broadcast credits Pack-In-Soft in its quiz about the Nintendo 64 preview.','city'],
+ ['Banpresto',1166,1216,512,-1,'Dragon Knight 4','Banpresto also showed a Super Robot Spirits video for Nintendo 64. Famimaga 64 confirmed the screening after the event. The guide printed a placeholder, and we have yet to identify the actual film.','sky'],
  ['Human',1274,1384,512,-1,'Human Grand Prix','The guide’s picture was still pending. The image on this monitor comes from Electronic Gaming Monthly’s account of the show. Owsen struggled until he tried slowing down by shifting gears. He compared the controls to the gear selectors on a Formula One steering wheel.','road'],
  ['Jaleco',1392,1447,512,-1,'Tetris Plus','The handheld puzzle game shared a catalogue spread with N64 releases. The event covered three generations of Nintendo hardware.','gb'],
  ['Acclaim Japan',1454,1553,512,-1,'Turok','Acclaim advertised a jungle booth with eight playable units, a 60-inch monitor and three daily events. Dan Owsen tried the game and wrote about adjusting to its sensitive controls. A French photograph shows the suspended cube. Edge photographed the white sloping kiosks. Their order is estimated.','city'],
  ['Koei',1537,1576,474,1,'Mahjong 64','The guide marks this provisional mahjong title for a video presentation. Famimaga 64 printed screenshots in December. Club Nintendo México’s reporters said they could not find the display.','board'],
  ['Capcom',1480,1529,474,1,'Street Fighter Zero 2','The EGM team reported that Capcom was showing Super Famicom games here. The guide also lists Pinocchio.','city'],
  ['Hudson',1398,1473,474,1,'Super Bomberman 5','The British press photographed Dual Heroes in use, though the guide lists it as a video. Club Nintendo México could not find Power League 64. The guide lists a soccer video here too.','board'],
- ['Bottom Up',1335,1390,474,1,'64 Ōzumō','The guide lists this provisional title as a video. German and British magazines covered it, though Club Nintendo México’s reporters could not find it.','field'],
+ ['Bottom Up',1335,1390,474,1,'64 Ōzumō','The TV crew pans from the 64 Ōzumō listing up to the monitor under Bottom Up’s sign. The guide marks this as a video. The covered console here is an inference from other displays. The shot leaves the hardware out of view.','field'],
  ['GameBank',1274,1327,474,1,'Hexen','Owsen was disappointed by the frame rate of this early port from PC, but he singled out its split-screen multiplayer mode.','city'],
  ['Sammy',1160,1216,474,1,'Jissen Pachi-Slot Hisshōhō! Twin','Alongside its Super Famicom software, Sammy had a dedicated controller in the guide’s peripheral section.','board'],
  ['Compile',991,1152,474,1,'Pocket Puyo Puyo Tsū','Compile ran a Game Boy tournament here. Its newsletter shows prizewinners beside two high monitors and sloping play desks. We mirrored those two stations across the awards area. The far side, colors and exact number of sets are estimates.','gb'],
  ['Epoch',991,1043,345,-1,'Doraemon','Dan Owsen tried an early 3D platform game here. His report questioned the camera, a new design problem in the move to 3D.','city'],
  ['Coconuts Japan',1050,1136,345,-1,'Pachio-kun Game Gallery','The catalogue’s handheld collection sits beside a Super Famicom entry from this publisher.','gb'],
  ['Bandai',1144,1216,345,-1,'Detective Conan','Bandai’s page focused on licensed Game Boy titles. The printed guide marked the detective adventure with a provisional name.','gb'],
- ['Japan System Supply',1274,1334,345,-1,'Chameleon Twist','Two N64 projects, Chameleon Twist and Cavalry Battle 3000, appeared next to each other in the guide.','city'],
+ ['Japan System Supply',1274,1334,345,-1,'Chameleon Twist','Blue Japanese lettering and a yellow wall identify Japan System Supply in the TV report. The guide pairs Chameleon Twist with Cavalry Battle 3000. The placement of the second game is an estimate.','city'],
  ['Enix',1342,1426,345,-1,'Wonder Project J2','Owsen described an unusual way to play. You influenced the central character’s decisions instead of steering her directly.','city'],
  ['Athena',1433,1492,345,-1,'Pro Mahjong Kiwame 64','Famimaga 64 listed a video preview of Athena’s mahjong game. Club Nintendo México’s reporters could not locate it in the hall. This station follows the advance listing.','board'],
- ['Video System',1499,1576,345,-1,'3D Shooting','The guide used a provisional title. Owsen called the project Sonicwings Assault in his report and described it as a video-only preview.','sky'],
+ ['Video System',1499,1576,345,-1,'3D Shooting','The guide called this project 3D Shooting. Both monitors under Video System’s sign show the Sonic Wings Assault title in the broadcast. Dan Owsen described a video-only preview.','sky'],
  ['ASCII',1406,1494,306,1,'Mini 4WD Shining Scorpion','ASCII listed two miniature racing games. Shining Scorpion was for Super Famicom and also appeared in the Symbolic Zone. The Game Boy title on the same page was a separate project.','road'],
  ['Kemco',1294,1399,306,1,'Blade & Barrel','Owsen reports that visitors could play on the first day. On the following two days the game appeared only on video. Look for the split-screen view on the CRT.','sky'],
  ['J-Wing',1070,1143,306,1,'Mini 4 Boy','A full-page guidebook advertisement promoted this Game Boy racing game with exploded diagrams of miniature cars.','gb'],
@@ -113,7 +117,7 @@ const exhibitors=[
 ]
 export const booths=exhibitors.map(([name,l,r,f,dir,title,text,theme],i)=>({
   name,id:i+1,x:(l+r)/20-107,w:(r-l)/10,z:f/10-65,dir,title,text,theme,
-  refs:['guide', ...(i===15?['compile']:i===6?['egm']:i===8?['acclaim','edge','plus']:i===0?['seta','tv','report','prototype']:i===1?['konami','tv']:[]), ...([1,2].includes(i+1)?['panel',...(i===0?['floorFilm']:[])]:[4,25].includes(i+1)?['photos','report']:[11].includes(i+1)?['egm']:[5,7,9,12,14,17,21,23,25].includes(i+1)?['report']:[])]
+  refs:['guide', ...(stadiumBooths[i+1]||i===4?['stadium']:[]), ...([1,3,7,23].includes(i+1)?['nico96']:[]), ...(i===15?['compile']:i===6?['egm']:i===8?['acclaim','edge','plus']:i===0?['seta','tv','report','prototype']:i===1?['konami','tv']:[]), ...([1,2].includes(i+1)?['panel',...(i===0?['floorFilm']:[])]:[4,25].includes(i+1)?['photos','report']:[11].includes(i+1)?['egm']:[5,7,9,12,14,17,21,23,25].includes(i+1)?['report']:[])]
 }))
 export const games={
  kart:['Mario Kart 64','マリオカート64','road','At peak times the wait approached an hour. Four players could race on a single television. Nintendo’s photos show separate controller stands in front of the CRTs and a tournament on the big screen.',['stations','photos','report']],
@@ -127,7 +131,7 @@ export const games={
  sfc:['Super Famicom','スーパーファミコン','city','The Symbolic Zone listed eight Super Famicom titles, including Dragon Quest III, Super Bomberman 5 and a bass fishing game. The older console still commanded an entire bank of displays.',['symbolic']],
  gb:['Game Boy','ゲームボーイ','gb','The guide lists five handheld games in this zone, among them Game Boy Gallery and Bomberman GB 3. Elsewhere it promotes the slim Game Boy Pocket as a gift.',['symbolic']],
  rumble:['Prototype vibration pack','振動パック','hardware','An early vibration accessory fitted into the expansion socket behind the controller. Visitors could feel it in Star Fox 64 and Blast Dozer. Nintendo of America called it the Jolting Pack. The display here is based on the close-up at 2:55 in the panel film. Its position beside the drive is approximate.',['report','panel','floorFilm']],
- dd:['64DD demonstration','体験コーナー','cube','Staff mapped visitors’ photos onto a rotating cube. Try it with a photo of your own. Club Nintendo México photographed the four-part image on the big screen. Next Generation caught a diagram there. Howard Lincoln also described Super Mario 64 running from disk at the show, but the screen is unknown. The famous dinosaur demo of the graphics tool Creator dates to the previous exhibition in 1995.',['next','interview','lincoln','disk','creator','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
+ dd:['64DD demonstration','体験コーナー','cube','Staff mapped visitors’ photos onto a rotating cube. Try it with a photo of your own. Club Nintendo México photographed the four-part image on the big screen. Next Generation caught a diagram there. Howard Lincoln also described Super Mario 64 running from disk at the show, but the screen is unknown. The famous dinosaur demo of the graphics tool Creator dates to the previous exhibition in 1995.',['stadium','nico96','next','interview','lincoln','disk','creator','report','controller','console','floorFilm','edge','club','egm','trade','retro']],
  reel:['Video previews','ビデオ出展','sky','The sign above the CRT in the TV report reads “Video playing.” Some games here, including Zelda 64, appeared only on video. Others also had playable demos. Rare’s Tim Stamper recalled a Project Dream teaser that may have been prepared for this show. Whether visitors saw it remains unclear.',['clips','report','next','dream']]
 }
 export function feature(key){

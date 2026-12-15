@@ -51,7 +51,7 @@ export function gameList(games) {
     '',
     '“Demo station” means a controller is on the reconstructed stand. “Video preview” means the selected screen is for viewing. No game software runs in this museum. A title may have appeared in several formats during the three days. The surviving records establish some placements more confidently than others.',
     '',
-    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 20 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating. Their observations concern individual displays. Other evidence sometimes establishes that a trailer existed. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
+    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 20 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
     '',
   ]
   for (const [system, label] of Object.entries(systems)) {

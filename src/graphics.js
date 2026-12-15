@@ -3,12 +3,13 @@ import {paint,white,ink,sign} from './art.js'
 // Scans of PRINTED signs and catalogue listings. See scripts/graphics.json
 // for page, rotation and crop. Never used to generate gameplay imagery.
 const sheets=new Map()
+const vectorSigns=new Set(['imagineer','capcom','banpresto'])
 function sheet(name){
  if(!sheets.has(name)){
    const photo=new Image()
    photo.decoding='async'
    photo.fetchPriority='low'
-   photo.src=(import.meta.env?.BASE_URL||'./')+'signs/'+name+'.jpg'
+   photo.src=(import.meta.env?.BASE_URL||'./')+'signs/'+name+(vectorSigns.has(name)?'.svg':'.jpg')
    sheets.set(name,photo)
  }
  return sheets.get(name)
@@ -18,7 +19,8 @@ const parts={
  'n64-word':['n64',.033,0,.945,.211],
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
- 'imagineer-mark':['imagineer',0,0,.167,.682]
+ 'imagineer-word':['imagineer',0,.738,1,.262],
+ 'banpresto-mask':['banpresto',.086,.421,.83,.571]
 }
 
 function mountTurok(c,photo,w,h){
@@ -112,7 +114,7 @@ export function transfer(name,inkColor='',crop=[0,0,1,1]){
 export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
 // Extracts of period advertising. Print dimensions and sign positions
 // remain estimates unless the stand itself appears in a photograph.
-const headers={4:'imagineer',11:'capcom',12:'hudson',19:'bandai',20:'jss',24:'ascii',25:'kemco',26:'jwing'}
+const headers={4:'imagineer-word',11:'capcom',12:'hudson',19:'bandai',20:'jss',24:'ascii',25:'kemco',26:'jwing'}
 export function header(id,name,color,ratio,reverse=false){
  if(headers[id])return printed(headers[id],ratio)
  return reverse?sign(name.toUpperCase(),color,white,ratio,true):sign(name.toUpperCase(),white,color,ratio,true)

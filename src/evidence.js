@@ -49,6 +49,14 @@ function tv(sec,caption){
  const ref=stamp(sec)
  return {id:'day-'+sec.toFixed(1),name:'Game Catalogue II · Japan',date:'11 Dec 1996',ref,url:tvURL+'?start='+Math.floor(sec),caption}
 }
+function broadcast(source,sec,caption){
+ const tvShow=source==='stadium'
+ const [credit,url]=sources[tvShow?'stadium':'nico96']
+ return {id:source+'-'+sec,name:tvShow?'64 Mario Stadium · Japan':credit,
+   date:tvShow?'28 Nov 1996':'1996',ref:stamp(sec),url:url+'?start='+Math.floor(sec),caption}
+}
+const stadium=(sec,caption)=>broadcast('stadium',sec,caption)
+const nico=(sec,caption)=>broadcast('nico',sec,caption)
 const rows=noa(7,'Illuminated fins mark the rows of monitors. At the far end, the tournament screen faces the length of the aisle.')
 const cabinets=tv(194,'Each baseball station has its own CRT, stand, printed play instructions and hardware under a clear cover.')
 const hall=pageRef('joy',25,'Looking down the Nintendo 64 aisle toward the event stage. Notice the rail in front of the console stands.','joy-hall')
@@ -109,7 +117,7 @@ const collections={
  3:[pageRef('plus',44,'The French preview of the provisional Macross game.'),pageRef('vg02',14,'A second report from Germany includes an image from the Macross preview.')],
  4:[noa(11,'A baseball image spans four monitors, with a separate hardware stand in front.'),pageRef('plus',42,'The sports game presented by Imagineer alongside the baseball game.'),pageRef('plus',43,'The French report on the racing preview.'),cabinets],
  5:[pageRef('nms53',56,'The British pull-out devoted half a page to Mission: Impossible.'),pageRef('mex97',29,'The Mexican report identifies the publisher and shows several locations.')],
- 6:[pageRef('fam12',14,'The small photograph on the lower left shows Banpresto’s stand. The guide had a placeholder for Super Robot Spirits.'),pageRef('mex97',33,'The lower part of the page features Dragon Knight 4.')],
+ 6:[pageRef('fam12',14,'The lower left photograph shows Banpresto’s stand. The report confirms a Super Robot Spirits video even though the guide printed a placeholder.'),pageRef('mex97',33,'The lower part of the page features Dragon Knight 4.')],
  7:[pageRef('mex97',30,'An early racing screenshot in the report, printed even though the guide lacked a picture.'),pageRef('vg01',31,'A German photograph shows the Human Grand Prix projection behind spectators.')],
  8:[tv(374,'Jaleco’s sign beside the main thoroughfare, opposite Hudson.'),pageRef('mex97',36,'Two handheld puzzle screens in the Tetris Plus report.')],
  9:[pageRef('plus',36,'Foliage around the large video screen, a suspended white Turok cube and the event notice on the floor.','fr-acclaim'),pageRef('edge',7,'The white sloping kiosks on the left were used to play Turok. On the right is a Nintendo upright.','edge-pods'),pageRef('swguide',10,'The ad promises eight playable stations, a 60-inch monitor and three daily events.'),pageRef('vg01',29,'The German team also photographed the jungle booth.'),pageRef('plus',36,'The complete French page shows Turok and the Game Boy bank.')],
@@ -131,6 +139,68 @@ const collections={
  25:[noa(14,'Two large monitors, a smaller one below and the title board above. The title screen was visible on all three at this moment.'),pageRef('vg01',31,'The German photo catches the wall playing the helicopter footage.'),pageRef('mex97',28,'Multiple pictures from the split-screen demonstration.')],
  26:[pageRef('swguide',14,'The right-hand page is J-Wing’s Mini 4 Boy advertisement. The small blue logotype at the bottom appears on this stand.'),pageRef('mex97',36,'Mini 4 Boy appears beside the other Game Boy titles.')],
  27:[pageRef('mex97',34,'The last paragraph of the Super Famicom section lists Culture Brain’s games.')]
+}
+// Keep each frame with the station it documents. A source caption can
+// identify features that are outside the frame or still uncertain.
+collections.hall.push(stadium(48,'The opening shot looks down an aisle between the publisher stands.'))
+collections.stage.push(
+ stadium(76.2,'Checkered flags and the tournament title above the stage truss.'),
+ stadium(533,'The television quiz used two semicircular sets and a square bank of screens.'),
+ stadium(1239,'Four competitors share the television picture during the final.'))
+collections.kart.push(collections.stage.at(-1))
+collections.sfc.push(stadium(119,'The Super Famicom bank with its long, curved fabric panels and individual title cards.'))
+collections.bass.push(
+ stadium(147.4,'The placard above the set identifies Bass Fishing No. 1. The crew filmed this picture across the aisle.'),
+ stadium(164.8,'The catch record fills the right side of the screen. The camera also caught the edge of the cabinet.'))
+collections.gb.push(
+ stadium(764.2,'Raised letters on the uninterrupted white Game Boy header above the CRTs.'),
+ stadium(768.5,'A second row of screens faces upward. Players stand along the sloping desks.'))
+collections.dd.splice(2,0,
+ stadium(409.7,'The hanging controller viewed from below, with the mounting truss behind it.'),
+ stadium(426.2,'The standalone drive, two disks and a Nintendo 64 attached to a second drive.'),
+ stadium(444.9,'A visitor’s photograph turns with the cube on the 64DD screen.'),
+ nico(160,'The wide shot shows upright demonstration units on both sides of the hanging controller.'))
+collections.rumble.push(nico(176.5,'A controller with the vibration pack attached sits under glass beside the loose accessory.'))
+collections[1].push(
+ nico(180.6,'SETA’s blue illuminated lettering over the angled terminals.'),
+ nico(195.3,'Morita Shogi 64 on the large display. The report describes text chat during a match.'))
+collections[3].unshift(
+ nico(203.45,'Macross Another Dimension above the starry wall. The lettering in the reconstruction comes from this frame. Human’s sign is visible behind it.'),
+ nico(201.03,'A high screen and a lower sloping monitor on the left. Look for the pale blue Game Boy section under the red TOMY letters.'),
+ nico(205.38,'A small Nintendo 64 sign identifies the preview. A printed sheet hangs beside the upper screen.'),
+ stadium(276.4,'The illuminated TOMY sign bridges the two sections.'),
+ stadium(277.2,'Two upper Game Boy monitors and the poster separating them from the space scene.'),
+ stadium(280.5,'A second camera looks up at the Macross sign.'))
+collections[5].unshift(stadium(705.5,'The quiz labels Mission: Impossible with the Japanese name Pack-In-Soft. The following sequence supplies the reconstruction’s video.'))
+collections[7].unshift(nico(203.45,'The Human Entertainment sign rises above the Tomy booth across the partition.'))
+collections[9].push(stadium(259,'The wide Turok sign and two Nintendo 64 squares sit above the large video display, framed by greenery.'))
+collections[12].push(stadium(343.6,'The Hudson name spans a truss above the row of monitors.'))
+collections[13].unshift(
+ stadium(302.1,'The sumo preview under the BOTTOM UP sign. The camera cuts away before showing any equipment below the set.'),
+ stadium(298.45,'The camera first shows the sheet headed 64 Ōzumō, then tilts up to the booth.'))
+collections[20].unshift(
+ stadium(385.38,'Blue Japanese lettering over the yellow Japan System Supply wall.'),
+ stadium(387.7,'The sloping monitors sit below the wall displays. The panel on the far left shows the Chameleon Twist name.'))
+collections[23].unshift(
+ stadium(322.94,'Two monitors show the Sonic Wings Assault title under the Japanese Video System sign.'),
+ nico(207.5,'A second camera captured the blue V and the Japanese lettering head on.'))
+collections[25].push(
+ stadium(364.2,'The blue KEMCO sign above the Game Boy section.'),
+ stadium(369.6,'The two high monitors and the smaller set below are all showing Blade & Barrel.'))
+
+// The Japanese promotional tape retains its own soundtrack and release
+// cards. It belongs with the historical material in the viewer.
+const capcomCuts={
+ zero2:[442.08,452.80,'Street Fighter Zero 2'],
+ pin:[456.12,466.55,'Pinocchio'],
+ maui:[466.95,476.90,'Donald Duck in Maui Mallard']
+}
+function capcomPreview(chapter){
+ const [a,b,title]=capcomCuts[chapter]
+ return {id:'cfc-'+chapter,video:'cfc-'+chapter+'.mp4',duration:Number((b-a).toFixed(1)),
+   name:'Capcom Friendly Club · Video 3',date:'Dec 1996',ref:stamp(a),
+   url:archive+'capcom-friendly-club-cfc-style-volume-3?start='+Math.floor(a),
+   caption:'Capcom’s Japanese Super Famicom promotion for '+title+' includes the sales card and the original narration. This tape circulated after Space World.'}
 }
 // A timecode identifies the documentary fallback image separately from
 // the clip that takes over after playback has started.
@@ -161,7 +231,7 @@ export function posterCredit(id,title='this station'){
 }
 export function printSources(t){
  const key=reelFor(t.still)
- if(!t.still||key&&reels[key].source!=='capture')return []
+ if(!t.still||typeof t.still==='number'||key&&!reels[key].primary)return []
  const credits=sequenceFor(reels[key]?.primary??t.still).map(id=>posterCredit(id,t.displayTitle||t.title))
  return [...new Map(credits.map(item=>[item.id,item])).values()]
 }
@@ -173,7 +243,7 @@ export function evidenceFor(t){
  const list=collections[chapter==='mother'||chapter==='zelda'?chapter:t.key||t.id]||[]
  const items=[...(t.upright?collections.upright:[]),...list,...printSources(t)]
  const recording=reels[chapter]
- if(recording?.source==='capture'){
+ if(recording?.primary){
    const [start]=recording.excerpt
    items.unshift({id:'clip-'+chapter,poster:t.still,video:chapter+'.mp4',demo:true,
      name:recording.credit,date:recording.ref,ref:cutTimes(recording),
@@ -190,6 +260,7 @@ export function evidenceFor(t){
    const film={id:'Q5rxcDe6TQ4',author:'Nintendo',caption:'Nintendo’s recording of the Japanese Super Famicom game, reissued on the Wii U Virtual Console. The title in Japan was Street Fighter Zero 2.'}
    items.splice(1,0,{id:'comparison-'+film.id,youtube:film,poster:t.still,name:film.author,date:'19 Aug 2014',ref:'Japanese version',caption:film.caption,url:watchURL(film)})
  }
+ if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
  if(t.id===16)items.unshift(awards)
  if(chapter==='mother'||chapter==='zelda'||t.key==='reel')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){

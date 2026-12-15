@@ -27,6 +27,8 @@ try fm.createDirectory(at: directory, withIntermediateDirectories: true)
 let selected = CommandLine.arguments.dropFirst(3)
 for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name) {
     let entry = reels[name]!
+    // scripts/broadcast.mjs handles the original Matroska transfer.
+    if entry.source == "stadium" { continue }
     var media: AVAsset = inputs[entry.source == "tv" ? 1 : 0]
     let clean = entry.source == "zelda96" || entry.source == "mother96"
     let wide = entry.source == "zelda96"

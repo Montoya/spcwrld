@@ -295,6 +295,13 @@ export function createWorld(){
  }else if(id===25){
  crt(a,2.016,-1.081,1.56,idImage)
  }else{
+ if(id===4){
+   // The right wing in the NOA photograph has the stacked, red 1992
+   // Imagineer emblem on a square white lightbox over the small CRT.
+   box(a,3.273,-2.566,3.31,4.244,.401,'#a33c19')
+   box(a,4.216,-2.252,2.982,2.19,.242,'!#f7f5ed')
+   panel(a,4.216,-2.12,2.604,1.636,printed('imagineer',2.604/1.636,'#f7f5ed'))
+ }
  crt(a,1.86,-2.037,1.26,idImage)
  panel(a,1.025,-1.691,1.59,.143,sign(title,white,ink,8,true))
  if(platform==='video'){

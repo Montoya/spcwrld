@@ -10,7 +10,7 @@ import {gameIndex} from './game-index.js'
 import {rooms,seatPose} from './theater.js'
 import {archiveScreen,cabinetCut} from './projection.js'
 import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
-import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,shopChapters,shopEnds,shopURL} from './archive.js'
+import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,stadiumCue,shopChapters,shopEnds,shopURL} from './archive.js'
 import {pathFor} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
@@ -186,6 +186,7 @@ function inspect(){
  program();return
  }
  const cue=t.chapter
+ const episode=stadiumCue(t)
  const gameID=sequenceFor(t.still)[0]
  const shopTime=shopChapters[gameID]
  const headline=t.displayTitle||t.title
@@ -199,6 +200,9 @@ function inspect(){
  if(t.key==='dd'||t.key==='rumble'||t.id===1||t.key==='star'||t.key==='blast'){
    actions+='<button class="btn primary" id="recording">'+(t.id===1?'Watch SETA’s time trial':'Watch Miyamoto and the 64DD')+'</button>'
  }
+ if(episode!==undefined){
+   actions+='<button class="btn '+(actions?'':'primary')+'" id="stadium-screening">Watch 64 Mario Stadium · '+stamp(episode)+'</button>'
+ }
  if(t.still){
    const chapter=chapters[cue]
    const [,,,which=0]=chapter||[]
@@ -206,13 +210,15 @@ function inspect(){
    const still=posterCredit(t.still,headline)
    const length=sequenceFor(t.still).length
    const source=reels[cue]
-   const later=source?.source==='capture'
-   const type=later?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
+   const individual=!!source?.primary
+   const type=individual?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
    const seconds=chapter?reels[cue].excerpt[0]:null
    const credit=source?.credit?link(source.url,source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
-   const pages=print.slice(later?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
+   const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
-   if(later){
+   if(source?.source==='stadium'){
+     detail+='<p class="note">This CRT shows '+cutTimes(source)+' from the 28 November broadcast. Watch the episode in the theater to hear the presenters and see the surrounding footage.</p>'
+   }else if(individual){
      detail+='<p class="note">The CRT plays '+cutTimes(source)+' from this recording. The exact game build shown here in 1996 is unverified.</p>'
    }else if(chapter){
      actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
@@ -234,6 +240,10 @@ function inspect(){
  show(title(label,headline)+chip+origin+'<p class="intro">'+text+'</p><div class="evidence"></div>'+extra+'<details class="reading"><summary>Sources and further reading</summary>'+refs(references)+'</details>','exhibit')
  gallery($('.evidence'),t)
  if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=2;sit(t.id===1?402:0)}
+ if($('#stadium-screening'))$('#stadium-screening').onclick=()=>{
+   room='stage';film=stadiumFilm;seat=touch?0:2
+   sit(episode,reels[cue]?.source==='stadium'?cue:null)
+ }
  if($('#shop-tape'))$('#shop-tape').onclick=()=>{
    room='stage';film=shopFilm;seat=2
    sit(shopTime,null,screens.find(s=>s.id===t.still),{...films[shopFilm],name:headline+' · 1996 shop tape',end:shopEnds[gameID]})

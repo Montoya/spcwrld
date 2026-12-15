@@ -118,7 +118,7 @@ async function liveChecks(browser,base){
  await page.waitForFunction(()=>document.querySelector('#mini b').textContent==='Symbolic Zone')
  await travel('super-famicom')
  await page.waitForFunction(()=>document.querySelector('#action span').textContent!==''&&document.querySelector('#mini b').textContent==='Symbolic Zone')
- for(const [key,r] of Object.entries(reels).filter(([,v])=>v.source==='capture')){
+ for(const [key,r] of Object.entries(reels).filter(([,v])=>v.primary)){
    const choices=await page.evaluate(k=>window.inspectScreens().filter(s=>s.chapter===k).map(s=>s.id),key)
    const chosen=await page.evaluate(ids=>ids.find(id=>window.focusTarget(id)),choices)
    assert.ok(chosen,'No walkable viewing point for '+key)

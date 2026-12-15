@@ -12,7 +12,8 @@ const aliases = {
   'Goemon 5': 'Mystical Ninja',
   'Blade & Barrel': 'Knife Edge',
   'Trouble Makers': 'Mischief Makers',
-  '3D Shooting': 'AeroFighters Assault Sonicwings',
+  '3D Shooting': 'AeroFighters Assault Sonicwings Sonic Wings Assault',
+  Macross: 'Another Dimension マクロス',
   'Blast Corps': 'Blast Dozer',
   'St Andrews': 'St. Andrews Eikou no Saint',
   'Perfect Striker': 'J.League',
@@ -27,7 +28,7 @@ const aliases = {
   'Pocket Puyo Puyo Tsū': 'Pocket Puyo Puyo 2 Tsuu',
   'Kirby no Kirakira Kids': 'Kirby’s Star Stacker',
 }
-const uncertain = new Set(['Mahjong 64', '64 Ōzumō', 'Pro Mahjong Kiwame 64'])
+const uncertain = new Set(['Mahjong 64', 'Pro Mahjong Kiwame 64'])
 const fold = (s) =>
   s
     .normalize('NFD')

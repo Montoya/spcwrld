@@ -57,7 +57,7 @@ test('one index entry per title across the hall, with both print and search alia
  assert.equal(directory.length,64)
  assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[38,14,12])
  assert.equal(directory.filter(t=>t.video).length,18)
- assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['64 Ōzumō','Mahjong 64','Pro Mahjong Kiwame 64'])
+ assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['Mahjong 64','Pro Mahjong Kiwame 64'])
  assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
  assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
  for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion']]){
