@@ -96,7 +96,7 @@ for (const key of ['kart','star','blast','soccer','wonder','golf','baseball']){
 }
 for(const [key,ids] of Object.entries({
  stage:[stageStill], soccer:[358], wonder:[389], baseball:[433], golf:['17-seta'], mahjong:[450],
- shadows:[465], bond:[491], yoshi:[499], kirby:[514], trouble:[519], dual:[524,527],
+ shadows:[465], bond:[491], yoshi:[499], kirby:[514], trouble:[519], dual:[524],
  rev:[529], timetrial:[530], sumo:[535], turok:[539,...publisherDisplays[9].map(d=>d[0])],
  goemon:[545,'17-goemon'], blade:[550,kemcoStill], mother:[560], zelda:[562], promo:[565],
  bomb:['13-bomb','18-bomb2'], gallery:['13-gallery']

@@ -175,7 +175,10 @@ collections[3].unshift(
 collections[5].unshift(stadium(705.5,'The quiz labels Mission: Impossible with the Japanese name Pack-In-Soft. The following sequence supplies the reconstruction’s video.'))
 collections[7].unshift(nico(203.45,'The Human Entertainment sign rises above the Tomy booth across the partition.'))
 collections[9].push(stadium(259,'The wide Turok sign and two Nintendo 64 squares sit above the large video display, framed by greenery.'))
-collections[12].push(stadium(343.6,'The Hudson name spans a truss above the row of monitors.'))
+collections[12].unshift(
+ stadium(343.6,'The Hudson name spans a truss above a second row of monitors. The count and programs of these smaller sets are estimates.'),
+ stadium(346.06,'A Dual Heroes match on the left. The tall strips of round lights separate the player stations.'),
+ stadium(349.93,'The controller leads, tilted instruction cards and circular signs are visible from the side. The reconstruction uses guidebook listings in place of unreadable cards.'))
 collections[13].unshift(
  stadium(302.1,'The sumo preview under the BOTTOM UP sign. The camera cuts away before showing any equipment below the set.'),
  stadium(298.45,'The camera first shows the sheet headed 64 Ōzumō, then tilts up to the booth.'))
@@ -185,7 +188,8 @@ collections[6].push(
  pageRef('fam14',106,'The picture in the upper left supplies the single image on the Super Robot Spirits monitor.'))
 collections[20].unshift(
  stadium(385.38,'Blue Japanese lettering over the yellow Japan System Supply wall.'),
- stadium(387.7,'The sloping monitors sit below the wall displays. The panel on the far left shows the Chameleon Twist name.'))
+ stadium(387.7,'The sloping monitors sit below the wall displays. The panel on the far left shows the Chameleon Twist name.'),
+ stadium(389.1,'Three sets on the wall show the Chameleon Twist title together, viewed at a steep angle.'))
 collections[23].unshift(
  stadium(322.94,'Two monitors show the Sonic Wings Assault title under the Japanese Video System sign.'),
  nico(207.5,'A second camera captured the blue V and the Japanese lettering head on.'))

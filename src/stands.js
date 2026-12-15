@@ -115,7 +115,8 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  b.wall(-3.683,p.w,4.16)
  box(0,3.465,-2.232,p.w,.328,1.13,purple)
  box(0,3.983,-2.205,p.w,.778,1.45,white)
- panel(0,4.007,-1.464,1.702,.735,printed('seta',2.316))
+ panel(0,4.007,-1.464,1.647,.761,printed('seta-front',2.164,'#23242c'))
+ panel(0,3.976,-4.721,3.237,.814,printed('seta',3.977),Math.PI)
  for(let i=0;i<8;i++){
   pole((i-3.5)*1.335,3.278,-1.91,.182,.049,'!#fff8e3')
   halo((i-3.5)*1.335,3.19,-1.91,.748)
