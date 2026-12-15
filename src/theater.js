@@ -1,4 +1,5 @@
 import {sign,ink,white} from './art.js'
+import {transfer} from './graphics.js'
 
 // Each room uses local +Z from its screen to the back row. The same
 // measurements drive geometry, collision, seat positions, and projection.
@@ -78,7 +79,8 @@ export function pressRoom(b,halo){
   block(0,2.287,9.39,4.22)
   box(0,height,depth-.107,width+.214,4.867,.189,'#23242d')
   panel(0,height,depth,width,4.706,sign('','#d3d6d9'))
-  panel(0,7.171,.207,6.648,.397,sign('NINTENDO 64    パネルディスカッション',ivory,ink,14))
+  panel(-1.953,7.171,.207,2.476,.358,transfer('n64-word'))
+  panel(1.344,7.171,.207,3.968,.397,sign('パネルディスカッション',ivory,ink,10))
   box(0,1.31,2.724,8.27,.117,.826,ivory)
   box(0,.943,3.092,8.2,.696,.086,'#494654')
   for(let i=0;i<6;i++){

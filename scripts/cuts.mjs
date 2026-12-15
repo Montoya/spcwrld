@@ -3,13 +3,13 @@
 import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import reels from '../src/reels.json' with {type:'json'}
-import {publisherDisplays,filmSeconds} from '../src/displays.js'
+import {cornerPreviews,publisherDisplays,filmSeconds} from '../src/displays.js'
 
-async function contactSheets(browser,base){
+async function contactSheets(browser,base,compact=false){
  const page=await browser.newPage()
  await page.route('**/local-cut-check',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Check local clips</title>'}))
  await page.goto(new URL('local-cut-check',base).href)
- const list=Object.entries(reels).map(([key,entry])=>[key,filmSeconds(entry)])
+ const list=Object.entries(reels).map(([key,entry])=>[key,filmSeconds(entry),compact?'mobile/':''])
  for(let start=0;start<list.length;start+=12){
    const chunk=list.slice(start,start+12)
    const output=await page.evaluate(async exams=>{
@@ -20,7 +20,7 @@ async function contactSheets(browser,base){
      ctx.fillStyle='#161920';ctx.fillRect(0,0,canvas.width,canvas.height)
      ctx.fillStyle='white';ctx.font='14px monospace'
      const notes=[]
-     for(const [i,[name,duration]] of exams.entries()){
+     for(const [i,[name,duration,folder]] of exams.entries()){
        const v=document.createElement('video')
        v.muted=true;v.playsInline=true;v.preload='auto'
        const wait=event=>new Promise((resolve,reject)=>{
@@ -29,7 +29,7 @@ async function contactSheets(browser,base){
          v.onerror=()=>{clearTimeout(timeout);reject(Error(name+' '+v.error?.message))}
        })
        const loaded=wait('loadeddata')
-       v.src='demos/'+name+'.mp4'
+       v.src='demos/'+folder+name+'.mp4'
        await loaded
        if(!v.videoWidth||Math.abs(v.duration-duration)>.1)throw Error(name+' unexpected duration '+v.duration)
        const x=i%2*480,y=Math.floor(i/2)*120
@@ -46,7 +46,7 @@ async function contactSheets(browser,base){
      }
      return {image:canvas.toDataURL('image/jpeg',.93).split(',')[1],notes}
    },chunk)
-   const file='/tmp/sw-cuts-'+start/12+'.jpg'
+   const file='/tmp/sw-cuts-'+(compact?'mobile-':'')+start/12+'.jpg'
    writeFileSync(file,Buffer.from(output.image,'base64'))
    console.log(file,output.notes.join(' '))
  }
@@ -65,11 +65,12 @@ async function liveChecks(browser,base){
    const body=await res.text()
    await route.fulfill({response:res,body:body+'\n'+`
      window.inspectScreens=()=>screens.map(s=>({id:s.id,chapter:s.chapter,
-       source:s.material.map?.image?.src||'',active:s.playing||false,version:s.material.map?.version}))
+       source:s.material.map?.image?.src||'',active:s.playing||false,version:s.material.map?.version,
+       inRange:Number.isFinite(s.rangeSquared)&&s.rangeSquared<26**2,visible:s.visible}))
      window.focusTarget=(id)=>{
        const s=screens.find(t=>t.id===id)
        if(!s)return false
-       for(const distance of [2.3,2.65,3.1,1.95,1.55,1.31]){
+       for(const distance of [2.3,2.65,3.1,1.95,1.55,1.31,3.5,4,4.5]){
          const p=s.p.clone().addScaledVector(s.n,distance)
          const a=Math.atan2(s.n.x,s.n.z)
          if(!clear(p.x,p.z,obstacles)||nearest(targets,p,a)?.still!==id)continue
@@ -93,7 +94,12 @@ async function liveChecks(browser,base){
  await page.waitForFunction(playing,'zelda')
  await travel('acclaim','Turok')
  await page.waitForFunction(playing,'turok')
- await page.waitForFunction(()=>window.inspectScreens().filter(s=>s.chapter==='turok').every(s=>/\/(reels\/turok\.jpg|demos\/turok\.mp4)$/.test(s.source)))
+ // Only the tubes within the current view should be playing. One of
+ // the ten is across the hall, in the Nintendo video row.
+ await page.waitForFunction(()=>{
+   const visible=window.inspectScreens().filter(s=>s.chapter==='turok'&&s.inRange)
+   return visible.length>=2&&visible.every(s=>/\/(reels|demos)\/turok\.(jpg|mp4)$/.test(s.source))
+ })
  const panels=await page.evaluate(()=>window.inspectScreens().filter(s=>s.chapter==='turok'))
  assert.equal(panels.length,10)
  assert.deepEqual(new Set(panels.filter(p=>p.id!==539).map(s=>s.id)),new Set(publisherDisplays[9].map(d=>d[0])))
@@ -106,7 +112,7 @@ async function liveChecks(browser,base){
      const t=v.currentTime
      if(last-t>v.duration/2)wraps++
      max=Math.max(max,t);min=Math.min(min,t);last=t
-     if(window.inspectScreens().some(s=>s.chapter==='turok'&&!/turok\.(jpg|mp4)$/.test(s.source)))wrong++
+     if(window.inspectScreens().some(s=>s.chapter==='turok'&&s.inRange&&!/turok\.(jpg|mp4)$/.test(s.source)))wrong++
    }
    return {min,max,wraps,wrong}
  })
@@ -114,6 +120,15 @@ async function liveChecks(browser,base){
  assert.equal(loop.wraps,2)
  assert.equal(loop.wrong,0)
  await page.screenshot({path:'/tmp/sw-cuts-acclaim.jpg',quality:91})
+ // Visit every set directly to check the feed after culling and re-entry.
+ for(const id of [...panels.map(s=>s.id),...cornerPreviews]){
+   assert.ok(await page.evaluate(i=>window.focusTarget(i),id),'No walkable viewing point for '+id)
+   await page.waitForFunction(i=>{
+     const s=window.inspectScreens().find(s=>s.id===i)
+     return s?.visible&&s.active&&s.source.endsWith('/'+s.chapter+'.mp4')&&s.version>0
+   },id)
+ }
+ console.log('Checked all ten Turok tubes and four corner feeds at close range')
  await travel('game-boy')
  await page.waitForFunction(()=>document.querySelector('#mini b').textContent==='Symbolic Zone')
  await travel('super-famicom')
@@ -154,5 +169,6 @@ async function liveChecks(browser,base){
 }
 export async function cuts(browser,base){
  await contactSheets(browser,base)
+ await contactSheets(browser,base,true)
  await liveChecks(browser,base)
 }

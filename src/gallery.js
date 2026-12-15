@@ -130,6 +130,7 @@ export function gallery(host,subject){
      root.querySelector('[data-count]').textContent=(index+1)+' / '+pages.length
      const img=root.querySelector('img')
      img.alt=item.caption
+     img.classList.toggle('sign-plate',!!item.sign)
      const url=imageURL(item)
      const surface=root.querySelector('.original')
      if(root===small){

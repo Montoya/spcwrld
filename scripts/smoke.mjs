@@ -10,7 +10,10 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--approach')){
+ if(process.argv.includes('--marks')){
+   const {marksCheck}=await import('./marks-check.mjs')
+   await marksCheck(browser,base)
+ }else if(process.argv.includes('--approach')){
    const {approachCheck}=await import('./approach.mjs')
    await approachCheck(browser,base)
  }else if(process.argv.includes('--performance')){
@@ -391,7 +394,14 @@ try{
  await capture('bass')
  await jump(25)
  await page.locator('#action').click()
- assert.match(await page.locator('figure small').innerText(),/printed frames/i)
+ assert.match(await page.locator('#dialog h2').innerText(),/Chameleon Twist/)
+ assert.match(await page.locator('figure small').innerText(),/november 1996 broadcast/i)
+ await page.locator('#dialog #stadium-screening').waitFor()
+ await page.locator('#dialog .close').click()
+ await jump(29)
+ await page.locator('#action').click()
+ assert.match(await page.locator('#dialog h2').innerText(),/Shining Scorpion/)
+ assert.match(await page.locator('figure small').innerText(),/13 printed frames/i)
  await page.waitForFunction(()=>document.querySelector('#dialog .original img')?.naturalWidth>0)
  await capture('printed')
  await page.locator('#dialog .close').click()

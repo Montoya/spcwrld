@@ -1,8 +1,8 @@
 import * as T from 'three'
-import {printed,wordmark} from './graphics.js'
+import {printed,wordmark,transfer} from './graphics.js'
 import {classicHardware} from './classic.js'
 import {controller} from './controller.js'
-import {sign,white,ink,red,yellow,blue,green} from './art.js'
+import {sign,white,ink} from './art.js'
 
 const black='#222632',shellGray='#c2c3c9',half=Math.PI/2
 const acrylic=new T.MeshBasicMaterial({color:'#acdfff',transparent:true,opacity:.105,depthWrite:false})
@@ -98,10 +98,10 @@ export function hardware(b){
    }
    ball(0,2.788,-.118,1.25,.506,.831,'#1e2333')
    ball(0,2.81,.182,.844,.274,.253,'#185093')
-   panel(0,2.8,.312,.604,.147,sign('NINTENDO ⁶⁴','#185093',white,4.7,true))
+   panel(0,2.803,.316,.643,.093,transfer('n64-word','#e3effe'))
    round(0,2.51,.015,1.081,.241,.276,'#171a2c')
    pole(0,1.006,.237,.803,.124,'#34364b')
-   for(let i=0;i<4;i++)box(-.077+i*.05,1.323,.01,.045,.139,.083,[red,blue,green,yellow][i])
+   panel(0,1.364,.102,.199,.17,printed('n64',1.17))
    console64(0,1.072,.255,1.525)
    item(dome,0,1.072,.251,.667,.634,.667,bubble)
    for(const side of [-1,1]) {
@@ -122,8 +122,10 @@ export function hardware(b){
  box(0,.472,0,1.38,.944,.9,'#e3e5e2')
  box(0,.947,0,1.39,.024,.91,'!#e4fff3')
  box(0,.828,.452,1.38,.244,.007,'!#d1efe8')
- panel(0,.816,.461,.631,.193,sign('NINTENDO ⁶⁴   ディスクドライブ',white,ink,4.4))
- panel(0,.476,.454,.364,.194,sign('64DD',white,ink,2.1,true))
+ box(0,.814,.459,.637,.21,.008,'!'+white)
+ panel(0,.857,.467,.436,.063,transfer('n64-word'))
+ panel(0,.771,.467,.409,.056,sign('ディスクドライブ',white,ink,7.3))
+ panel(0,.476,.46,.361,.309,printed('n64',1.17))
  cover(0,.956,0,1.398,.403,.866)
  console64(.281,.964,-.073,1.47,true,false)
  round(-.283,1.026,.047,.38,.124,.283,'#2c2c34')
@@ -147,7 +149,8 @@ export function hardware(b){
  box(0,y+.201,z+.255,1.374,.406,.004,new T.MeshBasicMaterial({color:'#191726',opacity:.32,transparent:true,depthWrite:false}))
  }
  box(0,1.658,-.379,1.378,.244,.213,white)
- panel(0,1.657,-.269,1.357,.19,sign('NINTENDO ⁶⁴    ディスクドライブ',white,ink,7))
+ panel(-.334,1.659,-.267,.597,.086,wordmark(6.92))
+ panel(.306,1.657,-.267,.662,.101,sign('ディスクドライブ',white,ink,6.55))
  shadow(0,0,2.32,1.71)
  })
  }
@@ -188,7 +191,9 @@ export function hardware(b){
  })
  box(.339,1.046,.297,.322,.103,.015,white,-.71)
  panel(.339,1.047,.309,.315,.098,sign('振動パック',white,ink,3.24),0,-.71)
- panel(0,.773,.472,1.31,.216,sign('NINTENDO ⁶⁴    振動パック',white,ink,6))
+ box(0,.771,.473,1.298,.228,.01,'!'+white)
+ panel(-.247,.778,.481,.679,.098,transfer('n64-word'))
+ panel(.336,.775,.481,.461,.114,sign('振動パック',white,ink,4.04))
  shadow(0,0,2.32,1.71)
  })
  }

@@ -39,7 +39,7 @@ export const printSets=[
  ['13-bass','swguide-20-bass3','swguide-20-bass2','swguide-18-bass1','mex97-31-bass1','swguide-20-bass1','mex97-30-bass1','fam12-15-bass1'],
  ['13-dkk','swguide-18-dkk1',...strip('mex97-30-dkk',2),...strip('fam12-81-dkk',6)],
  ['13-mini','16-mini2','mex97-33-mini2','mex97-33-mini3','mex97-33-mini4',...strip('fam13-3-mini',4),'fam11-3-mini1',...strip('fam11-82-mini',3)],
- ['13-bida','swguide-18-bida1','fam13-5-bida1','fam13-5-bida2','fam13-5-bida3'],
+ ['13-bida','swguide-18-bida1','fam13-5-bida1','fam13-5-bida2','fam13-5-bida3','mex97-31-bida1'],
  ['13-train',...strip('fam11-86-train',5)],
  ['13-kirby','swguide-18-kirby1',...strip('mex97-35-kirby',4),'fam12-15-kirby1','swguide-19-kirby2'],
  ['13-dk','swguide-15-dk1',...strip('fam11-93-dk',5),'mex97-36-dk1'],

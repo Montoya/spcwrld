@@ -7,7 +7,7 @@ import {builder} from './model.js'
 import {colors,ink,white,red,blue,yellow,green,driveBackdrop,sign,check,banner,still,radial} from './art.js'
 import {booths,feature,chapters} from './archive.js'
 import {uprightBank,publisherDisplays,kemcoStill,stageStill,reelFor} from './displays.js'
-import {printed,header} from './graphics.js'
+import {printed,header,transfer} from './graphics.js'
 import {plants} from './plants.js'
 import {hardware} from './hardware.js'
 
@@ -187,8 +187,9 @@ export function createWorld(){
  }
  const center=new T.Vector3(50.58,2.67,29.4)
  local(51.65,0,29.4,-half,()=>{
- box(0,2.76,0,15.79,5.52,1.6,white)
+ box(0,2.76,0,17.59,5.52,1.6,white)
  panel(0,2.76,.812,11,5.52,driveBackdrop())
+ panel(.875,4.797,.826,2.715,.393,transfer('n64-word','#ffe68e'))
  box(0,2.67,.93,3.62,2.77,.24,charcoal)
  panel(0,2.67,1.061,3.36,2.52,surface)
  // The giant pad straddles a braced goalpost truss at the top of the wall.
@@ -203,13 +204,14 @@ export function createWorld(){
  for(let k=0;k<4;k++)rod([s*(k%2?3.35:3.93),5.48+k*.29,.36],[s*(k%2?3.93:3.35),5.77+k*.29,.36],.038,silver)
  rod([s*1.45,7.26,.36],[s*1.45,7.38,1.35],.15,steel)
  for(const k of [0,1])rod([s*3.35,7.48-k*1.22,.82],[s*3.93,7.48-k*1.22,.82],.054,silver)
- plant(s*7.8,1.65)
+ panel(s*5.89,4.114,.824,1.272,1.089,printed('n64',1.17))
+ plant(s*8.963,1.611)
  }
  kit.pad(0,7.29,1.35,1.255,.18)
- // Three units on each side are an interpretation of the cropped
- // photographs in Edge and the close-up of the Star Fox demonstration.
+ // Four domed units are visible on the left in sm9026786 at 2:40.
+ // The far end of the opposite bank is cropped. Mirror the visible side.
  uprightBank.forEach(([key,id],i)=>{
-   const x=(i<3?-1:1)*(4.061+(i%3)*1.345)
+   const x=(i<4?-1:1)*(4.061+(i%4)*1.304)
    local(x,0,1.292,0,()=>{
      kit.upright()
      crt(0,1.943,.252,.75,id)
@@ -227,7 +229,7 @@ export function createWorld(){
  stop(2.535,1.91,feature('dd'),3.9)
  stop(-2.535,1.91,feature('rumble'),3.9)
  shadow(0,1,17,6)
- block(0,.1,15.78,1.95);block(0,1.71,2.2,1.03)
+ block(0,.1,17.58,1.95);block(0,1.71,2.2,1.03)
  stop(0,2.32,feature('dd'),7.6)
  })
  return {cube,drawCube}
@@ -248,7 +250,7 @@ export function createWorld(){
  })
  }
  const stands=exhibitionStands(b,kit,surface,stream,halo)
- const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal)
+ const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,truss)
  function publisher(p){
  const {id,w,x,z,dir}=p
  local(x,0,z,dir<0?pi:0,()=>{
@@ -258,15 +260,15 @@ export function createWorld(){
  if(id===9)return stands.acclaim(p)
  if(id===16)return stands.compile(p)
  const col=id===4?'#24285b':id===25?'#6c6153':['#12479b','#e22839','#117e80','#4a469b','#da5021','#216dba'][id%6]
- const big=[4,12,25].includes(id)
- const h=id===4?6.47:id===25?5.01:big?4.55:3.74
+ const big=id===4||id===25
+ const h=id===4?6.47:id===25?5.01:3.74
  // Butt the rear wall, fascia and top trim together. Their outer side
  // faces used to share the same plane over part of their area.
  const seam=-2.78,back=-4.66,frontFace=-1.65,roof=h+.05
  box(0,roof/2,(back+seam)/2,w,roof,seam-back,col)
  b.wall((back+seam)/2,w,roof)
  // Give booths a rear fascia and lighting so they read from either cross aisle.
- panel(0,h-.62,-4.724,w-.38,.9,header(id,(w-.38)/.9),pi)
+ panel(0,h-.62,-4.724,w-.38,.9,id===25?printed('kemco',(w-.38)/.9):header(id,(w-.38)/.9),pi)
  for(const k of [-1,1]){
  box(k*(w/2-.1),h/2,-4.68,.12,h,.06,steel)
  }
@@ -325,10 +327,6 @@ export function createWorld(){
  box((w/2-.109)*a,(1.128+roof-1.12)/2,-2.3,.17,roof-1.12-1.128,.93,silver)
  panel(a*(w/2+.016),h/2,-3.72,1.77,h-.2,sign(String(id).padStart(2,'0'),col,white,.52,true),a*half)
  }
- if(big&&![4,25].includes(id)){
- const heading=p.title
- panel(0,3.084,-2.74,w-.42,.615,sign(heading,ink,white,Math.min(w/.72,16),true))
- }
  if(id===25){
  stop(0,-.38,{...p,still:kemcoStill,platform:'video',displayTitle:'Blade & Barrel',...stream(kemcoStill)},3.94)
  // The photo tour shows two upper screens and a smaller, lower screen.
@@ -339,12 +337,6 @@ export function createWorld(){
  box(0,3.363,-1.746,4.456,1.36,.689,charcoal)
  panel(0,3.363,-1.391,4.427,1.356,printed('blade',3.265,charcoal))
  local(-2.95,0,-.63,0,()=>plant(0,0),.675)
- }
- if(id===12){
- for(const s of [-1,1]){
- rod([0,h,-3],[s*2,6.2,-3],.028,steel)
- ball(s*2,6.72,-3,1.72,1.85,1.72,s===1?yellow:red)
- }
  }
  if(big){
  truss(0,h+.4,-2,w)

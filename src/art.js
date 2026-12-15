@@ -126,7 +126,7 @@ export function driveBackdrop(){
  return paint('drive-wall',1536,768,(c,w,h)=>{
  rect(c,'#eeeae1',0,0,w,h)
  poly(c,'#173985',176,0,w-176,0,w/2+86,h,w/2-86,h)
- label(c,'進化する NINTENDO ⁶⁴',w/2,101,58,'#ffe68e',716)
+ label(c,'進化する',w/2-190,101,58,'#ffe68e',222)
  label(c,'体験コーナー',w/2,166,47,'#ffe68e',512)
  })
 }

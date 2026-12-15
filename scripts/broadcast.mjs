@@ -15,6 +15,7 @@ function file(name,alias){
 }
 const stadium=file(reels.macross.filename,'stadium96.mkv')
 const nico=file('NINTENDO64_96-sm9026786.mp4','nico96.mp4')
+const catalogue=file('ゲームカタログ２　1996年12月11日-cpTLXvHT8rE.mp4','catalogue96.mp4')
 const capcom=file('Capcom Friendly Club CFC Style - Volume 3 カプコンフレンドリークラブ.mp4','cfc3.mp4')
 const movie=['-pix_fmt','yuv420p','-c:v','libx264','-preset','medium','-crf',21,'-movflags','+faststart']
 const audio=['-c:a','aac','-b:a','80k']
@@ -48,10 +49,12 @@ if(!only||only==='clips'){
  }
 }
 if(!only||only==='photos'){
- for(const at of [48,76.2,119,147.4,164.8,259,276.4,277.2,280.5,298.45,302.1,322.94,343.6,346.06,349.93,364.2,369.6,385.38,387.7,389.1,409.7,426.2,444.9,533,705.5,764.2,768.5,1239]){
+ const tv=existsSync(catalogue)?catalogue:join(dir,'show96.mp4')
+ if(existsSync(tv))photo(tv,390.7,'day-390.7')
+ for(const at of [48,76.2,119,147.4,164.8,259,276.4,277.2,280.5,298.45,302.1,322.94,343.6,346.06,349.93,364.2,369.6,385.38,387.7,389.1,409.7,426.2,444.9,533,608.56,705.5,764.2,768.5,1239]){
    photo(stadium,at,'stadium-'+at)
  }
- for(const at of [160,176.5,180.6,195.3,201.03,203.45,205.38,207.5])
+ for(const at of [160,160.393,166.426,176.5,180.6,195.3,201.03,201.3,203.45,205.38,207.5])
    photo(nico,at,'nico-'+at)
 }
 if(!only||only==='signs'){

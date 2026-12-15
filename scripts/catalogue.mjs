@@ -2,7 +2,9 @@ import { writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { loadFloor } from './floor-model.mjs'
 import { lineup, systems } from '../src/lineup.js'
-import { films, tvFilm } from '../src/archive.js'
+import { signSource } from '../src/sign-sources.js'
+import { signFile } from '../src/graphics.js'
+import { booths, films, tvFilm } from '../src/archive.js'
 import { pageRef, posterCredit } from '../src/evidence.js'
 import { reelFor } from '../src/displays.js'
 import reels from '../src/reels.json' with { type: 'json' }
@@ -80,6 +82,28 @@ export function gameList(games) {
   }
   return rows.join('\n')
 }
+export function logoList() {
+  const rows = [
+    '# Publisher signs at Space World ’96',
+    '',
+    'Use the [local floor map](http://127.0.0.1:5173/) to visit a numbered booth. Open its notes and step back once from the first image for the mark and its source. Each booth number below opens the corresponding local image file.',
+    '',
+    '**Photographed sign** means the front sign was extracted from a recording at the show. **Matched to a photograph** means a clearer version of the lettering or symbol was used to match a photo or broadcast. **Position estimated** means the company mark is documented, but its appearance at this location is uncertain. Dimensions and mounting details are reconstructed throughout.',
+    '',
+    '| Booth | Exhibitor | Mark source | Evidence | Reconstruction |',
+    '| --- | --- | --- | --- | --- |',
+  ]
+  for (const { id, name } of booths) {
+    const record = signSource(id)
+    const mark = link(String(id).padStart(2, '0'), 'public/' + signFile(record.sign))
+    const source = link(record.name, record.url)
+    const evidence = record.comparison ? link(record.date, record.comparison) : record.date
+    rows.push('| ' + [mark, name, source, evidence, record.caption].join(' | ') + ' |')
+  }
+  rows.push('', 'See [the research notes](RESEARCH.md) for additional signs, extraction methods and film credits. The [third-party rights notice](NOTICE.txt) applies to these materials.', '')
+  return rows.join('\n')
+}
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  writeFileSync('LOGOS.md', logoList())
   writeFileSync('GAMES.md', gameList(lineup(loadFloor())))
 }

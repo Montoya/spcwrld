@@ -10,7 +10,7 @@ import {gameIndex} from './game-index.js'
 import {rooms,seatPose} from './theater.js'
 import {archiveScreen,cabinetCut} from './projection.js'
 import {places,arrival,clear,zone,nearest,drawMini,floorMap,walkSpeed,fastSpeed} from './navigation.js'
-import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,stadiumCue,shopChapters,shopEnds,shopURL} from './archive.js'
+import {sources,films,slides,chapters,panelFilm,floorFilm,tvFilm,shopFilm,stadiumFilm,stadiumCue,stadiumExcerpt,shopChapters,shopEnds,shopURL} from './archive.js'
 import {pathFor} from './displays.js'
 import {sequenceFor} from './paper.js'
 import reels from './reels.json' with {type:'json'}
@@ -245,7 +245,7 @@ function inspect(){
  if($('#recording'))$('#recording').onclick=()=>{room=t.id===1?'stage':'press';film=t.id===1?tvFilm:panelFilm;seat=2;sit(t.id===1?402:0)}
  if($('#stadium-screening'))$('#stadium-screening').onclick=()=>{
    room='stage';film=stadiumFilm;seat=touch?0:2
-   sit(episode,reels[cue]?.source==='stadium'?cue:null)
+   sit(episode,stadiumExcerpt(t))
  }
  if($('#shop-tape'))$('#shop-tape').onclick=()=>{
    room='stage';film=shopFilm;seat=2

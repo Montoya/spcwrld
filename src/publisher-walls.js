@@ -1,10 +1,10 @@
-import { sign, white, ink } from './art.js'
+import { paint, sign, white, ink } from './art.js'
 import { printed, wordmark, transfer } from './graphics.js'
-import { partnerScreens, publisherDisplays, twistWall } from './displays.js'
+import { partnerScreens, publisherDisplays, twistWall, hudsonUpper, humanStill } from './displays.js'
 
 // Wall-mounted sets and lower raked monitors in the two Japanese floor
 // reports. These dimensions interpolate between the photos and the plan.
-export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
+export function publisherWalls(b, kit, surface, stream, counter, pedestal, truss) {
   const { box, round, panel, pole, stop, block, shadow, local } = b
   const silver = '#c8cbd1', charcoal = '#171927', glass = '!#fffdf2'
   const front = -1.94
@@ -86,6 +86,139 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
     portable(p, 2, 2.148, blue)
   }
 
+  function human(p) {
+    // Video Games, January 1997, p. 30. The racing picture on the left
+    // is smaller. The white console desk and the truss are partly hidden.
+    wall(p, '#414047', 'human', 4.674)
+    const [id, platform, title] = publisherDisplays[7][0]
+    fascia('n64-word', 0, 4.235, 2.237, .326)
+    box(0, 3.456, front + .149, 3.101, .454, .341, '!#ffebbc')
+    for (const s of [-1, 1]) {
+      box(s * 4.39, 1.89, front + .043, 2.196, 3.752, .101, '#dedbd6')
+      for (const a of [-.169, .169]) pole(s * 3.17 + a, 1.909, front + .216, .042, 3.807, silver)
+      for (let j = 0; j < 9; j++) {
+        const x = s * 3.17, dx = j % 2 ? .169 : -.169
+        b.rod([x + dx, j * .406 + .083, front + .216],
+          [x - dx, (j + 1) * .406 + .083, front + .216], .032, silver)
+      }
+    }
+    monitor(.207, 2.167, 2.473, id)
+    monitor(-2.043, 2.370, 1.352, humanStill)
+    local(.207, 0, -2.408, 0, () => pedestal(platform, id, title, 7))
+    station(p, 0, .207)
+    // The camera facing Tomy shows the reverse side of the Human sign.
+    // The height and width of the supports are inferred from that sightline.
+    for (const side of [-1, 1]) box(side * 1.438, 5.231, -4.173, .143, 1.178, .143, silver)
+    box(0, 6.57, -4.173, 4.74, 1.712, .28, '#f7f5ed')
+    for (const side of [-1, 1]) {
+      panel(0, 6.57, -4.173 + side * .151, 4.638, 1.68,
+        printed('human-front', 2.76, '#fff'), side < 0 ? Math.PI : 0)
+    }
+  }
+
+  function jaleco(p) {
+    // Game Catalogue II at 6:30. The exact position within the
+    // stand is uncertain. Match the photographed vertical arrangement.
+    wall(p, '#38527c', 'jaleco', 4.16)
+    const [id, platform, title] = publisherDisplays[8][0]
+    const x = -1.461
+    box(x, 2.276, front + .143, 2.102, 3.712, .21, glass)
+    panel(x, 3.615, front + .26, 1.772, .482, printed('jaleco-word', 3.68))
+    panel(x, 2.587, front + .26, 1.306, 1.298, printed('jaleco-emblem', 1.006))
+    panel(1.03, 3.72, front + .12, 1.64, .32, transfer('gameboy', '#343494'))
+    monitor(1.028, 2.088, 1.796, id)
+    local(1.028, 0, -2.45, 0, () => pedestal(platform, id, title, 8))
+    station(p, 0, 1.028)
+  }
+
+  // Japan, 28 November, 5:43–5:54. A high row of monitors and the
+  // raised HUDSON letters are supported by a bare metal frame. Below,
+  // vertical lamps and sloping instruction cards divide the desks.
+  function hudson(p) {
+    const stone = '#454343', frame = '#aeabb0', depth = front + .154
+    const marbling = paint('hudson-stone', 256, 256, (ctx, w, h) => {
+      ctx.fillStyle = stone
+      ctx.fillRect(0, 0, w, h)
+      // Mottled grey/brown laminate on the housings in the close-up.
+      let seed = 1996
+      const next = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296)
+      for (let i = 0; i < 5400; i++) {
+        ctx.fillStyle = ['#dcc69a1b', '#85827836', '#18171623'][i % 3]
+        ctx.beginPath()
+        ctx.ellipse(next() * w, next() * h, next() * 6, next() * 2, -.83, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }, true)
+    box(0, 1.506, -3.32, p.w, 3.012, 2.76, stone)
+    b.wall(-3.32, p.w, 3.012)
+    panel(0, 2.238, -4.716, 4.21, .837, printed('hudson', 5.03), Math.PI)
+    panel(0, 1.52, front + .005, p.w, 2.933, marbling)
+    box(0, .107, front + .038, p.w, .182, .164, charcoal)
+    shadow(0, -1.187, p.w * 1.47, 4.76)
+    block(0, -2.52, p.w, 4.39)
+    truss(0, 3.175, front + .028, p.w, 0, .034)
+    truss(0, 5.116, front, p.w, 0, .04)
+    for (const s of [-1, 1]) {
+      for (const offset of [-.115, .115]) {
+        pole(s * 3.312 + offset, 4.188, front, .049, 2.449, frame)
+      }
+      for (let j = 0; j < 8; j++) {
+        const start = 3.16 + j * .262, x = s * 3.312, dx = j % 2 ? .115 : -.115
+        b.rod([x + dx, start, front], [x - dx, start + .262, front], .025, frame)
+      }
+      panel(s * (p.w / 2 + .012), 2.5, -2.657, .784, .784, sign('12', ink, white, 1), s * Math.PI / 2)
+    }
+    // Preserve the transparent outlines of the corporate mark. The
+    // supplied SVG has a centered 757.5685 by 150 view in a 1200 by 800 page.
+    const bounds = [.109, .394, .782, .212]
+    const raised = transfer('hudson-sign', '#fff8ed', bounds)
+    panel(.028, 5.012, front + .232, 5.704, 1.031, raised)
+    panel(.013, 5.055, front + .268, 5.704, 1.031, raised)
+    panel(0, 5.089, front + .294, 5.704, 1.031, transfer('hudson-sign', '', bounds))
+    box(0, 3.455, front - .145, p.w - .197, .05, .719, frame)
+    // The broadcast shows the upper tier obliquely. Count and feeds inferred.
+    hudsonUpper.forEach((id, i) => {
+      const x = (i - 2) * 1.266
+      box(x, 3.829, front - .217, 1.003, .702, .495, charcoal)
+      monitor(x, 3.824, .761, id, front + .018)
+    })
+    for (const x of [-3.568, -1.194, 1.194, 3.568]) {
+      box(x, 1.615, front + .137, .278, 2.712, .338, '#242326')
+      for (let j = 0; j < 7; j++) {
+        const y = .989 + j * .29
+        pole(x, y, front + .33, .208, .061, '#8b8582', Math.PI / 2)
+        pole(x, y, front + .373, .156, .036, glass, Math.PI / 2)
+      }
+    }
+    for (const [i, card] of ['bomb', 'dual', 'soccer'].entries()) {
+      const x = (i - 1) * 2.384
+      const [id, platform] = publisherDisplays[12][i]
+      monitor(x, 1.96, 1.192, id, depth - .115)
+      // The information on the original circular light boxes is illegible.
+      pole(x, 2.763, front + .068, .569, .106, frame, Math.PI / 2)
+      pole(x, 2.763, front + .134, .521, .04, glass, Math.PI / 2)
+      panel(x, 2.758, front + .167, .449, .096, printed('hudson', 4.68))
+      box(x, .418, -1.44, 1.777, .828, .99, stone)
+      local(x, 1.083, -1.454, 0, () => {
+        box(0, 0, -.068, 1.736, .809, .141, stone)
+        panel(0, 0, .007, 1.721, .803, marbling)
+        panel(0, 0, .018, .814, .771, printed('hudson-' + card + '-card', 1.055))
+      }, 1, -.764)
+      if (platform !== 'video') {
+        round(x, .789, -.922, 1.744, .114, .587, frame)
+        const cable = [[.27, .843, -1.136], [.232, .867, -.986], [.413, .86, -.89],
+          [.205, .862, -.78], [.158, .869, -.949], [.064, .889, -.992], [.002, .882, -.924]]
+        for (let j = 1; j < cable.length; j++) {
+          const at = ([a, y, z]) => [x + a, y, z]
+          b.rod(at(cable[j - 1]), at(cable[j]), .009, charcoal)
+        }
+        if (platform === 'sfc') kit.sfcPad(x, .909, -.806)
+        else kit.pad(x, .916, -.816, .065, -1.34)
+      }
+      station(p, i, x)
+    }
+  }
+
   function bottomUp(p) {
     // The camera looks up from the title card to a set in a plain grey
     // wall. As at Goemon, the covered display unit has no play controls.
@@ -162,5 +295,5 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
     }
   }
 
-  return {3: tomy, 6: banpresto, 13: bottomUp, 20: japanSystem, 23: videoSystem, portable}
+  return {3: tomy, 6: banpresto, 7: human, 8: jaleco, 12: hudson, 13: bottomUp, 20: japanSystem, 23: videoSystem, portable}
 }

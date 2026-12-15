@@ -115,7 +115,31 @@ export async function indexCheck(browser, base) {
         expected
       )
     }
-    console.log(mobile ? 'Mobile' : 'Desktop', '68 game entries, three filters, aliases and direct links OK')
+    await press('#map')
+    await press('button[data-go="47"]')
+    await page.locator('#action').waitFor()
+    await snap('corner')
+    await press('#action')
+    assert.match(await page.locator('#dialog .intro').innerText(), /remain unknown/)
+    const plate = page.locator('#dialog .evidence .original img')
+    for (const leaf of ['swguide-corner', 'fam11-corner', 'mex97-15']) {
+      if (leaf !== 'swguide-corner') await press('#dialog .evidence [data-next]')
+      await plate.evaluate((img) => img.decode())
+      assert.ok((await plate.getAttribute('src')).endsWith(leaf + '.jpg'))
+      if (leaf === 'swguide-corner') {
+        await snap('corner-sources')
+        await press('#dialog .evidence .original')
+        await page.locator('#viewer .original img').evaluate((img) => img.decode())
+        await press('#viewer [data-zoom]')
+        await press('#viewer [data-dismiss]')
+      }
+    }
+    await press('#dialog .close')
+    await page.evaluate(() => (location.hash = 'preview-corner'))
+    await page.locator('#action').waitFor()
+    await press('#action')
+    assert.match(await page.locator('#dialog .intro').innerText(), /four units on a diagonal/)
+    console.log(mobile ? 'Mobile' : 'Desktop', '68 game entries, filters, aliases, direct links and corner sources OK')
     await page.close()
   }
   assert.deepEqual(errors, [])

@@ -1,9 +1,9 @@
 import {TorusGeometry,CylinderGeometry} from 'three'
 import {bannerRun} from './banners.js'
-import {rowAssignments,titleFor} from './displays.js'
+import {rowAssignments,titleFor,cornerPreviews} from './displays.js'
 import {portablePairs,olderBanks} from './paper.js'
 import {wordmark,railCard,transfer,printed} from './graphics.js'
-import {feature} from './archive.js'
+import {feature,chapters} from './archive.js'
 import {sign,white,ink,portableCard} from './art.js'
 const pi=Math.PI,half=pi/2
 const bend=.116,diameter=.052
@@ -25,7 +25,7 @@ export const banks=[
  ...olderBanks.map((bank,i)=>[-27.6,(i<2?-27.85:-10.05)-(i%2)*1.21,(i%2)*pi,1.86,bank.map(id=>['sfc',id]),i,i%2?0:-1])
 ]
 export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
- const {local,item,box,pole,rod,block,panel,stop,shadow}=b
+ const {local,item,box,round,pole,rod,block,panel,stop,shadow}=b
  // In the overhead shot at 1:37 queues run along the cabinets. Leave
  // crosswalks at the ends and center so every stool has a clear approach.
  function queue(left,right,z){
@@ -113,6 +113,64 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    shadow(0,.5,2.57,2.74)
    stop(0,2.04,info,video?4.4:3.4)
  }
+ // The guide and Famimaga 64 agree on a diagonal bank set into a quarter
+ // circle. No seats or controller shelves are drawn here. Keep the three
+ // unidentified small squares low, as sections of the front boundary.
+ function previewCorner(){
+   const bay=1.47,span=bay*4,centerX=4.27,centerZ=16.59,yaw=-3*pi/4
+   local(centerX,0,centerZ,yaw,()=>{
+     shadow(0,.04,8.03,2.93)
+     box(0,1.26,-.088,span,2.52,1.174,'#373741')
+     box(0,.103,.502,span,.165,.036,'#17181e')
+     box(0,1.133,.538,span,.055,.233,silver)
+     box(0,2.355,-.015,span,.282,1.405,white)
+     box(0,2.52,-.011,span,.055,1.46,edge)
+     for(let i=0;i<=4;i++){
+       const x=(i-2)*bay
+       box(x,1.176,.541,.046,2.126,.119,silver)
+       if(i===4)continue
+       const still=cornerPreviews[i],media=stream(still),mid=x+bay/2
+       crt(mid,1.702,.751,1.059,still)
+       if(i%2===0)panel(x+bay,2.387,.699,1.15,.166,wordmark(6.92))
+       box(mid,2.212,.743,1.038,.121,.079,edge)
+       panel(mid,2.212,.785,.892,.113,sign('ビデオ放映中',white,'#23242d',7.6))
+       panel(mid+.321,1.015,.517,.596,.107,wordmark())
+       stop(mid,1.05,{...feature('corner'),still,title:chapters[media.chapter][0],
+         platform:'video',...media},4.45)
+     }
+     for(const side of [-1,1]){
+       box(side*(span/2+.023),1.275,0,.067,2.541,1.372,edge)
+     }
+   })
+   // Collision rectangles stay axis-aligned. Cover the diagonal housing
+   // in short steps so neither end blocks the perpendicular aisle.
+   for(let step=-10;step<=10;step++){
+     const offset=step*.204
+     block(centerX+offset,centerZ-offset,1.13,1.13)
+   }
+   const edgePoint=(i,y)=>[6.83-5.99*Math.cos(i*pi/48),y,19.031-5.99*Math.sin(i*pi/48)]
+   for(let i=0;i<=24;i++){
+     const [x,,z]=edgePoint(i,0)
+     if(i%4===0){
+       pole(x,.459,z,.058,.858,rail)
+       pole(x,.054,z,.214,.061,silver)
+     }
+     if(i)rod(edgePoint(i-1,.883),edgePoint(i,.883),.057,rail)
+     block(x,z,.408,.408)
+   }
+   local(...edgePoint(12,0),yaw,()=>{
+     box(0,.092,0,1.835,.129,.43,'#65666d')
+     for(let i=-1;i<=1;i++){
+       const x=i*.615
+       round(x,.472,0,.599,.681,.528,edge)
+       box(x,.481,.261,.531,.536,.019,silver)
+       box(x,.481,.274,.492,.498,.012,'#e5e5e2')
+       pole(x,.837,-.031*i*i,.045,.115,rail)
+     }
+     shadow(0,.045,3.217,1.183)
+   })
+ }
+ previewCorner()
  for(const [index,[x,z,r,stride,contents,offset,along]] of banks.entries()){
   const count=contents.length,w=count*stride
   local(x,0,z,r,()=>{

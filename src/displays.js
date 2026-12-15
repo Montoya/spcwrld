@@ -65,12 +65,19 @@ export const partnerScreens={
  'swguide-18-chalvo1':'chalvo-2-chalvo1','chalvo-2-chalvo2':'chalvo-6-chalvo1',
  'swguide-17-snoopy1':'fam13-109-snoopy1','fam13-109-snoopy2':'fam13-109-snoopy3'
 }
+// The two maps agree on four positions. Programming is an interpretation.
+// Keep the order of four consecutive excerpts on Nintendo's November tape.
+export const cornerPreviews=[477,492,505.4,515]
+export const hudsonUpper=['tv-bomb-56','fam11-86-train3','mex97-31-bida1','fam11-86-train5','tv-bomb-65']
 export const twistWall=['mex97-29-cham1','17-cham','mex97-29-cham2']
 export const fileFor=id=>(typeof id==='number'?'vhs-':/^\d+-/.test(id)?'guide-':'')+id+'.jpg'
 export const pathFor=id=>(import.meta.env?.BASE_URL||'./')+'screens/'+fileFor(id)
-export const stageStill=85,kemcoStill=553
+export const stageStill=85,kemcoStill=553,humanStill='mex97-30-human1'
 export const setaUpper=['fam13-126-ika1','mex97-26-shogi1',null,410,'mex97-24-wild2']
-export const uprightBank=[['star',177],['blast',291],['star',186],['blast',295],['star',195],['star',208]]
+export const uprightBank=[
+ ['star',177],['blast',291],['star',186],['blast',270],
+ ['blast',295],['star',195],['star',208],['star',165]
+]
 export const nintendoRows=[
  ['star','star','star','star','star','star','golf','golf','golf','golf','golf','baseball','baseball','baseball','baseball'],
  ['blast','blast','blast','blast','blast','blast','blast','blast','soccer','soccer','soccer','soccer','soccer','soccer','soccer'],
@@ -86,7 +93,7 @@ export const rowAssignments=nintendoRows.map(keys=>keys.map(key=>{
  indexes[key]=index+1
  return [key,stations[key][index]]
 }))
-export const allStills=[...rowAssignments.flat().map(a=>a[1]),...uprightBank.map(a=>a[1]),...setaUpper.filter(Boolean),...Object.values(partnerScreens),twistWall[0],twistWall[2],...stations.sfc,...stations.gb,...Object.values(publisherDisplays).flat().map(a=>a[0]),stageStill,kemcoStill]
+export const allStills=[...cornerPreviews,...hudsonUpper,...rowAssignments.flat().map(a=>a[1]),...uprightBank.map(a=>a[1]),...setaUpper.filter(Boolean),...Object.values(partnerScreens),twistWall[0],twistWall[2],...stations.sfc,...stations.gb,...Object.values(publisherDisplays).flat().map(a=>a[0]),stageStill,kemcoStill,humanStill]
 
 // One primary frame per tube. Reels are grouped by title, including copies
 // of a game in a Nintendo row and its publisher's booth.
@@ -95,8 +102,8 @@ for (const key of ['kart','star','blast','soccer','wonder','golf','baseball']){
  for(const id of stations[key])assignments.set(id,key)
 }
 for(const [key,ids] of Object.entries({
- stage:[stageStill], soccer:[358], wonder:[389], baseball:[433], golf:['17-seta'], mahjong:[450],
- shadows:[465], bond:[491], yoshi:[499], kirby:[514], trouble:[519], dual:[524],
+ stage:[stageStill], star:[165], blast:[270], soccer:[358], wonder:[389], baseball:[433], golf:['17-seta'], mahjong:[450],
+ shadows:[465,cornerPreviews[0]], bond:[491,cornerPreviews[1]], yoshi:[499,cornerPreviews[2]], kirby:[514,cornerPreviews[3]], trouble:[519], dual:[524],
  rev:[529], timetrial:[530], sumo:[535], turok:[539,...publisherDisplays[9].map(d=>d[0])],
  goemon:[545,'17-goemon'], blade:[550,kemcoStill], mother:[560], zelda:[562], promo:[565],
  bomb:['13-bomb','18-bomb2'], gallery:['13-gallery']

@@ -9,7 +9,7 @@ export const places=[
  ['Symbolic Zone',[-28,-19,0,.08],'SF'],
  ['Publisher booths',[31,6,0,.11],'EX'],
  ['Video previews',[17.66,14.44,Math.PI,.03],'V'],
- ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?1.504:p.id===16?3.87:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===20||p.id===25?3.51:2.48),p.id===16?.322:p.id===20?Math.PI+.116:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.075:p.id===25?.153:.111],String(p.id).padStart(2,'0')]),
+ ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?1.504:p.id===16?3.87:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===7?3.68:[8,12,20,25].includes(p.id)?3.51:2.48),p.id===16?.322:p.id===20?Math.PI+.116:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.075:p.id===25?.153:p.id===12?.209:p.id===7?.291:p.id===8?.163:.111],String(p.id).padStart(2,'0')]),
  ['Mario Kart 64',[14.78,35.53,Math.PI,-.078],'MK'],
  ['Star Fox 64',[6.14,23.29,0,-.078],'SF'],
  ['Blast Corps',[32.68,23.29,0,-.078],'BC'],
@@ -23,13 +23,14 @@ export const places=[
  ['Bass Fishing No. 1',[-32.25,-24.32,0,-.078],'SF'],
  ['Mother 3 / EarthBound 64',[13.34,35.53,Math.PI,.033],'V'],
  ['Zelda 64',[6.14,35.53,Math.PI,.033],'V'],
- ['Momotaro Dentetsu HAPPY',[-22.95,-24.32,0,-.076],'SF']
+ ['Momotaro Dentetsu HAPPY',[-22.95,-24.32,0,-.076],'SF'],
+ ['Four-screen corner',[.693,13.013,-3*Math.PI/4,-.065],'IV']
 ]
 // Stable links open the same poses as the map, with no automatic dialog
 // or unrequested YouTube connection. Regular visits still begin in the aisle.
 export const landmarks={
  'mother-3':44,'earthbound-64':44,'zelda-64':45,'super-famicom':36,'game-boy':37,
- momotaro:46,'shining-scorpion':36,compile:21,'rev-limit':6,'64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43
+ momotaro:46,'shining-scorpion':36,compile:21,'rev-limit':6,'64dd':1,'acclaim':14,'press-room':40,'theater':2,'bass-fishing':43,'preview-corner':47
 }
 export function arrival(hash){
  const key=hash.slice(1).toLowerCase()
@@ -70,6 +71,7 @@ export function floorMap(pos,yaw){
  ${group(40,rect(-55,15,10.9,20.5,'#725790')+text(-49.7,24.3,'PRESS',2.2)+text(-49.7,27,'ROOM',2.2))}
  ${group(3,rect(-49,-37,37,36,'#0c806f')+text(-28,-19,'SYMBOLIC ZONE',3))}
  ${group(37,rect(-47.5,-35,4.9,32,'#134753')+text(-45,-19,'GB'))}
+ ${group(47,'<path d="M.6 19.1 A6.1 6.1 0 0 1 6.7 13 L6.7 15.3 L2.9 19.1Z" fill="#6f58ac"/>'+[0,1,2,3].map(i=>`<rect transform="translate(${1.97+i*1.13} ${18.01-i*1.13}) rotate(-45)" x="-.63" y="-.53" width="1.26" height="1.06" rx=".17" fill="#fffbea"/>`).join(''))}
  ${group(5,rect(6.5,14,17,4,'#4869a1')+text(15,16,'VIDEO',1.9))}
  ${group(36,rect(-38,-31,21,5,'#166056')+text(-27.5,-28.5,'SUPER FAMICOM',1.8)+rect(-38,-13,21,5,'#166056')+text(-27.5,-10.5,'SUPER FAMICOM',1.8))}
  ${booths.map((p,i)=>group(i+6,rect(p.x-p.w/2,p.z-(p.dir>0?5.8:0),p.w,5.8,'#586d94')+text(p.x,p.z-p.dir*2.9,p.id))).join('')}
@@ -89,6 +91,10 @@ export function drawMini(c,x,z,yaw){
  area(-55,15,11,20.5,'#977db6')
  for(const p of booths)area(p.x-p.w/2,p.z-(p.dir>0?5.6:0),p.w-.45,5.6,'#8293ae')
  for(const [u,v,w,d] of [[-47,-33,3,28],[-37,-30,19,5],[-37,-13,19,5],[-46,18,5,16],[49,21,3.5,16],[1,19,22,3.5],[26,19,22,3.5],[1,36.7,22,3.5],[27.7,36.7,20,3.5],[7,17,16,2]])area(u,v,w,d,'#0f203e90')
+ c.save()
+ c.translate(4.27,16.59);c.rotate(-Math.PI/4)
+ for(let i=0;i<4;i++)area(-2.92+i*1.49,-.51,1.27,1.02,'#e4e7fd')
+ c.restore()
  for(let i=0;i<5;i++)area(-34+3*i,17,1.6,18,'#c5c6fa88')
  c.restore()
  c.save();c.translate(190+x*3.15,120+z*2.54);c.rotate(-yaw)

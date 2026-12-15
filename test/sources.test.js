@@ -2,6 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync,existsSync} from 'node:fs'
+import {publisherMarks,signFile} from '../src/graphics.js'
+import {booths,stadiumCue,stadiumExcerpt} from '../src/archive.js'
+import {logoList} from '../scripts/catalogue.mjs'
 import {allStills,reelFor,fileFor,titleFor,stations,setaUpper,filmCuts} from '../src/displays.js'
 import {comparisonFor} from '../src/recordings.js'
 import {shopChapters,shopEnds,shopFilm,shopURL,films} from '../src/archive.js'
@@ -68,8 +71,58 @@ test('each movie has a local recording, a sampled sheet and distinct time offset
      assert.ok(start>=entry.from&&last<entry.to,key)
      if(entry.source)assert.ok(cuts.some(([a,b])=>start>=a&&last<b),key)
    }
-   assert.equal(bytes('reels/'+key+'.jpg').readUInt16BE(0),0xffd8)
+   const mobile=bytes('demos/mobile/'+key+'.mp4')
+   assert.ok(mobile.length<=mp4.length||mobile.length<1500000,key)
+   assert.equal(mobile.toString('ascii',4,8),'ftyp',key)
+   assert.ok(mobile.includes('vide')&&mobile.includes('mdat'),key)
+   assert.equal(mobile.includes('soun'),!entry.silent,key)
+   assert.ok(mobile.indexOf('moov')<mobile.indexOf('mdat'),'Mobile movie needs fast start: '+key)
+   // All sampled textures have eight columns. The mobile set shares the
+   // exact layout and timecodes with the 224 by 168 originals.
+   for(const [folder,cell] of [['',224],['mobile/',96]]){
+     const atlas=bytes('reels/'+folder+key+'.jpg')
+     assert.equal(atlas.readUInt16BE(0),0xffd8)
+     const header=atlas.indexOf(Buffer.from([0xff,0xc0]))
+     assert.ok(header>0,key)
+     assert.equal(atlas.readUInt16BE(header+7),cell*8,key)
+     assert.equal(atlas.readUInt16BE(header+5),cell*.75*Math.ceil(reelSize(key)/8),key)
+   }
  }
+})
+test('every publisher has a local source image and a credited gallery entry for its sign',()=>{
+ assert.equal(Object.keys(publisherMarks).length,booths.length)
+ assert.equal(readFileSync('LOGOS.md','utf8'),logoList(),'Update sign sources with node scripts/catalogue.mjs')
+ const distinct=new Set()
+ for(const {id} of booths){
+   const plate=evidenceFor({id}).at(-1)
+   assert.equal(plate.id,'brand-'+id)
+   assert.ok(plate.name&&plate.caption&&plate.date&&plate.ref)
+   assert.ok(plate.sign&&plate.sign===publisherMarks[id])
+   assert.ok(imageURL(plate).endsWith(signFile(plate.sign)))
+   assert.equal(new URL(plate.url).protocol,'https:')
+   if(plate.comparison)assert.equal(new URL(plate.comparison).protocol,'https:')
+   const path=signFile(plate.sign)
+   distinct.add(sha(path))
+   const data=bytes(path)
+   if(path.endsWith('.svg'))assert.match(data.toString(),/<svg[\s>]/i)
+   else assert.equal(data.readUInt16BE(0),0xffd8)
+ }
+ assert.equal(distinct.size,booths.length)
+})
+test('eight 64 Mario Stadium excerpts are linked to their own broadcast segments',()=>{
+ const broadcast=Object.keys(reels).filter(key=>reels[key].source==='stadium')
+ assert.equal(broadcast.length,8)
+ for(const chapter of broadcast){
+   const r=reels[chapter]
+   assert.equal(stadiumExcerpt({chapter}),chapter)
+   assert.ok(stadiumCue({chapter})<=r.excerpt[0])
+   assert.ok(r.silent,'No broadcast commentary on a floor CRT')
+ }
+ assert.equal(stadiumExcerpt({id:25,chapter:'blade'}),'blade96')
+ assert.equal(stadiumExcerpt({chapter:'gallery'}),'gallery96')
+ assert.equal(stadiumExcerpt({id:25,chapter:null}),null)
+ assert.equal(reelFor(524),'dual')
+ assert.equal(reelFor(527),'dual96')
 })
 test('comparison recordings and shop tape cues stay separate from floor feeds',()=>{
  assert.equal(shopURL,'https://www.youtube.com/watch?v='+films[shopFilm].id)

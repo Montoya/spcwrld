@@ -1,3 +1,5 @@
+import { signSource } from './sign-sources.js'
+import { signFile } from './graphics.js'
 import {comparisonFor,watchURL} from './recordings.js'
 import {guide,photoLink,sources,tvURL,films} from './archive.js'
 import {reelFor,pathFor,filmCuts,filmSeconds} from './displays.js'
@@ -109,6 +111,14 @@ const collections={
  wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
  mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts in the promotional transfer, presented at the recorded speed with the original sound.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
  zelda:[previewFilm('zelda',562,'This silent November 1996 transfer includes the skeleton fight and the Triforce. Only the side mattes were removed.',8.5),floorPreviews,pageRef('fam12',10,'The December Japanese feature opens with a fight against two skeletons. The shield and the Triforce are visible below.'),pageRef('fam12',11,'The following page continues the sequence and describes changes of camera angle.'),pageRef('nms53',51,'The UK pull-out follows the footage from the shield close-up to the outdoor scenes.'),pageRef('vg02',9,'The German follow-up shows the dungeon, the shield and the Triforce.')],
+ corner:[
+   pageRef('swguide',8,'The upper left of the Nintendo 64 Zone. Four diagonal bays lie between a curved edge and the first row of play stations. The plan gives no titles or dimensions.','swguide-corner'),
+   pageRef('fam11',7,'The advance map shades the four rectangles black. It repeats the three outline squares on the curve. Their purpose is unknown.','fam11-corner'),
+   pageRef('mex97',15,'The paragraph at the foot of the page describes Nintendo’s continuous previews throughout the exhibition. It does not assign games to this corner.'),
+   plan,
+   pageRef('fam11',7,'Compare the advance map with the final printed plan. Both show the corner next to the Event Zone.'),
+   rows,stadium(608.56,'Looking down the rows toward the stage, the colored panels largely hide the corner.'),
+   preview],
  reel:[preview,tv(634.5,'The Mother 3 teaser visible on a show-floor CRT.'),pageRef('fam12',15,'The Japanese report shows several moments from the short teaser.'),pageRef('joy',25,'The opening of the French show report, including two views of the hall.')],
  bass:[bassReport,pageRef('swguide',20,'The guide’s Satellaview feature includes three views of fishing on the right-hand page.'),pageRef('swguide',18,'The catalogue shows the lure and the fish below the surface.'),pageRef('swguide',13,'The guide lists Shigesato Itoi’s bass fishing game for Super Famicom at the lower left.'),pageRef('mex97',30,'A catch in progress, from the Mexican team’s exhibition report.'),pageRef('mex97',31,'This page shows the overhead map and a catch record.'),pageRef('fam12',15,'The results screen appears in the Japanese show report, lower left.'),sfc],
  sfc:[sfc,tv(670,'The camera pans past the Super Famicom signage and individual title cards.'),plus,pageRef('swguide',13,'The eight Super Famicom titles and five Game Boy titles in the Symbolic Zone.')],
@@ -119,7 +129,7 @@ const collections={
  4:[noa(11,'A baseball image spans four monitors, with a separate hardware stand in front.'),pageRef('plus',42,'The sports game presented by Imagineer alongside the baseball game.'),pageRef('plus',43,'The French report on the racing preview.'),cabinets],
  5:[pageRef('nms53',56,'The British pull-out devoted half a page to Mission: Impossible.'),pageRef('mex97',29,'The Mexican report identifies the publisher and shows several locations.')],
  6:[pageRef('fam12',14,'The lower left photograph shows Banpresto’s stand. The report confirms a Super Robot Spirits video even though the guide printed a placeholder.'),pageRef('mex97',33,'The lower part of the page features Dragon Knight 4.')],
- 7:[pageRef('mex97',30,'An early racing screenshot in the report, printed even though the guide lacked a picture.'),pageRef('vg01',31,'A German photograph shows the Human Grand Prix projection behind spectators.')],
+ 7:[pageRef('mex97',30,'An early racing screenshot in the report, printed even though the guide lacked a picture.'),pageRef('vg01',31,'The lower right photograph shows a large image of Human Grand Prix and a smaller racing display on its left.')],
  8:[tv(374,'Jaleco’s sign beside the main thoroughfare, opposite Hudson.'),pageRef('mex97',36,'Two handheld puzzle screens in the Tetris Plus report.')],
  9:[pageRef('plus',36,'Foliage around the large video screen, a suspended white Turok cube and the event notice on the floor.','fr-acclaim'),pageRef('edge',7,'The white sloping kiosks on the left were used to play Turok. On the right is a Nintendo upright.','edge-pods'),pageRef('swguide',10,'The ad promises eight playable stations, a 60-inch monitor and three daily events.'),pageRef('vg01',29,'The German team also photographed the jungle booth.'),pageRef('plus',36,'The complete French page shows Turok and the Game Boy bank.')],
  10:[pageRef('fam12',15,'The top left of the Japanese report shows the provisional mahjong game.')],
@@ -143,7 +153,7 @@ const collections={
 }
 // Keep each frame with the station it documents. A source caption can
 // identify features that are outside the frame or still uncertain.
-collections.hall.push(stadium(48,'The opening shot looks down an aisle between the publisher stands.'))
+collections.hall.push(...collections.corner.slice(0,2),stadium(48,'The opening shot looks down an aisle between the publisher stands.'))
 collections.stage.push(
  stadium(76.2,'Checkered flags and the tournament title above the stage truss.'),
  stadium(533,'The television quiz used two semicircular sets and a square bank of screens.'),
@@ -160,7 +170,9 @@ collections.dd.splice(2,0,
  stadium(409.7,'The hanging controller viewed from below, with the mounting truss behind it.'),
  stadium(426.2,'The standalone drive, two disks and a Nintendo 64 attached to a second drive.'),
  stadium(444.9,'A visitor’s photograph turns with the cube on the 64DD screen.'),
- nico(160,'The wide shot shows upright demonstration units on both sides of the hanging controller.'))
+ nico(166.426,'Super Mario 64 on the screen under the giant controller. The caption identifies the port used for the hardware demonstration.'),
+ nico(160.393,'Four blue-topped cabinets line the wall on the left. The far right of the display is outside the picture, so the walkthrough mirrors this count.'))
+collections.upright.push(nico(160.393,'Four blue-topped kiosks are visible on the left. The camera cuts off the end of the right wing. Its length and the order of games on both sides are estimates.'))
 collections.rumble.push(nico(176.5,'A controller with the vibration pack attached sits under glass beside the loose accessory.'))
 collections[1].push(
  nico(180.6,'SETA’s blue illuminated lettering over the angled terminals.'),
@@ -173,10 +185,12 @@ collections[3].unshift(
  stadium(277.2,'Two upper Game Boy monitors and the poster separating them from the space scene.'),
  stadium(280.5,'A second camera looks up at the Macross sign.'))
 collections[5].unshift(stadium(705.5,'The quiz labels Mission: Impossible with the Japanese name Pack-In-Soft. The following sequence supplies the reconstruction’s video.'))
-collections[7].unshift(nico(203.45,'The Human Entertainment sign rises above the Tomy booth across the partition.'))
+collections[7].unshift(nico(201.3,'The white sign with a red outline rises above the Tomy booth across the partition.'),nico(203.45,'A closer angle shows the red dot to the left of the Human Entertainment lettering.'))
+collections[8].unshift(tv(390.7,'The JALECO name sits above the blue wave emblem on a white panel. The same shapes appear side by side on the company’s packaging.'))
 collections[9].push(stadium(259,'The wide Turok sign and two Nintendo 64 squares sit above the large video display, framed by greenery.'))
 collections[12].unshift(
  stadium(343.6,'The Hudson name spans a truss above a second row of monitors. The count and programs of these smaller sets are estimates.'),
+ {...stadium(343.6,'Detail of the sign, straightened from the broadcast. The depth of the letters and the blue face are visible from below.'), id:'hudson-front', sign:'hudson-front'},
  stadium(346.06,'A Dual Heroes match on the left. The tall strips of round lights separate the player stations.'),
  stadium(349.93,'The controller leads, tilted instruction cards and circular signs are visible from the side. The reconstruction uses guidebook listings in place of unreadable cards.'))
 collections[13].unshift(
@@ -274,7 +288,7 @@ export function evidenceFor(t){
  }
  if(capcomCuts[chapter])items.splice(1,0,capcomPreview(chapter))
  if(t.id===16)items.unshift(awards)
- if(chapter==='mother'||chapter==='zelda'||t.key==='reel')items.push(nextReport)
+ if(chapter==='mother'||chapter==='zelda'||t.key==='reel'||t.key==='corner')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){
    items.push(pageRef('next26',22,'The accompanying column reproduces five games including Zelda, Star Fox and Wild Choppers. The list on the right is a release schedule, not a floor plan.'))
  }
@@ -284,7 +298,9 @@ export function evidenceFor(t){
  if(['kart','star','blast','baseball','soccer','golf','wonder'].includes(t.key))items.push(pageRef('swguide',12,'The original listing supplies the illustrated card on the reconstructed pedestal. The actual cards are too small to read in photographs.'))
  if(t.id&&typeof t.still==='string'&&/^1[6-9]-/.test(t.still))items.push(pageRef('swguide',Number(t.still.split('-')[0]),'The publisher catalogue lists the title and platform for this display.'))
  if(['sfc','bass','gb','kart','star','blast','reel'].includes(t.key))items.push(plan)
+ // One step back from the first item opens the mark and its provenance.
+ if(t.id&&t.id>=1&&t.id<=27)items.push(signSource(t.id))
  return items.filter((item,i)=>items.findIndex(e=>e.id===item.id)===i)
 }
-export const imageURL=item=>item.poster?pathFor(item.poster):(import.meta.env?.BASE_URL||'./')+'references/'+(item.photo||item.id)+'.jpg'
+export const imageURL=item=>item.poster?pathFor(item.poster):(import.meta.env?.BASE_URL||'./')+(item.sign?signFile(item.sign):'references/'+(item.photo||item.id)+'.jpg')
 export const collectionItems=Object.values(collections).flat()

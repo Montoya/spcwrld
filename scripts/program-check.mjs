@@ -104,6 +104,30 @@ export async function programCheck(browser, base) {
     await page.setViewportSize({width:390,height:844})
     console.log(room,ids.length,'one-tap programs in row A, notes, switching, and standing OK')
   }
+  // Access the episode from a booth. When offline, return to the same
+  // game and verify the fallback is the correct cut, not the first program.
+  for (const [slug,title,key] of [
+    ['macross','Macross','macross'],
+    ['dual-heroes','Dual Heroes','dual96'],
+    ['64-ozumo','64 Ōzumō','sumo96'],
+    ['chameleon-twist','Chameleon Twist','twist'],
+    ['blade-barrel','Blade & Barrel','blade96'],
+    ['3d-shooting','3D Shooting','sonic'],
+    ['mission-impossible','Mission: Impossible','mission'],
+    ['game-boy-gallery','Game Boy Gallery','gallery96'],
+  ]) {
+    await page.evaluate(s=>location.hash='game/'+s,slug)
+    await page.waitForFunction(name=>document.querySelector('#action span').textContent===name,title)
+    await tap('#action')
+    await tap('#stadium-screening')
+    await page.waitForFunction(()=>document.querySelector('#projection video[data-playback="excerpt"]')?.currentTime>.1)
+    const clip = source.locator('video')
+    assert.ok((await clip.getAttribute('src')).endsWith('/demos/mobile/'+key+'.mp4'),slug)
+    assert.match(await page.locator('#bar>span').innerText(),/^Row A/)
+    await tap('#leave')
+    await page.waitForFunction(name=>document.querySelector('#action span').textContent===name,title)
+  }
+  console.log('Eight episode jumps, local episode excerpts and return positions OK')
   await page.close()
   assert.deepEqual(errors,[])
 }

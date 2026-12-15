@@ -3,19 +3,25 @@ import {paint,white,ink,sign} from './art.js'
 // Scans of PRINTED signs and catalogue listings. See scripts/graphics.json
 // for page, rotation and crop. Never used to generate gameplay imagery.
 const sheets=new Map()
-const vectorSigns=new Set(['imagineer','capcom','banpresto','n64-word'])
+const vectorSigns=new Set(['imagineer','capcom','banpresto','n64-word','konami-word','hudson-sign','gameboy','sfc','sfc-mark'])
+export const signFile=key=>{
+ const name=parts[key]?.[0]||key
+ return 'signs/'+name+(vectorSigns.has(name)?'.svg':'.jpg')
+}
 function sheet(name){
  if(!sheets.has(name)){
    const photo=new Image()
    photo.decoding='async'
    photo.fetchPriority='low'
-   photo.src=(import.meta.env?.BASE_URL||'./')+'signs/'+name+(vectorSigns.has(name)?'.svg':'.jpg')
+   photo.src=(import.meta.env?.BASE_URL||'./')+signFile(name)
    sheets.set(name,photo)
  }
  return sheets.get(name)
 }
 // Fractional insets on the extracted page detail.
 const parts={
+ 'jaleco-word':['jaleco',.36,.228,.633,.532],
+ 'jaleco-emblem':['jaleco',.018,.019,.334,.939],
  'compile-word':['compile',.009,.749,.982,.248],
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
@@ -70,7 +76,9 @@ export function printed(key,aspect,paper=white){
    ctx.translate((width-factor*w)/2,(height-factor*h)/2)
    ctx.imageSmoothingQuality='high'
    if(key==='compile-word')ctx.filter='contrast(155%) saturate(180%)'
-   if(key==='culture'){
+   if(key==='jaleco-word')ctx.filter='grayscale(100%) contrast(225%)'
+   if(key==='coconuts')ctx.filter='contrast(162%)'
+   if(key==='culture'||key==='jaleco-emblem'){
      ctx.beginPath()
      ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
      ctx.clip()
@@ -90,7 +98,8 @@ export function printed(key,aspect,paper=white){
 // plastics show through the counters of the letters, even at an angle.
 export function transfer(name,inkColor='',crop=[0,0,1,1]){
  const key=['vector',name,inkColor,...crop].join(':')
- const [width,height]=name==='konami-word'?[2048,374]:[768,name==='sfc-mark'?544:192]
+ const [width,height]=name==='konami-word'?[2048,374]:name==='n64-word'?[1036,150]:
+   name==='hudson-sign'?[1512,273]:[768,name==='sfc-mark'?544:192]
  const mat=paint(key,width,height,()=>{},true)
  mat.alphaTest=.245
  if(mat.name||typeof Image==='undefined')return mat
@@ -122,10 +131,10 @@ export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
 // remain estimates unless the stand itself appears in a photograph.
 // Stands with their own architecture use the same sources directly.
 export const publisherMarks={
- 1:'seta',2:'konami-word',3:'tomy',4:'imagineer-word',5:'victor',6:'banpresto-jp',
- 7:'human',8:'jaleco',9:'acclaim',10:'koei',11:'capcom',12:'hudson',13:'bottom-up',
+ 1:'seta-front',2:'konami-word',3:'tomy',4:'imagineer-word',5:'victor',6:'banpresto-jp',
+ 7:'human-front',8:'jaleco',9:'acclaim',10:'koei',11:'capcom',12:'hudson-sign',13:'bottom-up',
  14:'gamebank',15:'sammy',16:'compile-word',17:'epoch',18:'coconuts',19:'bandai',
- 20:'jss-front',21:'enix',22:'athena',23:'video-system',24:'ascii',25:'kemco',
+ 20:'jss-front',21:'enix',22:'athena',23:'video-system',24:'ascii',25:'kemco-front',
  26:'jwing',27:'culture'
 }
 export function header(id,ratio){

@@ -362,6 +362,7 @@ figure+.row, figure+.note{margin-top:0}
 @media(prefers-reduced-motion:reduce){#hud,#hints,#hud .brand,#mini,#hud nav{transition:none}}
 
 .paper-links{display:grid;gap:7px;margin-top:11px;font-size:14px;color:#c2dcff}
+.archive .original img.sign-plate{background:#fffdf6;padding:clamp(8px,2.4vw,24px)}
 .archive .original img.loading{opacity:.15}
 #viewer .original{cursor:zoom-in}
 #viewer .original.magnified{display:block;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;cursor:grab}

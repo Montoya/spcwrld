@@ -84,7 +84,8 @@ export function lineup({ targets, screens, obstacles }) {
     if (info?.still) views.set(info, pose)
   }
   for (const { info: t } of targets) {
-    if (!t.still || t.chapter === 'promo') continue
+    // The corner repeats four tape chapters for context. Keep game links at the original row.
+    if (!t.still || t.chapter === 'promo' || t.key === 'corner') continue
     const name = t.displayTitle || t.title
     const video = t.platform === 'video'
     const system = video ? 'n64' : t.platform

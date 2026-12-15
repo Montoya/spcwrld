@@ -27,10 +27,30 @@ test('all jump points clear the scenery and face the intended exhibit',()=>{
  if(!clear(x,z,obstacles))failures.push(name+' inside object')
  const target=nearest(targets,{x,z},yaw)
  if(i>=6&&i<33&&target?.id!==i-5)failures.push(name+' facing '+target?.name)
- if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc'][i-33])failures.push(name+' wrong demo')
+ if(i>=33&&i!==41&&target?.key!==['kart','star','blast','sfc','gb','rumble','dd','press',null,'star','bass','reel','reel','sfc','corner'][i-33])failures.push(name+' wrong demo')
  if([1,2,5].includes(i)&&target?.key!==({1:'dd',2:'stage',5:'reel'})[i])failures.push(name+' not in range')
  }
  assert.deepEqual(failures,[])
+})
+
+test('each diagonal tube faces the outer aisle and has an accessible source panel',()=>{
+ const corner=targets.filter(t=>t.info.key==='corner')
+ assert.equal(corner.length,4)
+ assert.deepEqual(corner.map(t=>t.info.chapter),['shadows','bond','yoshi','kirby'])
+ for(const {info} of corner){
+   const tube=screens.find(s=>s.id===info.still)
+   assert.equal(info.platform,'video')
+   assert.ok(info.text.includes('unknown'))
+   assert.ok(tube.n.x<-.7&&tube.n.z<-.7)
+   const eye=tube.p.clone().addScaledVector(tube.n,3.93)
+   assert.ok(clear(eye.x,eye.z,obstacles))
+   assert.equal(nearest(targets,eye,Math.atan2(tube.n.x,tube.n.z)),info)
+ }
+})
+test('every documented starting picture maps to exactly one physical display',async()=>{
+ const {allStills}=await import('../src/displays.js')
+ assert.equal(screens.length,allStills.length)
+ assert.deepEqual(new Set(screens.map(s=>s.id)),new Set(allStills))
 })
 
 test('all jumps connect to the start via walkable half-meter steps',()=>{
@@ -63,8 +83,8 @@ test('one index entry per title across the hall, with both print and search alia
  for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion']]){
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
- assert.equal(screens.length,238)
- assert.equal(screens.filter(s=>s.chapter).length,191)
+ assert.equal(screens.length,250)
+ assert.equal(screens.filter(s=>s.chapter).length,202)
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
 })
 
