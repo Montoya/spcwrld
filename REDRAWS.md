@@ -202,3 +202,45 @@ Isolated object. Make a clean unlettered printing base for a circular 1996 event
 ```
 
 </details>
+
+## compile
+
+[Displayed artwork](public/signs/redrawn/compile.webp) · [Reference 1](public/signs/compile.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Restore the entire two-line 1996 Japanese Compile corporate masthead as seen in reference 1. Exact lines: 「のーみそコネコネ」 over “COMPILE”. The first line, handwritten in a soft candy pink rounded brush, starts flush left and ends three quarters of the way across. No punctuation and do not add a second ー. Across the whole baseline, copy the distinctive extended wide angular rounded rectangular all-capital COMPILE in solid raspberry pink ink (#ed558a), including its squared C, squared O, continuous rounded M, square P, I, curved L and three-bar E. The little yellow hand-drawn flat trademark with uneven black ink contour, pink center dot, dot eyes and pink grin sits just ABOVE the I L E at the right of the wordmark as printed in the reference. Preserve its little loop on the right. Keep the large white negative space above the slogan on the left. The proportions of both lines, placement of the small trademark and their relationship to the bottom word are essential. Exact business stationery, no redesign, no perspective or background texture.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: horizontal 2.28:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## sammy
+
+[Displayed artwork](public/signs/redrawn/sammy.webp) · [Reference 1](public/signs/sammy.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. The vintage 1996 Sammy company mark. Maintain the reference's wide horizontal olive-gold oval (#b9b17c) on top of two criss-crossing thick solid flattened elliptical strokes with a narrow white gap around the oval. Inside the oval is thin rounded white humanist lettering reading exactly “Sammy”, uppercase S followed by lowercase ammy. Blue stroke runs from upper left to lower right. The vermilion red stroke crosses it from lower left to upper right. Four perfectly circular small dots project beyond the central cross like in the source: RED upper left, BLUE upper right, BLUE lower left, RED lower right. Bold pure scarlet red, cobalt blue and muted olive-gold spot colors. Preserve the unadorned, slightly tilted geometry of the original. No trace of the later blue Sammy wordmark.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: square 1:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
+
+## enix
+
+[Displayed artwork](public/signs/redrawn/enix.webp) · [Reference 1](public/signs/enix.jpg)
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Use case: precise-object-edit. Print production for a historical reconstruction of a 1996 Japanese exhibition. Image 1 is the artwork to restore. Redraw the photographed graphic head-on, preserving the distinct shapes, the 1996 typography, proportions of the ink, arrangement and exact lettering. Reproduce this very specific pre-merger Enix horizontal company credit from the 1996 Japanese release. At far left keep the exact slanted green e-shaped oval insignia in the reference, with its crescent cutout and narrow green custom uppercase “ENIX” immediately centered underneath it and no other text below. To its right a single continuous straight line of bold black Japanese reading exactly 「株式会社 エニックス」. The first four kanji 「株式会社」 are half as high as the large bold geometric black katakana 「エニックス」. Use a compact interword gap. Copy the green insignia and the heavy angular Japanese strokes precisely, down to the spacing between the large rectangular horizontal elements, the small ッ, the diagonal ク and wide ス. The total lockup is approximately six times as wide as it is tall. Make paper plain white instead of the printed grain. No extra lettering, no translation.
+Output only a single clean, flat, rectified, print-ready face of the sign on pure uniform white (#ffffff) right to the edges. Format: very wide landscape 3:1. Center the entire uncropped design, including its ends, with even clear margins. Fit by adding blank background above and below if necessary, never by stretching or stacking. Make the graphic occupy 90 to 94 percent of the width or height, whichever limits it. Precise sharp vector-like contours, solid inks, no changes to the period design. No paper or film texture, grain, photocopy dots, VHS faults, perspective, reflections, scenery, frame, lighting effects, shadow, border, nameplate, extra text or watermark. No modern branding or decorative additions.
+```
+
+</details>
