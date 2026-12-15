@@ -76,9 +76,13 @@ main a{color:#a5cbff}
 .catalogue .note{max-width:74ch}
 .catalogue-controls{display:flex;gap:12px;align-items:center;margin:18px 0 10px}
 .catalogue-search{display:flex;gap:8px;flex:1;min-width:0}
-.catalogue-search select{flex:0 1 auto;max-width:48%;min-width:0;color-scheme:dark;color:#dceaff;background:#15233b;border:1px solid #a6badf60;border-radius:9px;font:600 15px Barlow,sans-serif;padding:8px;cursor:pointer}
+.catalogue-search select{flex:0 0 128px;max-width:49%;min-width:0;color-scheme:dark;color:#dceaff;background:#15233b;border:1px solid #a6badf60;border-radius:9px;font:600 15px Barlow,sans-serif;padding:8px;cursor:pointer}
 .catalogue-controls input{background:#0b1120;border:1px solid #a6badf60;color:white;width:100%;max-width:320px;min-width:0;padding:10px 14px;font-size:16px;border-radius:9px;color-scheme:dark}
 .catalogue-controls input::placeholder{color:#a8b5cf}
+@media(max-width:360px){
+ .catalogue-search select{font-size:14px;flex-basis:114px;padding-inline:4px}
+ .catalogue-controls input{padding-inline:8px}
+}
 .catalogue-controls :is(input,select):focus-visible{outline:2px solid #43c2ff}
 .filters{display:flex;gap:6px;flex-shrink:0}
 .filters button{white-space:nowrap;font-size:14px;background:#ffffff10;padding:11px 12px;gap:6px;border:var(--border);border-radius:9px}
@@ -296,7 +300,7 @@ figure+.row, figure+.note{margin-top:0}
 .release-meta a{font-size:14px;font-weight:600;color:#ffdc73;line-height:1.8}
 .exhibit .release-market{margin:6px 0 0;font-size:14px;line-height:1.4;color:#c0d5f7;font-weight:600}
 .exhibit .showing{clear:both;margin:12px 0 0;padding:0 11px;border:1px solid #97afdd35;background:#1a2943;border-radius:9px}
-.exhibit .showing summary{display:flex;align-items:center;gap:12px;min-height:42px;list-style:none;line-height:1.22}
+.exhibit .showing summary{-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:12px;min-height:42px;list-style:none;line-height:1.22}
 .exhibit .showing summary::-webkit-details-marker{display:none}
 .showing summary::after{content:"";margin-left:auto;margin-right:4px;flex-shrink:0;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .showing[open] summary::after{transform:translateY(2px) rotate(225deg)}

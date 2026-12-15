@@ -9,6 +9,19 @@ export function comparisonFor({ still, key }) {
   return comparisons[id]
 }
 
+// Optional hosted programs appear only after the visitor requests a close-up.
+// Keep later retail footage separate from the unattended 1996 image sequence.
+const retailPrograms = {
+  '18-conan': {
+    id: 'MnJejJLseoI',
+    name: 'Detective Conan · Japanese retail gameplay',
+    author: 'JustPlayGames',
+  },
+}
+export function retailFor(still) {
+  return retailPrograms[sequenceFor(still)[0]]
+}
+
 export function watchURL({ id, start }) {
   return 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + Math.floor(start) + 's' : '')
 }

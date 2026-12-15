@@ -7,6 +7,7 @@ import { signFile, redrawFile } from '../src/graphics.js'
 import { releases } from '../src/releases.js'
 import { booths, films, tvFilm } from '../src/archive.js'
 import { pageRef, posterCredit, showingEvidence } from '../src/evidence.js'
+import { retailFor, watchURL } from '../src/recordings.js'
 import { reelFor } from '../src/displays.js'
 import reels from '../src/reels.json' with { type: 'json' }
 
@@ -36,7 +37,11 @@ function link(label, url) {
 }
 function media(game) {
   const reel = reels[reelFor(game.still)]
-  if (!reel) return link(game.media, posterCredit(game.still).url)
+  if (!reel) {
+    const retail = retailFor(game.still)
+    return link(game.media, posterCredit(game.still).url) +
+      (retail ? '<br>' + link('Retail gameplay on demand', watchURL(retail)) : '')
+  }
   const tape = reel.source === 'tv' ? films[tvFilm] : films[0]
   const source = reel.url || tape.url
   const start = reel.input === 'vgl' ? Math.ceil(reel.excerpt[0]) : Math.floor(reel.excerpt[0])

@@ -1,7 +1,7 @@
 import './style.css'
 import * as T from 'three'
 import {createIcons,Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight} from 'lucide'
-import {youtubePlayer} from './recordings.js'
+import {youtubePlayer,retailFor,watchURL} from './recordings.js'
 import {gallery} from './gallery.js'
 import {showingFor} from './showings.js'
 import {stamp,printSources,posterCredit,cutTimes,showingEvidence} from './evidence.js'
@@ -217,6 +217,7 @@ function inspect(){
  const episode=stadiumCue(t)
  const gameID=sequenceFor(t.still)[0]
  const shopTime=shopChapters[gameID]
+ const retail=retailFor(t.still)
  const headline=t.displayTitle||t.title
  const label=t.id?'Booth '+String(t.id).padStart(2,'0')+'  /  '+t.name:t.jp
  const platform={n64:'Nintendo 64',sfc:'Super Famicom',gb:'Game Boy',video:'Nintendo 64'}[t.platform]
@@ -255,6 +256,9 @@ function inspect(){
    }else{
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
    }
+   if(retail){
+     detail+='<p class="note">On request, this CRT plays '+link(watchURL(retail),retail.author+'’s recording')+' of the Japanese Game Boy release on YouTube. Choose 1996 stills to return to the printed images.</p>'
+   }
    if(shopTime){
      actions+='<button class="btn primary" id="shop-tape">Watch shop tape on this CRT · '+stamp(shopTime)+'</button>'
      detail+='<p class="note">The '+link(shopURL+'&t='+shopTime+'s','autumn/winter 1996 shop tape')+' shows this game in a four-title program. Open the YouTube chapter above or see the '+link(sources.shopMirror[1],'Niconico transfer')+'. If playback stalls, choose '+(source?'Local clip':'1996 stills')+' below the player. The show’s exact edit is unknown.</p>'
@@ -266,7 +270,8 @@ function inspect(){
  const extra=(actions?'<div class="row">'+actions+'</div>':'')+context+detail
  const releaseLinks=release?'<div class="references">'+link(release.source,'Release history')+
    (release.extraSource?link(release.extraSource,'Additional release record'):'')+'</div>':''
- show(title(label,headline)+gameHistory(t,chip,release)+'<div class="evidence"></div>'+extra+
+ const playRetail=retail?'<button type="button" class="btn primary" id="retail-tape">Watch retail footage on this CRT · YouTube</button>':''
+ show(title(label,headline)+gameHistory(t,chip,release)+playRetail+'<div class="evidence"></div>'+extra+
    '<details class="reading"><summary>Sources and further reading</summary>'+releaseLinks+refs(readingFor(t))+'</details>','exhibit')
  gallery($('.evidence'),t)
  if($('#recording'))$('#recording').onclick=()=>{room=timeTrial?'stage':'press';film=timeTrial?tvFilm:panelFilm;seat=defaultSeat;sit(timeTrial?402:0)}
@@ -275,6 +280,7 @@ function inspect(){
    if(t.key==='tournament')sit(episode,null,null,{...films[film],excerpt:'stadium-tournament',poster:'stadium-76.2'})
    else sit(episode,stadiumExcerpt(t))
  }
+ if(retail)$('#retail-tape').onclick=()=>sit(0,null,screens.find(s=>s.id===t.still),retail)
  if($('#shop-tape'))$('#shop-tape').onclick=()=>{
    room='stage';film=shopFilm
    sit(shopTime,null,screens.find(s=>s.id===t.still),{...films[shopFilm],name:headline+' · 1996 shop tape',end:shopEnds[gameID]})
@@ -389,7 +395,7 @@ function sit(from=0,chapter=null,screen=null,f=films[film]){
      alternate.textContent=screen.chapter?'Local clip':'1996 stills'
      alternate.onclick=()=>{
        alternate.onclick=tape
-       alternate.textContent='Shop tape'
+       alternate.textContent=retailFor(screen.id)?'Retail footage':'Shop tape'
        source.textContent='Source ↗'
        stopStream=cabinetCut(container,screen,describe,url=>source.href=url)
        resize()

@@ -2,9 +2,9 @@
 // texture nor a modeled controller establishes whether a game was playable.
 // A source is an archive.js key or a [publication, scan leaf / time] pair.
 export const formatGroups = {
-  play: 'Confirmed playable',
-  planned: 'Listed as playable',
-  video: 'Video exhibits',
+  play: 'Playable',
+  planned: 'Play planned',
+  video: 'Video',
   unknown: 'Unconfirmed',
 }
 

@@ -83,6 +83,26 @@ export async function exhibits(browser, base, online = false) {
     assert.equal(await page.locator('#viewer iframe').count(), 0, 'Playback must stop on carousel changes')
     await click('#viewer [data-dismiss]')
     await click('#dialog .close')
+    await travel('game/detective-conan', 'Detective Conan')
+    const conanBefore = await page.evaluate(() => window.eye())
+    const loaded = requests.length
+    await click('#action')
+    assert.equal(requests.length, loaded, 'No retail stream until requested')
+    await click('#retail-tape')
+    const retailURL = new URL(await page.locator('#projection iframe').getAttribute('src'))
+    assert.equal(retailURL.pathname, '/embed/MnJejJLseoI')
+    assert.equal(retailURL.searchParams.get('rel'), '0')
+    await checkOnline('conan')
+    await click('#local-cut')
+    assert.equal(await page.locator('#projection iframe').count(), 0)
+    assert.match(await page.locator('#projection .print-step img').getAttribute('src'), /guide-18-conan|conan/)
+    assert.equal(await page.locator('#local-cut').textContent(), 'Retail footage')
+    await click('#local-cut')
+    assert.equal(await page.locator('#projection iframe').getAttribute('src'), retailURL.href)
+    await click('#leave')
+    assert.equal(await page.locator('iframe').count(), 0)
+    assert.deepEqual(await page.evaluate(() => window.eye()), conanBefore)
+    console.log('Detective Conan retail playback and period fallback OK')
     for (const id of mobile
       ? ['13-train', '13-mini']
       : ['13-train', '13-mini', '16-mini2', '13-dkk', '13-quest']) {

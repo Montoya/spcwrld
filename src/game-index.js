@@ -24,9 +24,7 @@ export function gameIndex(container, games, visit) {
               id === 'all'
             }" aria-label="${name}"><b>${name}</b><i aria-hidden="true">${
               { all: 'All', n64: 'N64', sfc: 'SFC', gb: 'GB' }[id]
-            }</i> <span>${
-              id === 'all' ? games.length : games.filter((game) => game.system === id).length
-            }</span></button>`
+            }</i> <span></span></button>`
         )
         .join('')}
     </div>
@@ -56,14 +54,22 @@ export function gameIndex(container, games, visit) {
     grid.append(card)
   }
   function update() {
-    let count = 0
+    const counts = {all: 0, n64: 0, sfc: 0, gb: 0}
     games.forEach((game, i) => {
-      const found = (filter === 'all' || filter === game.system) &&
-        (format.value === 'all' || format.value === game.showing.group) && matches(game, search.value)
-      grid.children[i].hidden = !found
-      if (found) count++
+      const match = (format.value === 'all' || format.value === game.showing.group) &&
+        matches(game, search.value)
+      if (match) {
+        counts[game.system]++
+        counts.all++
+      }
+      grid.children[i].hidden = !match || (filter !== 'all' && filter !== game.system)
     })
-    for (const button of filters) button.setAttribute('aria-pressed', button.dataset.system === filter)
+    const count = counts[filter]
+    for (const button of filters) {
+      const system = button.dataset.system
+      button.setAttribute('aria-pressed', system === filter)
+      button.querySelector('span').textContent = counts[system]
+    }
     result.textContent = count === 1 ? '1 title' : count + ' titles'
     empty.hidden = !!count
     grid.scrollTop = 0
@@ -75,6 +81,7 @@ export function gameIndex(container, games, visit) {
     }
   format.onchange = update
   search.oninput = update
+  update()
   search.onkeydown = (e) => {
     if (e.key === 'Enter' && !e.isComposing) grid.querySelector('button:not([hidden])')?.click()
   }

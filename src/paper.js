@@ -22,7 +22,7 @@ export const printSets=[
  ['17-koei','fam12-15-koei1',...strip('fam13-127-koei',3)],
  ['16-street','mex97-32-street1'],
  ['16-sfc2','mex97-32-mallard1'],
- ['17-hex',...strip('fam11-47-hex',4),...strip('mex97-28-hex',3),...strip('mex97-29-hex',2),'sw96-3-hex1'],
+ ['17-hex','joy-31-hex1',...strip('fam11-47-hex',4),...strip('mex97-28-hex',3),...strip('mex97-29-hex',2),'sw96-3-hex1'],
  ['17-sam',...strip('fam12-97-slot',4)],
  ['17-compile',...strip('mex97-36-puyo',2),...strip('fam12-92-puyo',8)],
  ['16-dora',...strip('fam11-46-dora',4),...strip('vg02-13-dora',3),'nms53-58-dora1','mex97-30-dora1',...strip('fam13-127-dora',2)],
