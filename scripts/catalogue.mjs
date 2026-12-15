@@ -14,14 +14,14 @@ const printed = {
        'pro-yakyuu-king', 'multi-racing-championship'],
   29: ['trouble-makers', 'wonder-project-j2', 'dragon-quest-iii', 'doraemon', 'street-fighter-zero-2',
        'donald-duck-in-maui-mallard', 'pinocchio', 'nintama-rantaro-3'],
-  30: ['hexen', 'blade-barrel', 'pachio-kun-game-gallery', 'mahjong-64', 'goemon-5', 'perfect-striker',
+  30: ['hexen', 'blade-barrel', 'pachio-kun-game-gallery', 'mahjong-64', 'snoopy-no-hajimete-no-otsukai', 'goemon-5', 'perfect-striker',
        'powerful-pro-yakyuu-4', 'mahjong-master', 'pocket-puyo-puyo-tsu', 'jissen-pachi-slot-twin'],
   31: ['mini-4-boy', 'tetris-plus', 'ikazuchi-no-gotoku', 'st-andrews', 'morita-shogi-64', 'rev-limit',
        'wild-choppers', 'macross', 'midori-no-makibao', 'chameleon-twist', 'cavalry-battle-3000'],
-  32: ['star-fox-64', 'blast-corps', 'mario-kart-64', 'bass-fishing-no-1', 'super-donkey-kong-3',
+  32: ['chalvo-55', 'star-fox-64', 'blast-corps', 'mario-kart-64', 'bass-fishing-no-1', 'super-donkey-kong-3',
        'kirby-no-kirakira-kids', 'game-boy-gallery', 'donkey-kong-land', 'soccer-64', 'dual-heroes'],
   33: ['super-bomberman-5', 'bomberman-b-daman', 'momotaro-dentetsu-happy', 'bomberman-gb-3',
-       'crayon-shin-chan', 'gegege-no-kitaro', 'detective-conan', 'dragon-knight-4', 'mission-impossible', 'fune-taro'],
+       'crayon-shin-chan', 'gegege-no-kitaro', 'detective-conan', 'super-robot-spirits', 'dokyusei-2', 'dragon-knight-4', 'mission-impossible', 'fune-taro'],
   34: ['3d-shooting', 'human-grand-prix', '64-ozumo'],
 }
 export const guidePages = new Map(
@@ -51,7 +51,7 @@ export function gameList(games) {
     '',
     '“Demo station” means a controller is on the reconstructed stand. “Video preview” means the selected screen is for viewing. No game software runs in this museum. A title may have appeared in several formats during the three days. The surviving records establish some placements more confidently than others.',
     '',
-    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 20 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
+    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 16 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
     '',
   ]
   for (const [system, label] of Object.entries(systems)) {

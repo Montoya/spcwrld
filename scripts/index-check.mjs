@@ -29,13 +29,13 @@ export async function indexCheck(browser, base) {
         i => i.getBoundingClientRect().top > innerHeight || i.naturalWidth
       )
     )
-    assert.equal(await items.count(), 64)
+    assert.equal(await items.count(), 68)
     await snap('all')
     for (const [system, n] of [
-      ['n64', 38],
-      ['sfc', 14],
-      ['gb', 12],
-      ['all', 64],
+      ['n64', 39],
+      ['sfc', 15],
+      ['gb', 14],
+      ['all', 68],
     ]) {
       await press('[data-system=' + system + ']')
       assert.equal(await items.count(), n)
@@ -97,6 +97,10 @@ export async function indexCheck(browser, base) {
       () => document.querySelector('#action span').textContent === 'Momotaro Dentetsu HAPPY'
     )
     for (const [slug, expected] of [
+      ['macross', 'Macross'],
+      ['64-ozumo', '64 Ōzumō'],
+      ['chalvo-55', 'Chalvo 55'],
+      ['super-robot-spirits', 'Super Robot Spirits'],
       ['rev-limit', 'Rev Limit'],
       ['turok', 'Turok'],
       ['pocket-puyo-puyo-tsu', 'Pocket Puyo Puyo Tsū'],
@@ -111,7 +115,7 @@ export async function indexCheck(browser, base) {
         expected
       )
     }
-    console.log(mobile ? 'Mobile' : 'Desktop', '64 game entries, three filters, aliases and direct links OK')
+    console.log(mobile ? 'Mobile' : 'Desktop', '68 game entries, three filters, aliases and direct links OK')
     await page.close()
   }
   assert.deepEqual(errors, [])

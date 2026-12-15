@@ -48,7 +48,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
     box(x, 1.523, front + .025, 1.155, 2.994, .05, color)
     panel(x, 2.78, front + .067, .968, .185, sign('ゲームボーイ', ink, white, 5.23))
     monitor(x, 2.149, .906, id, front + .049)
-    panel(x, 1.524, front + .069, .805, .2, transfer('gameboy', '#313490'))
+    panel(x, 1.524, front + .069, .805, .144, transfer('gameboy', '#313490'))
     counter(x, 1.011, -.972, partnerScreens[id], .829, 'gb')
     station(p, i, x)
   }
@@ -62,7 +62,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
     for (const x of [-.535, .307, 1.541]) {
       box(x, 1.521, front + .039, .036, 3.02, .079, silver)
     }
-    fascia('macross', -1.651, 3.536, 1.73, .939, '#ece4cc')
+    fascia('macross', -1.651, 3.476, 1.552, .847, '#ece4cc')
     fascia('tomy', .426, 3.466, 1.249, .441)
     fascia('makibao', 1.944, 3.558, 1.482, .59)
     // Pinpoints on the wall are physical decoration only. Both pictures
@@ -115,5 +115,52 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal) {
       station(p, i, x)
     }
   }
-  return {3: tomy, 13: bottomUp, 23: videoSystem, portable}
+  function japanSystem(p) {
+    // At 6:27 the crew looks along the yellow Game Boy wall, then up
+    // three stacked monitors. Their exact distance apart is uncertain.
+    const yellow = '#e9cd55'
+    wall(p, yellow, 'jss-front')
+    fascia('jss-front', 0, 3.467, 4.838, .781)
+    box(-2.131, 1.516, front + .053, 1.492, 2.942, .18, charcoal)
+    for (const [i, id] of twistWall.entries()) {
+      monitor(-2.131, .601 + .915 * i, 1.035, id, front + .142)
+    }
+    station(p, 0, -2.131)
+    monitor(-.617, 2.012, 1.103, publisherDisplays[p.id][1][0])
+    station(p, 1, -.617)
+    panel(-.641, 1.014, front + .046, 1.185, .472, printed('jss', 2.51, yellow))
+    panel(-.641, 2.783, front + .046, 1.07, .189, wordmark(5.66))
+    for (const [i, art] of ['cham-card','cav-card'].entries()) {
+      panel(-.976 + .652 * i, .455, front + .041, .618, .643, printed(art, .961))
+    }
+    portable(p, 2, .896, yellow)
+    portable(p, 3, 2.295, yellow)
+    box(1.615, 4.351, front - .027, 2.469, .716, .142, silver)
+    for (const x of [.584,2.643]) box(x, 3.939, front, .047, .163, .067, silver)
+    panel(1.615, 4.351, front + .051, 2.436, .685, printed('chalvo-word', 3.56))
+    // Mount the advertisement on the end panel, facing the cross aisle.
+    panel(p.w / 2 + .012, 1.983, -3.32, 2.33, 1.279, printed('chalvo-card', 1.822), Math.PI / 2)
+  }
+
+  function banpresto(p) {
+    // Famimaga 64, 13 December, p. 14. The photo shows one N64 set and
+    // two SFC sets separated by a poster. Desks are below the frame.
+    wall(p, '#e1dde6', 'banpresto', 3.749)
+    fascia('banpresto-mask', -1.263, 3.273, 1.016, .319, '#fff')
+    fascia('banpresto-jp', .63, 3.268, 2.629, .342, '#fff')
+    for (const x of [-1.228, .015, 1.165]) box(x, 1.412, front + .018, .027, 2.824, .051, silver)
+    const xs = [-1.84, -.607, 1.815]
+    panel(.594, 1.684, front + .027, .981, 1.29, printed('banpresto-ad', .76))
+    for (const [i, x] of xs.entries()) {
+      const [id, platform, name] = publisherDisplays[p.id][i]
+      monitor(x, 2.03, .931, id)
+      const heading = i ? sign('スーパーファミコン', ink, white, 5.62) : wordmark(5.62)
+      panel(x, 2.64, front + .022, .959, .171, heading)
+      panel(x, 1.499, front + .022, 1.059, .17, sign(name,white,ink,6.23))
+      if (i) local(x, 0, -2.429, 0, () => pedestal(platform, id, name, i))
+      station(p, i, x)
+    }
+  }
+
+  return {3: tomy, 6: banpresto, 13: bottomUp, 20: japanSystem, 23: videoSystem, portable}
 }

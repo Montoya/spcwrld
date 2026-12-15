@@ -54,24 +54,24 @@ test('walls and seats stop the visitor',()=>{
 })
 
 test('one index entry per title across the hall, with both print and search aliases',()=>{
- assert.equal(directory.length,64)
- assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[38,14,12])
- assert.equal(directory.filter(t=>t.video).length,18)
+ assert.equal(directory.length,68)
+ assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[39,15,14])
+ assert.equal(directory.filter(t=>t.video).length,19)
  assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['Mahjong 64','Pro Mahjong Kiwame 64'])
  assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
  assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
  for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion']]){
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
- assert.equal(screens.length,221)
- assert.equal(screens.filter(s=>s.chapter).length,183)
+ assert.equal(screens.length,238)
+ assert.equal(screens.filter(s=>s.chapter).length,191)
  assert.ok(directory.every(game=>game.pose&&game.location&&game.media))
 })
 
-test('published game list distinguishes 58 catalogue entries from six extra previews',()=>{
+test('published game list distinguishes 62 catalogue entries from six extra previews',()=>{
  const listed=directory.filter(game=>guidePages.has(game.slug))
- assert.equal(guidePages.size,58)
- assert.deepEqual(['n64','sfc','gb'].map(key=>listed.filter(g=>g.system===key).length),[32,14,12])
+ assert.equal(guidePages.size,62)
+ assert.deepEqual(['n64','sfc','gb'].map(key=>listed.filter(g=>g.system===key).length),[33,15,14])
  const extra=directory.filter(game=>!guidePages.has(game.slug))
  assert.ok(extra.every(game=>game.video))
  assert.deepEqual(extra.map(game=>game.slug),['goldeneye-007','kirbys-air-ride','mother-3','shadows-of-the-empire','yoshis-island-64','zelda-64'])
@@ -137,7 +137,12 @@ test('near and distant hardware swap together even across material batches',()=>
 
 test('the map and the scene keep hardware stops intact',()=>{
  const booths=screens.filter(s=>s.handheld)
- assert.equal(booths.length,6)
+ assert.equal(booths.length,5)
+ // Tomy has the sloping monitor pairs from the footage, rather than
+ // an extra freestanding Game Boy Pocket on a pedestal.
+ const tomy=targets.map(t=>t.info).filter(t=>t.id===3)
+ assert.equal(tomy.length,3)
+ assert.ok(tomy.every(t=>t.partner&&screens.some(s=>s.id===t.partner)))
  for(const screen of booths){
    assert.ok(screen.handheld.distanceTo(screen.p)>.5)
    assert.ok(screen.p.y>screen.handheld.y)

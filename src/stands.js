@@ -162,7 +162,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
      const edge=side*(width/2-.44)
      box(edge,1.551,-1.997,.886,3.103,1.012,green)
      panel(edge,2.552,-1.482,.771,.767,sign('16',green,white,1))
-     panel(edge,3.526,-1.527,.765,.515,sign('GB',green,white,1.49,true))
+     panel(edge,3.526,-1.527,.722,.134,transfer('gameboy'))
      panel(edge+side*.46,2.419,-3.045,1.727,.752,printed('compile',2.31),side*half)
    }
    // A low awards platform and freestanding backdrop. Its size follows
@@ -174,7 +174,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
    box(0,1.017,-1.953,6.236,1.52,.098,whiteCase)
    panel(0,2.388,-1.971,3.854,.938,sign('表 彰 式','#262b37',white,4.1))
    panel(0,1.088,-1.895,2.529,.957,printed('puyo',2.642,'#7aaf84'))
-   panel(0,3.525,-1.536,3.34,.771,printed('compile',4.33))
+   panel(0,3.525,-1.536,5.28,.678,printed('compile-word',5.28/.678))
    panel(0,2.714,-4.668,3.85,1.67,printed('compile',2.31),Math.PI)
    for(const side of [-1,1]){
      box(side*3.146,1.662,-1.965,.061,2.785,.087,metal)

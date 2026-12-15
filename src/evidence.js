@@ -7,6 +7,7 @@ import reels from './reels.json' with {type:'json'}
 const archive='https://archive.org/details/'
 const french='https://www.abandonware-magazines.org/affiche_mag.php?'
 export const magazines={
+ chalvo:['Chalvo 55 · box and manual','1997',archive+'chalvo-55'],
  cc61:['Compile Club · Japan','Dec 1996',archive+'compile-club-1996-12-vol-61-game-magazine-scan-jp'],
  cc63:['Compile Club · Japan','Feb 1997',archive+'compile-club-1997-02-vol-63-game-magazine-scan-jp'],
  next26:['Next Generation · US','Feb 1997',archive+'nextgen-issue-26'],
@@ -34,7 +35,7 @@ export function pageRef(key,leaf,caption='',id){
  const [name,date,base]=magazines[key]
  const french=key==='joy'||key==='plus'
  const printed=((key==='fam13'&&leaf>=107)||key==='fam14'||(key==='fam11'&&leaf>=86))?leaf+2:leaf-({cc61:2,cc63:2,next26:2,mex97:2,vg01:1,vg02:1,nms53:42}[key]||0)
- const ref=(key==='cc61'&&leaf===48)||(key==='fam11'&&leaf===116)?'Back cover':key==='swguide'||key==='egm'||(key.startsWith('fam')&&leaf<4)||(key==='fam11'&&leaf===82)?'scan '+leaf:key==='nms53'?'pull-out p. '+printed:'p. '+printed
+ const ref=key==='chalvo'?(leaf===2?'Back of box':'p. 5'):(key==='cc61'&&leaf===48)||(key==='fam11'&&leaf===116)?'Back cover':key==='swguide'||key==='egm'||(key.startsWith('fam')&&leaf<4)||(key==='fam11'&&leaf===82)?'scan '+leaf:key==='nms53'?'pull-out p. '+printed:'p. '+printed
  const num=String(leaf).padStart(3,'0')
  const downloads='https://download.abandonware.org/magazines/'
  const url=key==='plus'?downloads+'Consoles%20Plus/consoleplus_numero061/Consoles%20%2B%20061%20-%20Page%20'+num+'%20%28janvier%201997%29.jpg':
@@ -178,6 +179,10 @@ collections[12].push(stadium(343.6,'The Hudson name spans a truss above the row 
 collections[13].unshift(
  stadium(302.1,'The sumo preview under the BOTTOM UP sign. The camera cuts away before showing any equipment below the set.'),
  stadium(298.45,'The camera first shows the sheet headed 64 Ōzumō, then tilts up to the booth.'))
+collections[6].push(
+ pageRef('swguide',18,'Dragon Knight 4 and Dōkyūsei 2 are the two Super Famicom entries next to the Nintendo 64 placeholder.'),
+ pageRef('fam13',60,'The advertisement pairs both Super Famicom titles. Its lower edge supplies the Japanese lettering next to the mask.'),
+ pageRef('fam14',106,'The picture in the upper left supplies the single image on the Super Robot Spirits monitor.'))
 collections[20].unshift(
  stadium(385.38,'Blue Japanese lettering over the yellow Japan System Supply wall.'),
  stadium(387.7,'The sloping monitors sit below the wall displays. The panel on the far left shows the Chameleon Twist name.'))
@@ -185,6 +190,7 @@ collections[23].unshift(
  stadium(322.94,'Two monitors show the Sonic Wings Assault title under the Japanese Video System sign.'),
  nico(207.5,'A second camera captured the blue V and the Japanese lettering head on.'))
 collections[25].push(
+ pageRef('fam13',109,'The Japanese preview shows the pale blue Super Game Boy border visible on the monitors during the Kemco visit.'),
  stadium(364.2,'The blue KEMCO sign above the Game Boy section.'),
  stadium(369.6,'The two high monitors and the smaller set below are all showing Blade & Barrel.'))
 
@@ -222,10 +228,12 @@ export function posterCredit(id,title='this station'){
  if(key==='sw96')key='egm'
  let caption='This page of the show report is a source for the pictures of '+title+'.'
  if(key==='swguide')caption=leaf===13?'The two halves of the Symbolic Zone share this spread. Look for '+title+'.':'The exhibition guide includes a screen from '+title+'.'
+ if(key==='chalvo')caption=leaf===2?'Two screen images from the retail packaging. The colours and layout may differ from the Game Boy demonstration.':'The title screen as printed in the manual. The station mixes this image with the exhibition guide and box photographs.'
+ if(key==='fam14'&&leaf===106)caption='The top left image is the period still used in place of the missing Super Robot Spirits promotional reel.'
  if(key==='fam11')caption='The Japanese Space World preview for '+title+'. This November issue appeared before the event.'
  if(key==='fam11'&&leaf===82)caption='The red Space World stamp identifies Shining Scorpion. Three screenshots show the different modes on the left.'
  if(key==='fam11'&&leaf===3)caption='Five screenshots run below the Shining Scorpion title in this ASCII ad. The large date at the bottom is 20 December.'
- if(key==='fam14')caption='The January 1997 issue includes more screens from '+title+'. These were published after the show. The build may differ.'
+ if(key==='fam14'&&leaf!==106)caption='The January 1997 issue includes more screens from '+title+'. These were published after the show. The build may differ.'
  if(key==='fam13'||key==='fam12'&&![14,15,16].includes(leaf))caption='A December 1996 preview or advertisement supplies additional views of '+title+'. It was published after the show.'
  return pageRef(key,leaf,caption)
 }

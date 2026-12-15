@@ -1,0 +1,129 @@
+{
+  "victor": {
+    "caption": "Japanese Fune Tarō box back, publisher and Pack-In-Soft label",
+    "url": "https://images.launchbox-app.com/r2_a1cc8262-83a6-4fea-80ac-201d4a0950d9.jpg",
+    "file": "sw-brand-funeback.jpg",
+    "rect": [
+      70,
+      2233,
+      704,
+      132
+    ],
+    "filter": "eq=contrast=1.09:brightness=.015"
+  },
+  "human": {
+    "caption": "Human Grand Prix II box front",
+    "url": "https://www.gamingalexandria.com/highquality/sfc/Human%20Grand%20Prix%20II/Human%20Grand%20Prix%20II%20-%20Box%20Front.jpg",
+    "file": "sw-brand-human.jpg",
+    "rect": [
+      4574,
+      1954,
+      893,
+      315
+    ],
+    "filter": "eq=contrast=1.15"
+  },
+  "jaleco": {
+    "caption": "Jaleco Rally Big Run box front",
+    "url": "https://www.gamingalexandria.com/highquality/sfc/Jaleco%20Rally%20-%20Big%20Run%20-%20The%20Supreme%204WD%20Challenge/Jaleco%20Rally%20-%20Big%20Run%20-%20The%20Supreme%204WD%20Challenge%20-%20Box%20Front.jpg",
+    "file": "sw-brand-jaleco.jpg",
+    "rect": [
+      789,
+      1160,
+      790,
+      255
+    ],
+    "filter": "eq=contrast=1.24:brightness=.061"
+  },
+  "koei": {
+    "caption": "Super Mahjong Taikai box front",
+    "url": "https://archive.org/download/super-mahjong-taikai-sfc-hiresscans/Super%20Mahjong%20Taikai%20-%20Box%20Front.jpg",
+    "file": "sw-brand-koei.jpg",
+    "rect": [
+      779,
+      1214,
+      532,
+      295
+    ]
+  },
+  "gamebank": {
+    "caption": "Japanese Hexen cartridge, media.png from the media scans",
+    "url": "https://archive.org/download/hexen_202405/Hexen.zip",
+    "file": "sw-brand-gamebank.png",
+    "rect": [
+      2236,
+      3121,
+      892,
+      204
+    ],
+    "filter": "eq=contrast=1.19"
+  },
+  "sammy": {
+    "caption": "Jissen! Pachi-Slot Hisshouhou! Classic box front",
+    "url": "https://archive.org/download/jissen-pachi-slot-hisshouhou-classic-box-sfc-hiresscans/Jissen!%20Pachi-Slot%20Hisshouhou!%20Classic%20-%20Box%20Front.jpg",
+    "file": "sw-brand-sammy.jpg",
+    "rect": [
+      711,
+      1199,
+      432,
+      400
+    ]
+  },
+  "epoch": {
+    "caption": "Doraemon 2 Game Boy manual, front cover, long side rendered at 1900 px",
+    "url": "https://archive.org/download/doraemon-2-animal-planet-densetsu-dmg-dmj-gb-jp-manual-600-dpi/Doraemon%202%20-%20Animal%20Planet%20Densetsu%20%5BDMG-DMJ%5D(GB)(JP)%20-Manual(600DPI).pdf",
+    "file": "sw-brand-epoch.jpg",
+    "rect": [
+      504,
+      1660,
+      405,
+      101
+    ]
+  },
+  "coconuts": {
+    "caption": "Coconuts Japan Entertainment, 1 May 1995 press kit, letterhead",
+    "url": "https://files.virtual-boy.com/coconuts-japan-press-kit-2-scaled.jpg",
+    "file": "sw-brand-press2.jpg",
+    "rect": [
+      116,
+      119,
+      636,
+      330
+    ],
+    "filter": "eq=contrast=1.29"
+  },
+  "enix": {
+    "caption": "Dragon Quest III, 1996 Super Famicom box back",
+    "url": "https://archive.org/download/dragonquestiiisfchiresscans/Dragon%20Quest%20III%20-%20Box%20Back.jpg",
+    "file": "sw-brand-enix0.jpg",
+    "rect": [
+      2032,
+      4987,
+      1110,
+      201
+    ],
+    "filter": "eq=contrast=1.11:brightness=.016"
+  },
+  "athena": {
+    "caption": "Pro Mahjong Kiwame 3 box front",
+    "url": "https://archive.org/download/pro-mahjong-kiwame-3-sfc-hiresscans/Pro%20Mahjong%20Kiwame%203%20-%20Box%20Front.jpg",
+    "file": "sw-brand-athena.jpg",
+    "rect": [
+      1386,
+      5180,
+      1086,
+      303
+    ]
+  },
+  "culture": {
+    "caption": "Nintama Rantarou 2 box front",
+    "url": "https://archive.org/download/nintamarantarou2sfchiresscans/Nintama%20Rantarou%202%20-%20Box%20Front.jpg",
+    "file": "sw-brand-culture.jpg",
+    "rect": [
+      146,
+      5128,
+      918,
+      277
+    ]
+  }
+}

@@ -3,7 +3,7 @@ import {paint,white,ink,sign} from './art.js'
 // Scans of PRINTED signs and catalogue listings. See scripts/graphics.json
 // for page, rotation and crop. Never used to generate gameplay imagery.
 const sheets=new Map()
-const vectorSigns=new Set(['imagineer','capcom','banpresto'])
+const vectorSigns=new Set(['imagineer','capcom','banpresto','n64-word'])
 function sheet(name){
  if(!sheets.has(name)){
    const photo=new Image()
@@ -16,7 +16,7 @@ function sheet(name){
 }
 // Fractional insets on the extracted page detail.
 const parts={
- 'n64-word':['n64',.033,0,.945,.211],
+ 'compile-word':['compile',.009,.749,.982,.248],
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
  'imagineer-word':['imagineer',0,.738,1,.262],
@@ -69,6 +69,12 @@ export function printed(key,aspect,paper=white){
    ctx.save()
    ctx.translate((width-factor*w)/2,(height-factor*h)/2)
    ctx.imageSmoothingQuality='high'
+   if(key==='compile-word')ctx.filter='contrast(155%) saturate(180%)'
+   if(key==='culture'){
+     ctx.beginPath()
+     ctx.ellipse(factor*w/2,factor*h/2,factor*w*.491,factor*h*.487,0,0,Math.PI*2)
+     ctx.clip()
+   }
    if(key==='turok')mountTurok(ctx,photo,factor*w,factor*h)
    else ctx.drawImage(photo,x*photo.width,y*photo.height,w,h,0,0,factor*w,factor*h)
    ctx.restore()
@@ -114,10 +120,16 @@ export function transfer(name,inkColor='',crop=[0,0,1,1]){
 export const wordmark=(ratio=5.6)=>printed('n64-word',ratio)
 // Extracts of period advertising. Print dimensions and sign positions
 // remain estimates unless the stand itself appears in a photograph.
-const headers={4:'imagineer-word',11:'capcom',12:'hudson',19:'bandai',20:'jss',24:'ascii',25:'kemco',26:'jwing'}
-export function header(id,name,color,ratio,reverse=false){
- if(headers[id])return printed(headers[id],ratio)
- return reverse?sign(name.toUpperCase(),color,white,ratio,true):sign(name.toUpperCase(),white,color,ratio,true)
+// Stands with their own architecture use the same sources directly.
+export const publisherMarks={
+ 1:'seta',2:'konami-word',3:'tomy',4:'imagineer-word',5:'victor',6:'banpresto-jp',
+ 7:'human',8:'jaleco',9:'acclaim',10:'koei',11:'capcom',12:'hudson',13:'bottom-up',
+ 14:'gamebank',15:'sammy',16:'compile-word',17:'epoch',18:'coconuts',19:'bandai',
+ 20:'jss-front',21:'enix',22:'athena',23:'video-system',24:'ascii',25:'kemco',
+ 26:'jwing',27:'culture'
+}
+export function header(id,ratio){
+ return printed(publisherMarks[id],ratio)
 }
 const titles={kart:'kart',baseball:'baseball',soccer:'perfect'}
 export function railCard(key,title){

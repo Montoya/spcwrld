@@ -1,12 +1,12 @@
 # Games in the Space World ’96 walkthrough
 
-**64 distinct titles** across three systems. Repeated stations count once. The [game index](http://127.0.0.1:5173/#games) and title links open the local walkthrough. Page links open the official publisher catalogue. A dash marks a preview absent from pages 28–34. The last column links to the picture or recording used at that stop.
+**68 distinct titles** across three systems. Repeated stations count once. The [game index](http://127.0.0.1:5173/#games) and title links open the local walkthrough. Page links open the official publisher catalogue. A dash marks a preview absent from pages 28–34. The last column links to the picture or recording used at that stop.
 
 “Demo station” means a controller is on the reconstructed stand. “Video preview” means the selected screen is for viewing. No game software runs in this museum. A title may have appeared in several formats during the three days. The surviving records establish some placements more confidently than others.
 
-The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 20 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.
+The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 16 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.
 
-## Nintendo 64 · 38
+## Nintendo 64 · 39
 
 | Title | Guide | Locations in the hall | Selected display | Screen source |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lis
 | [Ikazuchi no Gotoku](http://127.0.0.1:5173/#game/ikazuchi-no-gotoku) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 01 · SETA | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
 | [J.League Dynamite Soccer 64](http://127.0.0.1:5173/#game/j-league-dynamite-soccer-64) | [p. 28](https://archive.org/details/nintendo-64-96-images/page/n15/mode/1up) | Booth 04 · Imagineer | Demo station | [Later gameplay](https://archive.org/details/Nintendo64VideoSnaps/J-League%20Dynamite%20Soccer%2064%20%28Japan%29.mp4?start=2) |
 | [Kirby’s Air Ride](http://127.0.0.1:5173/#game/kirbys-air-ride) | — | Nintendo previews | Video preview | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=509) |
-| [Macross](http://127.0.0.1:5173/#game/macross) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 03 · Tomy | Video preview | [November 1996 broadcast](https://archive.org/details/64-19961128?start=286) |
+| [Macross](http://127.0.0.1:5173/#game/macross) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 03 · Tomy | Video preview | [November 1996 broadcast](https://archive.org/details/64-19961128?start=287) |
 | [Mahjong 64](http://127.0.0.1:5173/#game/mahjong-64) † | [p. 30](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 10 · Koei | Video preview | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
 | [Mahjong Master](http://127.0.0.1:5173/#game/mahjong-master) | [p. 30](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 02 · Konami | Demo station | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=446) |
 | [Mario Kart 64](http://127.0.0.1:5173/#game/mario-kart-64) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Nintendo 64 Zone | Demo station | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=53) |
@@ -42,6 +42,7 @@ The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lis
 | [Soccer 64](http://127.0.0.1:5173/#game/soccer-64) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 12 · Hudson | Video preview | [Single still](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) |
 | [St Andrews](http://127.0.0.1:5173/#game/st-andrews) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Nintendo 64 Zone<br>Booth 01 · SETA | Demo station | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=398) |
 | [Star Fox 64](http://127.0.0.1:5173/#game/star-fox-64) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Nintendo 64 Zone | Demo station | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=158) |
+| [Super Robot Spirits](http://127.0.0.1:5173/#game/super-robot-spirits) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 06 · Banpresto | Video preview | [Single still](https://archive.org/details/famimaga-64-issue-14-january-10th-24th-1997/page/n105/mode/1up) |
 | [Trouble Makers](http://127.0.0.1:5173/#game/trouble-makers) | [p. 29](https://archive.org/details/nintendo-64-96-images/page/n15/mode/1up) | Nintendo previews | Video preview | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=519) |
 | [Turok](http://127.0.0.1:5173/#game/turok) | [p. 28](https://archive.org/details/nintendo-64-96-images/page/n15/mode/1up) | Booth 09 · Acclaim Japan<br>Nintendo previews | Demo station | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=538) |
 | [Wild Choppers](http://127.0.0.1:5173/#game/wild-choppers) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 01 · SETA | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
@@ -49,12 +50,13 @@ The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lis
 | [Yoshi’s Island 64](http://127.0.0.1:5173/#game/yoshis-island-64) | — | Nintendo previews | Video preview | [Period footage](https://archive.org/details/nintendo-64-96-97-shinsaku-software-intro-video-vhs-1996?start=498) |
 | [Zelda 64 / Ocarina of Time](http://127.0.0.1:5173/#game/zelda-64) | — | Nintendo previews | Video preview | [Period footage](https://archive.org/details/1996-11-zelda-64-shoshinkai-1996-build?start=0) |
 
-## Super Famicom · 14
+## Super Famicom · 15
 
 | Title | Guide | Locations in the hall | Selected display | Screen source |
 | --- | --- | --- | --- | --- |
 | [Bass Fishing No. 1](http://127.0.0.1:5173/#game/bass-fishing-no-1) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n12/mode/1up) |
 | [Bomberman B-Daman](http://127.0.0.1:5173/#game/bomberman-b-daman) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone | Demo station | [Promo footage and stills](https://archive.org/details/twitter-1519437853125578755?start=8) |
+| [Dōkyūsei 2](http://127.0.0.1:5173/#game/dokyusei-2) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 06 · Banpresto | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) |
 | [Donald Duck in Maui Mallard](http://127.0.0.1:5173/#game/donald-duck-in-maui-mallard) | [p. 29](https://archive.org/details/nintendo-64-96-images/page/n15/mode/1up) | Booth 11 · Capcom | Demo station | [Super NES · US release](https://archive.org/details/SNES_Longplay_Maui_Mallard_in_Cold_Shadow?start=150) |
 | [Dragon Knight 4](http://127.0.0.1:5173/#game/dragon-knight-4) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 06 · Banpresto | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) |
 | [Dragon Quest III](http://127.0.0.1:5173/#game/dragon-quest-iii) | [p. 29](https://archive.org/details/nintendo-64-96-images/page/n15/mode/1up) | Symbolic Zone | Demo station | [Later gameplay](https://archive.org/details/DragonQuest3_SuperFamicom-SoloHero-Red_Scarlet?start=230) |
@@ -68,11 +70,12 @@ The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lis
 | [Super Bomberman 5](http://127.0.0.1:5173/#game/super-bomberman-5) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone<br>Booth 12 · Hudson | Demo station | [Television footage](https://archive.org/details/game-catalogue-2-1996-12-11?start=719) |
 | [Super Donkey Kong 3](http://127.0.0.1:5173/#game/super-donkey-kong-3) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone | Demo station | [Later gameplay](https://archive.org/details/SNES_Longplay_-_Super_Donkey_Kong_3_Nazo_No_Kremis_Tou_-_JP?start=158) |
 
-## Game Boy · 12
+## Game Boy · 14
 
 | Title | Guide | Locations in the hall | Selected display | Screen source |
 | --- | --- | --- | --- | --- |
 | [Bomberman GB 3](http://127.0.0.1:5173/#game/bomberman-gb-3) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone | Demo station | [Later gameplay](https://archive.org/details/bombermangb3_J?start=130) |
+| [Chalvo 55](http://127.0.0.1:5173/#game/chalvo-55) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 20 · Japan System Supply | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) |
 | [Crayon Shin-chan](http://127.0.0.1:5173/#game/crayon-shin-chan) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 19 · Bandai | Demo station | [Later gameplay](https://archive.org/details/nintendo-game-boy-video-snaps/Crayon%20Shin-chan%20-%20Ora%20no%20Gokigen%20Collection%20%28Japan%29.mp4?start=2) |
 | [Detective Conan](http://127.0.0.1:5173/#game/detective-conan) | [p. 33](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Booth 19 · Bandai | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) |
 | [Donkey Kong Land](http://127.0.0.1:5173/#game/donkey-kong-land) | [p. 32](https://archive.org/details/nintendo-64-96-images/page/n17/mode/1up) | Symbolic Zone | Demo station | [Game Boy · overseas release](https://archive.org/details/SGBDonkeyKongLand2102In5709.82ByLegoking831?start=100) |
@@ -83,4 +86,5 @@ The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lis
 | [Mini 4 Boy](http://127.0.0.1:5173/#game/mini-4-boy) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 26 · J-Wing | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
 | [Pachio-kun Game Gallery](http://127.0.0.1:5173/#game/pachio-kun-game-gallery) | [p. 30](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 18 · Coconuts Japan | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
 | [Pocket Puyo Puyo Tsū](http://127.0.0.1:5173/#game/pocket-puyo-puyo-tsu) | [p. 30](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 16 · Compile | Demo station | [Later gameplay and 1996 stills](https://archive.org/details/nintendo-game-boy-video-snaps/Pocket%20Puyo%20Puyo%20Tsuu%20%28Japan%29.mp4?start=3) |
+| [Snoopy no Hajimete no Otsukai](http://127.0.0.1:5173/#game/snoopy-no-hajimete-no-otsukai) | [p. 30](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 25 · Kemco | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |
 | [Tetris Plus](http://127.0.0.1:5173/#game/tetris-plus) | [p. 31](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) | Booth 08 · Jaleco | Demo station | [Period stills](https://archive.org/details/nintendo-64-96-images/page/n16/mode/1up) |

@@ -13,11 +13,12 @@ for(const [key,[source,page,scale,rect,rotation]] of Object.entries(sources)){
   if(selection.length&&!selection.includes(key))continue
   const [u,v,r,s]=rect
   const [x,y,w,h]=rotation===90?[v,Math.ceil(scale*842.16/1224)-u-r,s,r]:rect
-  const factor=4
+  // Full-page advertisements only appear on the narrow booth panels.
+  const factor=key==='banpresto-ad'?1:key.endsWith('-card')?2:4
   const output='public/signs/'+key
   execFileSync('pdftoppm',['-singlefile','-f',String(page),'-l',String(page),
     '-scale-to',String(scale*factor),'-x',String(x*factor),'-y',String(y*factor),
-    '-W',String(w*factor),'-H',String(h*factor),'-jpeg','-jpegopt','quality=96',join(dir,source+'.pdf'),output])
+    '-W',String(w*factor),'-H',String(h*factor),'-jpeg','-jpegopt',factor===4?'quality=96':'quality=87',join(dir,source+'.pdf'),output])
   if(rotation)execFileSync('sips',['-r',String(rotation),output+'.jpg'])
   console.log(key,source,page)
 }
