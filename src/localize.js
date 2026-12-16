@@ -1,4 +1,4 @@
-import {languages, chooseLanguage, translator} from './language.js'
+import {languages, chooseLanguage, direction, translator} from './language.js'
 
 const bundles = import.meta.glob('./locales/*.json', {import:'default'})
 const storageKey = 'spaceworld.language'
@@ -45,6 +45,7 @@ async function apply() {
   if (request !== revision) return
   translate = translator(locale,messages)
   document.documentElement.lang = locale
+  document.documentElement.dir = direction(locale)
   localize(document.body)
 }
 
@@ -70,6 +71,7 @@ export function languagePicker(container) {
   for (const [code,name] of Object.entries(languages)) {
     const option = new Option(name,code)
     option.lang = code
+    option.dir = direction(code)
     option.translate = false
     select.add(option)
   }

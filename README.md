@@ -18,7 +18,9 @@ Walk between **27 publisher booths** and look at **79 games** across Nintendo 64
 
 The welcome screen and the visitor guide (H) have a language menu. Automatic follows the browser’s language preferences in order, falling back to English. A manual selection stays in this browser. Switch back to Automatic to follow browser settings again. The original signs, scans and recordings remain in their source languages.
 
-Translations in [src/locales](src/locales) include machine-translated exhibit text. Historical names and technical terms may need editorial review. Each file maps English text to plain text in one language. Keep the keys in sync when changing visitor-facing copy. Use a single space between words in a key and omit the external-link arrow. [language.js](src/language.js) handles variable counts, dates and recording offsets. Game identifiers and URLs stay in English.
+The 17 translation catalogs in [src/locales](src/locales) ship with the site. The browser loads the selected language without a translation service or model. Codex translated the exhibit text from English. Native-speaker review is welcome, especially for historical names and technical terms.
+
+Each file maps English text to plain text in one language. Keep the keys in sync when changing visitor-facing copy. Use a single space between words in a key and omit the external-link arrow. [language.js](src/language.js) handles variable counts, dates and recording offsets. Game identifiers and URLs stay in English.
 
 Run `npm test` to check language selection, matching keys and coverage of the welcome and exhibit data. With the development server running, `npm run smoke -- --languages` checks switching, persistence and a visit to the Macross booth in Chrome.
 
