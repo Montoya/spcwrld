@@ -1,3 +1,4 @@
+import { t } from './localize.js'
 import { pathFor } from './displays.js'
 import { matches, systems } from './lineup.js'
 import { formatGroups } from './showings.js'
@@ -57,7 +58,7 @@ export function gameIndex(container, games, visit) {
     const counts = {all: 0, n64: 0, sfc: 0, gb: 0}
     games.forEach((game, i) => {
       const match = (format.value === 'all' || format.value === game.showing.group) &&
-        matches(game, search.value)
+        matches(game, search.value, [t(game.name), t(game.location), t(game.showing.label)])
       if (match) {
         counts[game.system]++
         counts.all++

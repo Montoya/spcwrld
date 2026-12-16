@@ -1,4 +1,5 @@
 import './style.css'
+import {initLanguage,languagePicker} from './localize.js'
 import * as T from 'three'
 import {createIcons,Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight} from 'lucide'
 import {youtubePlayer,retailFor,watchURL} from './recordings.js'
@@ -26,6 +27,7 @@ const $=sel=>document.querySelector(sel)
 const canvas=$('#world'),dialog=$('dialog'),main=$('main'),hud=$('#hud'),stick=$('#stick')
 const icons=()=>createIcons({icons:{Map,Mouse,EyeOff,VolumeX,Volume2,Maximize,CircleQuestionMark,X,MapPin,Move,ChevronRight}})
 icons()
+await initLanguage()
 const budget=frameBudget(device)
 const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0||innerWidth<=650
 // A direct screening link should land in the same row as a mobile program tap.
@@ -207,6 +209,7 @@ function help(){
  <p>${link(import.meta.env.BASE_URL+'NOTICE.txt','License scope and third-party notices')}</p>
  ${comparison('hall')}${refs(Object.keys(sources))}
  <div class="references">${films.filter(f=>f.type!=='Reading').map(f=>link(f.url||'https://www.youtube.com/watch?v='+f.id,f.name)).join('')}</div>`)
+ languagePicker($('main h2'))
  $('#narration').onchange=e=>{narration=e.target.checked}
  $('#tour').onclick=openMap;$('#visitStage').onclick=()=>go(2);$('#visitPress').onclick=()=>go(40)
 }
@@ -471,6 +474,7 @@ function welcome(){
  <div class="eyebrow">Makuhari Messe · Nov 22–24, 1996</div>
  <p>This is a virtual re-creation of the Space World '96 expo. It was built from videos, magazine clippings, and eyewitness accounts of the show. You can walk around and experience it like you were there! You can also interact with each game to learn more information about it and see the source material.</p>
  <div class="welcome-actions"><strong>Let's-a go!</strong><button class="btn primary" id="start" autofocus>Start <span aria-hidden="true">▶</span></button></div>`,'welcome')
+ languagePicker($('.welcome .eyebrow'))
  $('#start').onclick=e=>{
    close()
    if(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(pointer:fine)').matches))captureMouse()

@@ -40,12 +40,13 @@ const slug = (s) =>
   fold(s)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/-$/, '')
-export function matches(game, search) {
+export function matches(game, search, localized = []) {
   const query = fold(search).trim()
   if (!query) return true
   const terms = fold(
     [
       game.name,
+      ...localized,
       aliases[game.name],
       releases[game.name]?.aliases,
       game.system,

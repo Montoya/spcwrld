@@ -14,6 +14,14 @@ Walk between **27 publisher booths** and look at **79 games** across Nintendo 64
 - Look up at the [Mario Kart tournament](https://spaceworld.homerow.club/#tournament) and compare the overhead signs with the opening of [64 Mario Stadium](https://archive.org/details/64-19961128?start=76).
 - At [SETA’s golf station](https://spaceworld.homerow.club/#seta-golf), compare the abbreviated name with the catalogue and the final Japanese release. At [Kirby’s Air Ride](https://spaceworld.homerow.club/#game/kirbys-air-ride), follow the story of a project that never shipped on the N64.
 
+## Languages
+
+The welcome screen and the visitor guide (H) have a language menu. Automatic follows the browser’s language preferences in order, falling back to English. A manual selection stays in this browser. Switch back to Automatic to follow browser settings again. The original signs, scans and recordings remain in their source languages.
+
+Translations in [src/locales](src/locales) include machine-translated exhibit text. Historical names and technical terms may need editorial review. Each file maps English text to plain text in one language. Keep the keys in sync when changing visitor-facing copy. Use a single space between words in a key and omit the external-link arrow. [language.js](src/language.js) handles variable counts, dates and recording offsets. Game identifiers and URLs stay in English.
+
+Run `npm test` to check language selection, matching keys and coverage of the welcome and exhibit data. With the development server running, `npm run smoke -- --languages` checks switching, persistence and a visit to the Macross booth in Chrome.
+
 ## How it was made
 
 The project grew out of a question about what visitors could actually see and try in November 1996. The reconstruction was built with OpenAI Codex, Three.js and Vite. Each pass compared a walk through the model against contemporary sources, then used those differences to revise the layout, objects and stories.

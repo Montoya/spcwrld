@@ -416,9 +416,7 @@ figure+.row, figure+.note{margin-top:0}
 #viewer [data-dismiss]{margin-left:2px}
 #viewer [data-zoom]:disabled{opacity:.4}
 @media(max-width:396px){
- #viewer .archive-label{font-size:0}
- #viewer .archive-label::after{content:"Archive";font-size:11px}
- #viewer .archive-label.redrawn::after{content:"AI redraw"}
+ #viewer .archive-label{font-size:10px;overflow-wrap:anywhere}
  #viewer .archive-buttons{gap:3px}
 }
 @media(max-height:500px) and (min-aspect-ratio:1.35){
@@ -438,3 +436,28 @@ figure+.row, figure+.note{margin-top:0}
 @keyframes lock-note{0%,78%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion: reduce){#lockTip{animation:none}}
 #hud.captured #hints{display:none}
+
+.language-picker{display:flex;align-items:center;gap:7px;width:fit-content;margin:12px 0 16px}
+.welcome .language-picker{margin-inline:auto}
+.welcome .eyebrow:has(+.language-picker){margin-bottom:10px}
+.language-picker select{font:inherit;font-size:15px;color:#f1f5ff;color-scheme:dark;background:#1a2942;border:var(--border);padding:6px 10px;border-radius:8px;cursor:pointer}
+.language-picker select:focus-visible{outline:3px solid #43c2ff;outline-offset:3px}
+html:not(:lang(en)) :is(dialog,#bar,#action){overflow-wrap:anywhere}
+html:not(:lang(en)) :is(.welcome-actions,#bar div,.archive-strip){flex-wrap:wrap}
+html:not(:lang(en)) :is(.eyebrow,.archive-label,small){letter-spacing:normal;text-transform:none}
+html:not(:lang(en)) .catalogue-search select{flex-basis:42%}
+html:not(:lang(en)) #hints{max-width:calc(100vw - 440px);white-space:normal}
+html:not(:lang(en)) #hints span{height:auto;padding-inline:10px}
+html:not(:lang(en)) #bar div{justify-content:center}
+html:not(:lang(en)) #bar :is(a,button){white-space:normal;height:auto;min-height:40px}
+@media(max-width:1000px){
+ html:not(:lang(en)) #hints{max-width:calc(100vw - 215px);left:auto;right:var(--pad);transform:none;font-size:13px}
+ html:not(:lang(en)) #map span{display:none}
+}
+@media(max-width:520px){
+ .welcome main{padding:18px}
+ .welcome p{font-size:16px;line-height:1.4}
+ .welcome-actions{margin-top:16px}
+ .welcome-actions #start{font-size:17px;padding:11px}
+ html:not(:lang(en)) .filters button{white-space:normal;padding-inline:5px}
+}
