@@ -79,9 +79,15 @@ export const releases = {
   'Kirby’s Air Ride': cancelled(
     'This N64 project was shelved. Masahiro Sakurai later explained that Kirby Air Ride for GameCube was a separate production. It reached Japan and North America in 2003 and Europe in 2004.',
     'https://nintendoeverything.com/masahiro-sakurai-on-the-making-of-kirby-air-ride-why-kirby-was-turned-into-a-racer/', 'Kirby Air Ride · Kirby Bowl 64 · カービィのエアライド', 'https://gamefaqs.gamespot.com/gamecube/589687-kirby-air-ride/data'),
-  'Macross': cancelled(
-    'Macross: Another Dimension was TOMY’s planned Japanese version of Robotech: Crystal Dreams. Neither N64 project reached stores.',
-    'https://www.opusgames.com/games/rcd/rcdFAQ.html', 'Macross Another Dimension · Robotech Crystal Dreams', 'https://en.wikipedia.org/wiki/Robotech:_Crystal_Dreams'),
+  'Macross': {
+    ...cancelled(
+      'Macross: Another Dimension was TOMY’s planned Japanese version of Robotech: Crystal Dreams. Neither N64 project reached stores.',
+      'https://www.opusgames.com/games/rcd/rcdFAQ.html', 'Macross Another Dimension · Robotech Crystal Dreams', 'https://en.wikipedia.org/wiki/Robotech:_Crystal_Dreams'),
+    retrospective: {
+      title: 'Robotech: Crystal Dreams retrospective · Handheld Hideout',
+      url: 'https://handheldhideout.neocities.org/articles/robotech-crystal-dreams-the-ambitious-n64-game-that-never-arrived',
+    },
+  },
   'Mahjong 64': jp('4 Apr 1997',
     'Koei kept the provisional name Mahjong 64 for its cartridge. Its retail release is documented even though the display at this show remains uncertain.',
     data('n64/574519-mahjong-64'), '麻雀64'),

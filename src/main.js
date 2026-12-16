@@ -275,7 +275,8 @@ function inspect(){
  const context=release&&t.key!=='corner'?'<p class="station-note">'+stationNote(t)+'</p>':''
  const extra=(actions?'<div class="row">'+actions+'</div>':'')+context+detail
  const releaseLinks=release?'<div class="references">'+link(release.source,'Release history')+
-   (release.extraSource?link(release.extraSource,'Additional release record'):'')+'</div>':''
+   (release.extraSource?link(release.extraSource,'Additional release record'):'')+
+   (release.retrospective?link(release.retrospective.url,release.retrospective.title):'')+'</div>':''
  const playRetail=retail?'<button type="button" class="btn primary" id="retail-tape">Watch retail footage on this CRT · YouTube</button>':''
  show(title(label,headline)+gameHistory(t,chip,release)+playRetail+'<div class="evidence"></div>'+extra+
    '<details class="reading"><summary>Sources and further reading</summary>'+releaseLinks+refs(readingFor(t))+'</details>','exhibit')
