@@ -133,6 +133,12 @@ export function exhibitionStands(b,kit,surface,stream,halo){
   counter(a,1.11,-1.294,id,.822,platform)
   exhibit(p,i,a,-.44)
  }
+ // The guide lists a second shogi title. Put its catalogue card over the
+ // strategy pair without replacing the filmed modem demo or time trial.
+ box(-3.71,2.945,-2.002,1.419,.649,.084,silver)
+ panel(-4.118,2.945,-1.951,.566,.55,printed('habu-listing',1.029))
+ panel(-3.41,3.023,-1.951,.762,.147,sign('最強羽生将棋',purple,white,5.18))
+ panel(-3.41,2.862,-1.951,.762,.128,sign('カタログ掲載',white,ink,5.95))
  box(0,1.723,-2.225,3.948,3.279,1.644,silver)
  panel(0,1.711,-1.391,3.911,3.277,timeTrial())
  box(0,1.981,-1.372,2.012,1.606,.082,'#222333')

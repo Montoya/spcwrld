@@ -216,7 +216,7 @@ export function createWorld(){
  })
  }
  const stands=exhibitionStands(b,kit,surface,stream,halo)
- const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,riggingKit)
+ const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,riggingKit,hanger)
  function publisher(p){
  const {id,w,x,z,dir}=p
  local(x,0,z,dir<0?pi:0,()=>{
@@ -225,9 +225,10 @@ export function createWorld(){
  if(id===2)return stands.konami(p)
  if(id===9)return stands.acclaim(p)
  if(id===16)return stands.compile(p)
- const col=id===4?'#24285b':id===25?'#6c6153':['#12479b','#e22839','#117e80','#4a469b','#da5021','#216dba'][id%6]
- const big=id===4||id===25
- const h=id===4?6.47:id===25?5.01:3.74
+ // Only the large Imagineer and Kemco installations use this deep shell.
+ if(id!==4&&id!==25)throw Error('Missing booth design for '+p.name)
+ const col=id===4?'#24285b':'#6c6153'
+ const h=id===4?6.47:5.01
  // Butt the rear wall, fascia and top trim together. Their outer side
  // faces used to share the same plane over part of their area.
  const seam=-2.78,back=-4.66,frontFace=-1.65,roof=h+.05
@@ -247,9 +248,9 @@ export function createWorld(){
  box(0,h-1.088,-2.18,w-.4,.04,.18,'!#fff7d2')
  shadow(0,-1,w*1.48,5)
  box(0,roof-.56,(seam+frontFace)/2,w,1.12,frontFace-seam,white)
- const headerH=id===4?.72:id===25?.81:.92
+ const headerH=id===4?.72:.81
  const logo=id===25?printed('kemco-front',3.69,'#ffffff'):header(id,(w-1.26)/headerH)
- panel(.55,h-(id===4?.43:id===25?.424:.49),-1.63,id===25?2.99:w-1.26,headerH,logo)
+ panel(.55,h-(id===4?.43:.424),-1.63,id===25?2.99:w-1.26,headerH,logo)
  panel(-w/2+.57,h-.49,frontFace+.024,1,1,sign(String(id).padStart(2,'0'),col,white,1))
  const lineup=publisherDisplays[id]
  for(let i=0;i<lineup.length;i++){
@@ -258,7 +259,8 @@ export function createWorld(){
     continue
  }
  const [idImage,platform,title]=lineup[i]
- const a=id===4?(i-1)*5.59:id===25?(i-.5)*2.6:(i-(lineup.length-1)/2)*Math.min(w/lineup.length,4.1)
+ // The new RPG display sits outside the reconstructed left wing.
+ const a=id===4?[-5.59,0,5.59,-8.265][i]:(i-.5)*2.6
  const info={...p,still:idImage,platform,displayTitle:title,...stream(idImage)}
  if(id===4&&i===1){
  // Four displays formed one picture. Keep their dividers in front of the film.
@@ -279,7 +281,7 @@ export function createWorld(){
  }else if(id===25){
  crt(a,2.016,-1.081,1.56,idImage)
  }else{
- if(id===4){
+ if(i!==3){
    // The right wing in the NOA photograph has the stacked, red 1992
    // Imagineer emblem on a square white lightbox over the small CRT.
    box(a,3.273,-2.566,3.31,4.244,.401,'#a33c19')
@@ -288,14 +290,11 @@ export function createWorld(){
  }
  crt(a,1.86,-2.037,1.26,idImage)
  panel(a,1.025,-1.691,1.59,.143,sign(title,white,ink,8,true))
- if(platform==='video'&&idImage!=='16-mrc'){
-    box(a,.821,-1.704,1.134,.182,.088,white)
-    panel(a,.821,-1.653,1.11,.16,sign('ビデオ放映中',white,ink,6.94))
- }
+ if(i===3)panel(a,2.81,-2.63,1.698,.21,sign('魔法聖紀エルテイル',white,ink,8.09))
  }
  // Club Nintendo México, pp. 21–22, identifies a film at Imagineer.
  // Retain the covered console as at Goemon, without play controls.
- if(platform!=='video'||idImage==='16-mrc')local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,id+i))
+ if(id===4&&i!==3)local(a,0,-2.43,0,()=>pedestal(platform,idImage,title,id+i))
  stop(a,-.38,info,id<=4?4.86:3.94)
  }
  for(const a of [-1,1]){
@@ -313,12 +312,10 @@ export function createWorld(){
  panel(0,3.363,-1.391,4.427,1.356,printed('blade',3.265,charcoal))
  local(-2.95,0,-.63,0,()=>plant(0,0),.675)
  }
- if(big){
  truss(0,h+.4,-2,w)
  for(let i=-1;i<=1;i++){
  pole(w*.34*i,h+.08,-1.8,.25,.18,'!#ffffed')
  halo(w*.34*i,h,-1.68,1.8)
- }
  }
  block(0,-2.61,w,4.38)
  })

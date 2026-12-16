@@ -96,17 +96,17 @@ test('walls and seats stop the visitor',()=>{
 })
 
 test('one index entry per title across the hall, with both print and search aliases',()=>{
- assert.equal(directory.length,68)
- assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[39,15,14])
- assert.equal(directory.filter(t=>t.video).length,20)
+ assert.equal(directory.length,79)
+ assert.deepEqual(['n64','sfc','gb'].map(system=>directory.filter(t=>t.system===system).length),[41,22,16])
+ assert.equal(directory.filter(t=>t.video).length,21)
  assert.deepEqual(directory.filter(t=>t.uncertain).map(t=>t.name),['Mahjong 64','Pro Mahjong Kiwame 64'])
  assert.equal(new Set(directory.map(game=>game.slug)).size,directory.length)
  assert.equal(readFileSync('GAMES.md','utf8'),gameList(directory),'Run node scripts/catalogue.mjs to refresh the directory')
  for(const [query,expected] of [['earthbound 64','Mother 3'],['ocarina','Zelda 64'],['seTa rev','Rev Limit'],['ozumo','64 Ōzumō'],['shining','Shining Scorpion'],['Mischief Makers','Trouble Makers'],['Enix Yuke','Trouble Makers'],['トラブルメーカーズ','Trouble Makers']]){
    assert.deepEqual(directory.filter(t=>matches(t,query)).map(t=>t.name),[expected])
  }
- assert.equal(screens.length,250)
- assert.equal(screens.filter(s=>s.chapter).length,218)
+ assert.equal(screens.length,265)
+ assert.equal(screens.filter(s=>s.chapter).length,224)
  for(const [key,count] of [['scorpion',5],['snoopy',4],['tetris',1],['nintama',1]]){
    assert.equal(screens.filter(s=>s.chapter===key).length,count,key)
  }
@@ -139,13 +139,59 @@ test('real station overlays connect their release notes and 1996 evidence to the
  assert.equal(stamp(337),'5:37')
 })
 
-test('published game list distinguishes 62 catalogue entries from six extra previews',()=>{
+test('published game list distinguishes 72 catalogue entries from seven additional displays',()=>{
  const listed=directory.filter(game=>guidePages.has(game.slug))
- assert.equal(guidePages.size,62)
- assert.deepEqual(['n64','sfc','gb'].map(key=>listed.filter(g=>g.system===key).length),[33,15,14])
+ assert.equal(guidePages.size,72)
+ assert.deepEqual(['n64','sfc','gb'].map(key=>listed.filter(g=>g.system===key).length),[34,22,16])
  const extra=directory.filter(game=>!guidePages.has(game.slug))
  assert.ok(extra.every(game=>game.video))
- assert.deepEqual(extra.map(game=>game.slug),['goldeneye-007','kirbys-air-ride','mother-3','shadows-of-the-empire','yoshis-island-64','zelda-64'])
+ assert.deepEqual(extra.map(game=>game.slug),['goldeneye-007','kirbys-air-ride','mother-3','pro-wrestling-game','shadows-of-the-empire','yoshis-island-64','zelda-64'])
+})
+
+test('publisher revisions preserve duplicate placements, monitor order and uncertain formats',()=>{
+ const row=id=>targets.filter(t=>t.info.id===id).sort((a,b)=>a.x-b.x).map(t=>t.info.displayTitle)
+ assert.deepEqual(row(11),['Street Fighter Zero 2','Donald Duck in Maui Mallard','Pinocchio'])
+ assert.deepEqual(row(12),['Dual Heroes','Super Bomberman 5','Soccer 64','Pro Wrestling Game'])
+ assert.deepEqual(row(13),['Sugoroku Ginga Senki','64 Ōzumō','VS Collection'])
+ assert.deepEqual(row(24),['Gunple','Dark Law','Shining Scorpion','Milandra','Pikiinya','Mini 4WD GB Let’s & Go!!'])
+ assert.deepEqual(row(27),['Nintama Rantarō 3','Super Chinese Fighter GB'])
+ assert.ok(directory.find(t=>t.name==='Pinocchio').locations.includes('Symbolic Zone'))
+ assert.equal(directory.find(t=>t.name==='Pro Wrestling Game').showing.group,'unknown')
+ for(const [index,name] of [[25,'Chameleon Twist'],[29,'Shining Scorpion']]){
+   const [x,z,yaw]=places[index][1]
+   assert.equal(nearest(targets,{x,z},yaw).displayTitle,name)
+ }
+})
+
+test('the additional publisher screens preserve the original locations and the two listing-only titles',()=>{
+ const booth=id=>targets.filter(t=>t.info.id===id).map(t=>t.info.displayTitle)
+ assert.deepEqual(booth(23),['3D Shooting','3D Shooting'])
+ assert.equal(booth(1).length,5)
+ for(const [title,id,other] of [
+  ['Mahō Seiki Eltale',4],['Pro Yakyū Nettō Puzzle Stadium',18],
+  ['GeGeGe no Kitarō',19,'Symbolic Zone'],['Dragon Quest III',21,'Symbolic Zone'],
+  ['Trouble Makers',21,'Nintendo previews']
+ ]){
+   assert.ok(booth(id).includes(title))
+   const game=directory.find(g=>g.name===title)
+   if(other)assert.ok(game.locations.includes(other))
+   else assert.equal(game.showing.group,'unknown')
+ }
+ assert.ok(matches(directory.find(g=>g.name==='Mahō Seiki Eltale'),'Quest 64'))
+ for(const [id,source] of [[1,'swguide-17'],[23,'swguide-19']]){
+   const station=targets.find(t=>t.info.id===id)
+   assert.ok(evidenceFor(station.info).some(e=>e.id===source))
+ }
+})
+
+test('Athena separates the mapped booth and planned screening from a confirmed showing',()=>{
+ const athena=targets.filter(t=>t.info.id===22)
+ assert.equal(athena.length,1)
+ const info=athena[0].info
+ assert.equal(info.displayTitle,'Pro Mahjong Kiwame 64')
+ assert.equal(showingFor(info).label,'Display unconfirmed')
+ const ids=evidenceFor(info).map(e=>e.id)
+ for(const id of ['swguide-8','swguide-16','fam11-49','mex97-30'])assert.ok(ids.includes(id))
 })
 
 test('each game link faces a visible, reachable screen on desktop and portrait phones',()=>{

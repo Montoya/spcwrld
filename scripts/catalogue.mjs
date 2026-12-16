@@ -14,11 +14,11 @@ import reels from '../src/reels.json' with { type: 'json' }
 // Printed page numbers, in reading order within the publisher catalogue.
 // A recording is evidence of an image. It cannot substitute for a listing.
 const printed = {
-  28: ['turok', 'shining-scorpion', 'pro-mahjong-kiwame-64', 'j-league-dynamite-soccer-64',
+  28: ['turok', 'maho-seiki-eltale', 'gunple', 'dark-law', 'pikiinya', 'milandra', 'mini-4wd-gb-lets-go', 'shining-scorpion', 'pro-mahjong-kiwame-64', 'j-league-dynamite-soccer-64',
        'pro-yakyuu-king', 'multi-racing-championship'],
   29: ['trouble-makers', 'wonder-project-j2', 'dragon-quest-iii', 'doraemon', 'street-fighter-zero-2',
-       'donald-duck-in-maui-mallard', 'pinocchio', 'nintama-rantaro-3'],
-  30: ['hexen', 'blade-barrel', 'pachio-kun-game-gallery', 'mahjong-64', 'snoopy-no-hajimete-no-otsukai', 'goemon-5', 'perfect-striker',
+       'donald-duck-in-maui-mallard', 'pinocchio', 'nintama-rantaro-3', 'super-chinese-fighter-gb'],
+  30: ['hexen', 'pro-yakyu-netto-puzzle-stadium', 'blade-barrel', 'pachio-kun-game-gallery', 'mahjong-64', 'snoopy-no-hajimete-no-otsukai', 'goemon-5', 'perfect-striker',
        'powerful-pro-yakyuu-4', 'mahjong-master', 'pocket-puyo-puyo-tsu', 'jissen-pachi-slot-twin'],
   31: ['mini-4-boy', 'tetris-plus', 'ikazuchi-no-gotoku', 'st-andrews', 'morita-shogi-64', 'rev-limit',
        'wild-choppers', 'macross', 'midori-no-makibao', 'chameleon-twist', 'cavalry-battle-3000'],
@@ -26,7 +26,7 @@ const printed = {
        'kirby-no-kirakira-kids', 'game-boy-gallery', 'donkey-kong-land', 'soccer-64', 'dual-heroes'],
   33: ['super-bomberman-5', 'bomberman-b-daman', 'momotaro-dentetsu-happy', 'bomberman-gb-3',
        'crayon-shin-chan', 'gegege-no-kitaro', 'detective-conan', 'super-robot-spirits', 'dokyusei-2', 'dragon-knight-4', 'mission-impossible', 'fune-taro'],
-  34: ['3d-shooting', 'human-grand-prix', '64-ozumo'],
+  34: ['3d-shooting', 'human-grand-prix', '64-ozumo', 'sugoroku-ginga-senki', 'vs-collection'],
 }
 export const guidePages = new Map(
   Object.entries(printed).flatMap(([page, slugs]) => slugs.map((slug) => [slug, Number(page)]))
@@ -52,11 +52,11 @@ export function gameList(games) {
     '',
     '**' +
       games.length +
-      ' distinct titles** across three systems. Repeated stations count once. The [game index](https://spaceworld.homerow.club/#games) and titles open the walkthrough. A dash marks a preview absent from pages 28–34 of the official catalogue. Each screen links to its visual source. The release column covers the original platform, with Japanese dates where applicable. Open a title and press E for later names, translations and canceled projects.',
+      ' distinct titles** across three systems. Repeated stations count once. The [game index](https://spaceworld.homerow.club/#games) and titles open the walkthrough. A dash marks a title absent from pages 28–34 of the official catalogue. Each screen links to its visual source. The release column covers the original platform, with Japanese dates where applicable. Open a title and press E for later names, translations and canceled projects.',
     '',
     'The 1996 column links to evidence about the original exhibit. “Playable demo” means someone reported or filmed hands-on play. “Listed as playable” comes from [Famimaga 64’s advance catalogue](https://archive.org/details/famimaga-64-issue-11-november-29th-1996/page/n6/mode/1up). A video preview could run elsewhere in the hall at the same time. “Play unconfirmed” means that the record does not establish whether visitors held a controller. No game software runs in the walkthrough.',
     '',
-    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the 16 printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
+    'The [original catalogue cross-check](RESEARCH.md#catalogue-cross-check) also lists the six printed entries without a dedicated screen here. A † marks a listing that the reporters from [Club Nintendo México](https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n29/mode/1up) had trouble locating and that we could not confirm on the floor. [64 Mario Stadium](https://archive.org/details/64-19961128?start=298) confirms the 64 Ōzumō display at Bottom Up. See the [research notes](RESEARCH.md) for editorial choices and titles discussed separately, including Super Mario 64 on disk.',
     '',
   ]
   for (const [system, label] of Object.entries(systems)) {

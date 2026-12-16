@@ -40,13 +40,39 @@ const parts={
  'acclaim-word':['acclaim',0,0,1,.689],
  'turok-word':['turok',0,.086,1,.902],
  'imagineer-word':['imagineer',0,.738,1,.262],
+ // Two poster layouts assembled from the December Banpresto print ad.
+ 'knight-art':['banpresto-ad',.168,.113,.618,.446],
+ 'knight-logo':['banpresto-ad',.51,.563,.49,.151],
+ 'dokyu-art':['banpresto-ad',.418,.745,.185,.245],
+ 'dokyu-logo':['banpresto-ad',.011,.798,.389,.168],
  'banpresto-mask':['banpresto',.086,.421,.83,.571]
+}
+
+// Original pages already available in the source viewer. Rectangles use
+// fractional coordinates so a higher-resolution scan keeps the same crop.
+const pagePrints={
+ 'habu-listing':['swguide-17',.664,.266,.144,.201],
+ 'mahjong-listing':['swguide-19',.202,.078,.141,.191],
+ 'victor-fishing':['swguide-8',.011,.303,.217,.596],
+ 'victor-film':['swguide-18',.666,.67,.141,.2],
+ 'mini4-ad':['swguide-14',.505,.016,.48,.87],
+ 'bandai-ad':['fam10-2',0,0,1,1],
+ 'pachio-head':['fam11-94',0,0,1,.231],
+ 'twin-head':['fam12-97',0,0,1,.231],
+ 'slot-pad':['swguide-19',.284,.54,.204,.186],
+ 'wonder-ad':['fam11-108',0,0,1,1],
+ 'epoch-title':['fam11-46',.051,.055,.456,.168],
+ 'hexen-listing':['swguide-17',.05,.067,.144,.2],
+ 'koei-listing':['swguide-17',.34,.267,.143,.2],
+ 'athena-listing':['swguide-16',.203,.466,.143,.199],
+ 'puzzle-listing':['swguide-17',.05,.267,.144,.2],
+ 'dragon-quest-card':['swguide-16',.816,.064,.142,.199]
 }
 
 // Retain the proportions of the printed piece even on a long fascia.
 export function printed(key,aspect,paper=white){
  const redraw=redrawFor(key)
- const [source,x,y,sw,sh]=crops[key]||(!redraw&&parts[key])||[key,0,0,1,1]
+ const [source,x,y,sw,sh] = pagePrints[key]||crops[key]||(!redraw&&parts[key])||[key,0,0,1,1]
  const width=key==='tomy-header'?2000:key==='race-medallion'?1024:
    Math.round(Math.min(1344,Math.max(redraw?640:384,aspect*320)))
  const height=Math.round(width/aspect)
@@ -60,7 +86,7 @@ export function printed(key,aspect,paper=white){
  const prepare=mat.onBeforeRender
  mat.onBeforeRender=()=>{
  prepare()
- const photo=sheet(redraw?redrawFile(redraw):signFile(source))
+ const photo=sheet(pagePrints[key]?'references/'+source+'.jpg':redraw?redrawFile(redraw):signFile(source))
  const draw=()=>{
    const ctx=mat.map.image.getContext('2d')
    const w=sw*photo.width,h=sh*photo.height

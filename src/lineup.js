@@ -85,7 +85,9 @@ export function lineup({ targets, screens, obstacles }) {
   for (const [, pose] of places) {
     const [x, z, yaw] = pose
     const info = nearest(targets, { x, z }, yaw)
-    if (info?.still) views.set(info, pose)
+    // The wide Victor and Coconuts stands open between two displays.
+    // Use a centered close-up for direct title links on narrow phones.
+    if (info?.still && ![5,18].includes(info.id)) views.set(info, pose)
   }
   for (const { info: t } of targets) {
     // The corner repeats four tape chapters for context. Keep game links at the original row.

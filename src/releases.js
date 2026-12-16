@@ -15,7 +15,24 @@ const overseas = (...info) => release('North America and Europe only', '1998', .
 const uncertain = (...info) => release('Release unconfirmed', null, ...info)
 const data = game => 'https://gamefaqs.gamespot.com/' + game + '/data'
 
+const asciiSfc = 'https://i-njoy.net/sfc_db.php?m=2'
 export const releases = {
+  'Mahō Seiki Eltale': world('9 Jul 1999',
+    'Imagineer’s RPG appeared in North America as Quest 64 and in Europe as Holy Magic Century in 1998. Japan received Eltale Monsters the following year.',
+    data('n64/198386-quest-64'), 'Quest 64 Holy Magic Century Eltale Monsters Mahou Seiki Eruteiru 魔法聖紀エルテイル'),
+  'Pro Yakyū Nettō Puzzle Stadium': jp('25 Apr 1997',
+    'The Super Famicom game pairs baseball mascots with a falling-piece puzzle. The show report calls it Puzzle de Pro-Baseball.',
+    'https://superfamicom.org/info/pro-yakyuu-nettou-puzzle-stadium', 'Pro Yakyuu Nettou Puzzle de Pro-Baseball プロ野球 熱闘ぱずるスタジアム'),
+  Gunple: jp('31 Jan 1997', 'ASCII’s Western adventure also appears under the English title Gunman’s Proof.', asciiSfc, 'Gunman’s Proof ガンプル'),
+  'Dark Law': jp('28 Mar 1997', 'The Japanese release carries the subtitle Meaning of Death.', asciiSfc, 'Meaning of Death ダークロウ'),
+  Milandra: jp('31 Jan 1997', 'ASCII released this dungeon RPG on the same day as Gunple and Pikiinya.', asciiSfc, 'ミランドラ'),
+  Pikiinya: jp('31 Jan 1997', 'The Japanese puzzle game features penguins among the falling pieces.', asciiSfc, 'ピキーニャ'),
+  'Mini 4WD GB Let’s & Go!!': jp('23 May 1997', 'ASCII published this Game Boy racer separately from Shining Scorpion.', data('gameboy/569990-mini-yonku-gb-lets-and-go'), 'Mini Yonku GB ミニ四駆GB'),
+  'Super Chinese Fighter GB': jp('28 Dec 1996', 'Culture Brain published this fighting game for the original Game Boy.', 'https://www.mobygames.com/game/265239/super-chinese-fighter-gb/', 'スーパーチャイニーズファイターGB'),
+  'VS Collection': jp('29 Nov 1996', 'Bottom Up released this multiplayer collection five days after the show closed.', 'https://superfamicom.org/info/vs-collection', 'VSコレクション'),
+  'Sugoroku Ginga Senki': jp('19 Dec 1996', 'The Japanese release kept the title printed in the show guide.', 'https://i-njoy.net/sfc_db.php?g=10', 'Sugoroku Wars すごろく銀河戦記'),
+  'Pro Wrestling Game': uncertain('The magazine describes an early project. Its connection to a specific retail game remains unverified.', 'https://archive.org/details/club-nintendo-ano-06-no-02-mexico/page/n25/mode/1up'),
+
   // Nintendo 64
   '3D Shooting': world('19 Mar 1998',
     'Video System’s working title gave way to Sonic Wings Assault in Japan. North America and Europe knew this flight game as Aero Fighters Assault.',

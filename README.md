@@ -6,7 +6,7 @@ Space World ’96 is a first-person, browser-based reconstruction of Nintendo’
 
 [![Opening view down the Nintendo 64 aisle, with rows of CRTs facing a giant suspended controller and the 64DD display](public/space-world-96.jpg)](https://spaceworld.homerow.club/)
 
-Walk between **27 publisher booths** and look at **68 games** across Nintendo 64, Super Famicom and Game Boy. Move close to a CRT to hear it, open the exhibit notes to see the evidence, or take a seat in the theater to watch contemporary reports. The hall is deliberately free of simulated visitors. All game screens show recordings or still images. No game software runs here.
+Walk between **27 publisher booths** and look at **79 games** across Nintendo 64, Super Famicom and Game Boy. Move close to a CRT to hear it, open the exhibit notes to see the evidence, or take a seat in the theater to watch contemporary reports. The hall is deliberately free of simulated visitors. All game screens show recordings or still images. No game software runs here.
 
 ## Where to start
 

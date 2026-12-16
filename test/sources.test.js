@@ -236,3 +236,18 @@ test('the guidebook banks retain their cabinet counts and transverse banner supp
  assert.ok(sailProfile(0)[0]<.05&&sailProfile(1)[0]>1)
  assert.ok(sailProfile(.5)[0]<.5)
 })
+test('ASCII identifies the January retail clips and preserves the November guide',()=>{
+ for(const [id,key] of [['gunple','gunple'],['miland','milandra'],['piki','pikiinya']]){
+   const still='swguide-16-'+id+'1'
+   assert.equal(reelFor(still),key)
+   const gallery=evidenceFor({id:24,still})
+   assert.equal(gallery[0].video,key+'.mp4')
+   assert.match(gallery[0].caption,/retail game released on 31 January 1997/)
+   assert.ok(gallery.some(item=>item.id==='swguide-16'))
+ }
+ for(const id of ['darklaw','minigb'])assert.ok(!reelFor('swguide-16-'+id+'1'))
+})
+test('Hudson pairs the two views across SETA',()=>{
+ const gallery=evidenceFor({id:12,still:'18-bomb2'})
+ for(const id of ['image1','plus37'])assert.match(gallery.find(item=>item.id===id).caption,/Bomberman/)
+})

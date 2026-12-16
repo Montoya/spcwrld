@@ -122,11 +122,11 @@ export const showings = {
     'Both Japanese listings specify a video presentation at Hudson. The game’s position on the reconstructed stand is an estimate.',
     guide(18), fam(47)),
   'Mahjong 64': missing(
-    'The guide lists a video at Koei. Club Nintendo México could not locate the display, and we have no independent confirmation.',
+    'The guide lists a video at Koei. Club Nintendo México reported difficulty finding it. The screening remains unconfirmed.',
     club(30), guide(17)),
   'Pro Mahjong Kiwame 64': missing(
-    'Athena’s listing specifies video. Club Nintendo México could not locate it on the floor. This display follows the advance listing.',
-    club(30), fam(49), guide(16)),
+    'Famimaga 64 marks booth 22 with ビデオ上映 (video screening). Club Nintendo México reported difficulty finding this game. The planned screening remains unconfirmed.',
+    fam(49), guide(16), guide(8), club(30)),
   'Zelda 64': film(
     'Nintendo’s Dan Owsen explicitly says Zelda was shown only on video. The Japanese TV report shows the preview running on a monitor in the hall.',
     'report', tv(636), ['nms53',51]),
@@ -163,8 +163,38 @@ export const showings = {
 function group(titles, note, ...sources) {
   for (const name of titles) showings[name] = unknown(note, ...sources)
 }
-group(['Dragon Quest III','Pinocchio','Shining Scorpion','Bomberman B-Daman','Momotaro Dentetsu HAPPY',
-       'Super Donkey Kong 3','Bomberman GB 3','Donkey Kong Land','GeGeGe no Kitarō'],
+group(['Gunple','Dark Law','Milandra','Pikiinya','Shining Scorpion'],
+  'Club Nintendo México describes five Super Famicom games at ASCII. The report does not establish which visitors could play. The display order is estimated.',
+  club(32), club(33), guide(16))
+group(['Mini 4WD GB Let’s & Go!!'],
+  'The Game Boy racer appears in the guide and the Mexican report. Its position beside the Super Famicom games is an estimate.',
+  club(36), guide(16))
+group(['Sugoroku Ginga Senki','VS Collection'],
+  'The guide lists both Super Famicom games. Club Nintendo México describes VS Collection and a board game it calls Sugoroku Wars, likely the guide’s Sugoroku Ginga Senki. The side displays are inferred.',
+  club(34), guide(19))
+group(['Super Chinese Fighter GB'],
+  'The Game Boy roundup names this game and Scheherazade Densetsu. The guide supplies a picture only for the fighting game. The stand layout is estimated.',
+  club(37), guide(16))
+group(['Pro Wrestling Game'],
+  'Club Nintendo México describes a preliminary Hudson wrestling project. This display uses its two printed pictures. The title is descriptive and the original presentation format is unknown.',
+  club(26), club(28))
+group(['Pinocchio'],
+  'Club Nintendo México names Pinocchio among three games at Capcom. The guide also places it in the Symbolic Zone. Hands-on access remains uncertain.',
+  club(32), symbol, guide(16))
+group(['Mahō Seiki Eltale'],
+  'The guide lists Imagineer’s RPG. Club Nintendo México covers it alongside the baseball game, but does not describe a playable build. The side monitor is an estimate.',
+  guide(16), club(23))
+group(['Pro Yakyū Nettō Puzzle Stadium'],
+  'Club Nintendo México reports that Coconuts Japan presented this baseball puzzle game. Its screen image fills a gap in the guide, which printed a placeholder. Hands-on access is unknown.',
+  club(34), guide(17))
+group(['GeGeGe no Kitarō'],
+  'The guide places this handheld game in the Symbolic Zone and lists it under Bandai. The handheld roundup names all three titles. A second display at Bandai is inferred.',
+  symbol, guide(18), club(37))
+group(['Dragon Quest III'],
+  'The guide places the game in the Symbolic Zone and lists it under Enix. The report covers the game but does not establish a second cabinet at the publisher stand.',
+  symbol, guide(16), club(31))
+group(['Bomberman B-Daman','Momotaro Dentetsu HAPPY',
+       'Super Donkey Kong 3','Bomberman GB 3','Donkey Kong Land'],
   'The guide lists this title in the Symbolic Zone. The photographs show play stations in the row, but do not settle whether visitors could play this particular game.',
   symbol)
 group(['Super Bomberman 5'],
@@ -174,8 +204,8 @@ group(['Street Fighter Zero 2','Donald Duck in Maui Mallard'],
   'Club Nintendo México identifies the three Super Famicom games at Capcom. The report does not specify which had hands-on demos.',
   club(32), guide(16))
 group(['Dōkyūsei 2','Dragon Knight 4'],
-  'The guide names two Super Famicom games. The Banpresto photo shows the monitors, but does not settle which games visitors could control.',
-  ['fam12',14], guide(18))
+  'Club Nintendo México reports that Banpresto presented both Elf games. The photograph leaves the screen order and hands-on access uncertain.',
+  club(33), club(34), ['fam12',14], guide(18))
 group(['Fune Tarō','Detective Conan','Crayon Shin-chan'],
   'The game appears in the official catalogue without a video mark. The listing alone cannot confirm that visitors could play it.',
   guide(18))
@@ -189,7 +219,7 @@ group(['Midori no Makibaō'],
   'The TV crew caught two handheld desks at TOMY. The guide identifies the horse racing game, but this shot does not show a visitor playing it.',
   stadium(276), guide(17))
 group(['Chalvo 55'],
-  'The broadcast shows the title above two angled Game Boy desks. The view is too brief to verify hands-on play.',
+  'The broadcast shows the title between two angled Game Boy desks. The view is too brief to verify hands-on play.',
   stadium(385), guide(18))
 group(['Snoopy no Hajimete no Otsukai'],
   'The broadcast shows Kemco’s Game Boy screens. The guide gives just one handheld title, but the footage does not clearly show a visitor playing it.',

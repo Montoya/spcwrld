@@ -1,10 +1,11 @@
+import { hudsonBalloons } from './hudson.js'
 import { paint, sign, white, ink } from './art.js'
-import { printed, wordmark, transfer } from './graphics.js'
+import { printed, wordmark, transfer, header } from './graphics.js'
 import { partnerScreens, publisherDisplays, twistWall, hudsonUpper, humanStill } from './displays.js'
 
 // Wall-mounted sets and lower raked monitors in the two Japanese floor
 // reports. These dimensions interpolate between the photos and the plan.
-export function publisherWalls(b, kit, surface, stream, counter, pedestal, { truss, tower }) {
+export function publisherWalls(b, kit, surface, stream, counter, pedestal, { truss, tower }, hanger) {
   const { box, round, panel, pole, stop, block, shadow, local } = b
   const silver = '#c8cbd1', charcoal = '#171927', glass = '!#fffdf2'
   const front = -1.94
@@ -33,10 +34,20 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
   }
 
   function monitor(x, y, width, id, z = front) {
-    round(x, y, z + .042, width + .155, width * .75 + .14, .155, charcoal)
-    box(x, y, z + .121, width + .062, width * .75 + .053, .027, '#070911')
-    surface(x, y, z + .145, width, id)
-    box(x + width * .422, y - width * .375 - .048, z + .121, .034, .008, .007, '!#9aea72')
+    const caseWidth = width + .155, caseHeight = width * .75 + .14
+    round(x, y, z + .042, caseWidth, caseHeight, .155, charcoal)
+    // The moulded corners scale with the casing. Leave space for the rim
+    // on larger tubes without enlarging the picture on small sets.
+    const glassWidth = Math.min(width, caseWidth * .83)
+    const glassHeight = glassWidth * .75
+    const rim = caseWidth * .018, trim = '#070911'
+    box(x, y, z + .121, glassWidth + 2 * rim, glassHeight + 2 * rim, .012, trim)
+    surface(x, y, z + .13, glassWidth, id)
+    for (const side of [-1, 1]) {
+      box(x + side * (glassWidth + rim) / 2, y, z + .136, rim, glassHeight, .018, trim)
+      box(x, y + side * (glassHeight + rim) / 2, z + .136, glassWidth + 2 * rim, rim, .018, trim)
+    }
+    box(x + glassWidth * .44, y - caseHeight * .469, z + .121, .034, .008, .007, '!#9aea72')
   }
 
   function station(p, i, x, z = -.28) {
@@ -186,6 +197,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     block(0, -2.52, p.w, 4.39)
     truss(0, 3.175, front, p.w, 0, .034)
     truss(0, 5.116, front, p.w, 0, .04)
+    hudsonBalloons(b, front, hanger)
     for (const s of [-1, 1]) {
       tower(s * 3.312, 3.435, 4.856, front, .115, 5, .044)
       panel(s * (p.w / 2 + .012), 2.5, -2.657, .784, .784, sign('12', ink, white, 1), s * Math.PI / 2)
@@ -198,13 +210,16 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     panel(.013, 5.055, front + .211, 5.704, 1.031, raised)
     panel(0, 5.089, front + .226, 5.704, 1.031, transfer('hudson-sign', '', bounds))
     box(0, 3.455, front - .145, p.w - .197, .05, .719, frame)
+    // Club Nintendo México, p. 26, describes clips but supplies no frame.
+    box(0, 3.167, front + .179, 2.13, .32, .056, frame)
+    panel(0, 3.167, front + .214, 2.08, .276, sign('ボンバーマン64  映像紹介', ink, white, 7.54))
     // The broadcast shows the upper tier obliquely. Count and feeds inferred.
     hudsonUpper.forEach((id, i) => {
       const x = (i - 2) * 1.266
       box(x, 3.829, front - .217, 1.003, .702, .495, charcoal)
       monitor(x, 3.824, .761, id, front + .018)
     })
-    for (const x of [-3.568, -1.194, 1.194, 3.568]) {
+    for (const x of [-3.56, -1.78, 0, 1.78, 3.56]) {
       box(x, 1.615, front + .137, .278, 2.712, .338, '#242326')
       for (let j = 0; j < 7; j++) {
         const y = .989 + j * .29
@@ -212,22 +227,25 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
         pole(x, y, front + .373, .156, .036, glass, Math.PI / 2)
       }
     }
-    for (const [i, card] of ['bomb', 'dual', 'soccer'].entries()) {
-      const x = (i - 1) * 2.384
+    for (const [i, card] of ['dual', 'bomb', 'soccer', 'wrestling'].entries()) {
+      const x = (i - 1.5) * 1.78
       const [id, platform] = publisherDisplays[12][i]
       monitor(x, 1.96, 1.192, id, depth - .115)
       // The information on the original circular light boxes is illegible.
       pole(x, 2.763, front + .068, .569, .106, frame, Math.PI / 2)
       pole(x, 2.763, front + .134, .521, .04, glass, Math.PI / 2)
       panel(x, 2.758, front + .167, .449, .096, printed('hudson', 4.68))
-      box(x, .418, -1.44, 1.777, .828, .99, stone)
+      box(x, .418, -1.44, 1.49, .828, .99, stone)
       local(x, 1.083, -1.454, 0, () => {
-        box(0, 0, -.068, 1.736, .809, .141, stone)
-        panel(0, 0, .007, 1.721, .803, marbling)
-        panel(0, 0, .018, .814, .771, printed('hudson-' + card + '-card', 1.055))
+        box(0, 0, -.068, 1.48, .809, .141, stone)
+        panel(0, 0, .007, 1.46, .803, marbling)
+        if (card === 'wrestling') {
+          panel(0, .14, .018, 1.17, .211, sign('プロレス', ink, white, 5.55))
+          panel(0, -.122, .018, 1.17, .152, sign('Pro Wrestling Game', white, ink, 7.7))
+        } else panel(0, 0, .018, .814, .771, printed('hudson-' + card + '-card', 1.055))
       }, 1, -.764)
       if (platform !== 'video') {
-        round(x, .789, -.922, 1.744, .114, .587, frame)
+        round(x, .789, -.922, 1.48, .114, .587, frame)
         const cable = [[.27, .843, -1.136], [.232, .867, -.986], [.413, .86, -.89],
           [.205, .862, -.78], [.158, .869, -.949], [.064, .889, -.992], [.002, .882, -.924]]
         for (let j = 1; j < cable.length; j++) {
@@ -258,11 +276,17 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     panel(0, .801, -.518, .779, .158, sign('ビデオ放映中', white, ink, 4.93))
     shadow(0, -.843, 1.928, 1.716)
     station(p, 0, 0)
+    // Leave the photographed sumo bay intact. The SFC positions are inferred.
+    displayBay(p, 1, -2.05, 'すごろく銀河戦記')
+    displayBay(p, 2, 2.05, 'VSコレクション')
   }
 
   function videoSystem(p) {
     wall(p, '#173359', 'video-system')
     fascia('video-system', 0, 3.468, 3.298, .79)
+    // Preserve the filmed pair. The guide identifies the mahjong video listing.
+    printPanel(0, 1.91, 1.023, 1.041, 'mahjong-listing')
+    panel(0, 1.237, front + .024, 1.26, .134, sign('本格4人打ち麻雀', white, ink, 9.4))
     for (const i of [0,1]) {
       const side = i * 2 - 1, x = side * 1.65
       box(side * (p.w / 2 - .212), 1.513, front + .172, .421, 3.026, .41, '#e9b541')
@@ -281,40 +305,235 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
       monitor(-2.131, .601 + .915 * i, 1.035, id, front + .142)
     }
     station(p, 0, -2.131)
-    monitor(-.617, 2.012, 1.103, publisherDisplays[p.id][1][0])
-    station(p, 1, -.617)
-    panel(-.641, 1.014, front + .016, 1.185, .472, printed('jss', 2.51, yellow))
-    panel(-.641, 2.783, front + .016, 1.07, .189, wordmark(5.66))
+    monitor(-.924, 2.012, .864, publisherDisplays[p.id][1][0])
+    station(p, 1, -.924)
+    panel(-.924, 1.014, front + .016, .99, .472, printed('jss', 2.51, yellow))
+    panel(-.924, 2.783, front + .016, .986, .189, wordmark(5.66))
     for (const [i, art] of ['cham-card','cav-card'].entries()) {
-      panel(-.976 + .652 * i, .455, front + .016, .618, .643, printed(art, .961))
+      panel(-1.179 + .51 * i, .455, front + .016, .486, .506, printed(art, .961))
     }
-    portable(p, 2, .896, yellow)
-    portable(p, 3, 2.295, yellow)
-    box(1.615, 4.351, front - .027, 2.469, .716, .142, silver)
-    for (const x of [.584,2.643]) box(x, 3.939, front, .047, .163, .067, silver)
-    panel(1.615, 4.351, front + .051, 2.436, .685, printed('chalvo-word', 3.56))
+    // At 6:27 the large title separates the two Game Boy monitors.
+    portable(p, 2, .228, yellow)
+    portable(p, 3, 2.333, yellow)
+    box(1.28, 2.16, front + .055, .938, .554, .058, silver)
+    panel(1.28, 2.16, front + .092, .915, .531, printed('chalvo-word', 1.723, '#ffeb87'))
     // Mount the advertisement on the end panel, facing the cross aisle.
     panel(p.w / 2 + .012, 1.983, -3.32, 2.33, 1.279, printed('chalvo-card', 1.822), Math.PI / 2)
   }
 
+  // Printed lineups and reports establish the titles but leave the furniture
+  // unknown. Use shallow display panels and omit unverified controls.
+  function displayBay(p, i, x, label) {
+    const [id, platform, title] = publisherDisplays[p.id][i]
+    const gb = platform === 'gb'
+    panel(x, 2.664, front + .026, .956, .155,
+      sign(gb ? 'ゲームボーイ' : 'スーパーファミコン', ink, white, 6.17))
+    monitor(x, 2.065, gb ? .828 : .983, id)
+    panel(x, 1.451, front + .026, 1.134, .19, sign(label, white, ink, 5.97))
+    panel(x, 1.251, front + .026, 1.134, .137, sign(title, white, ink, 8.28))
+    station(p, i, x)
+  }
+
+  function catalogueStand(p) {
+    const labels = {
+      11: ['ストリートファイターZERO2', 'ドナルドダックのマウイマラード', 'ピノキオ'],
+      24: ['ガンプル', 'ダークロウ', 'シャイニングスコーピオン', 'ミランドラ', 'ピキーニャ', 'ミニ四駆GB'],
+      27: ['忍たま乱太郎3', 'スーパーチャイニーズファイターGB']
+    }[p.id]
+    const count = p.id === 27 ? 3 : labels.length
+    const step = p.w / count
+    const brand = {11:'#184798',24:'#20222d',27:'#ac3034'}[p.id]
+    const mid = front - .07
+    box(0, 1.46, mid, p.w, 2.92, .14, '#faf9f6')
+    b.wall(mid, p.w, 2.92)
+    block(0, mid, p.w, .19)
+    shadow(0, mid, p.w * 1.1, 1.24)
+    box(0, .116, mid, p.w, .232, .19, brand)
+    box(0, 2.903, mid, p.w, .044, .176, brand)
+    for (let i = 0; i <= count; i++)
+      box((i - count / 2) * step, 1.55, mid, .035, 2.65, .173, silver)
+    const w = Math.min(3.6, p.w * .68)
+    box(0, 3.302, mid, w, .784, .158, glass)
+    for (const side of [-1, 1])
+      panel(0, 3.302, mid + side * .088, w - .16, .63,
+        header(p.id, (w - .16) / .63), side < 0 ? Math.PI : 0)
+    labels.forEach((label, i) => {
+      const x = p.id === 27 ? (i ? step : -step) : (i - (count - 1) / 2) * step
+      displayBay(p, i, x, label)
+    })
+    if (p.id === 27) {
+      // Three catalogue cells have no game picture. Keep them in print.
+      panel(0, 2.66, front + .025, 1.987, .216, sign('出展ソフト一覧', brand, white, 9.2))
+      const notices = [
+        ['ウルトラ指南麻雀「兵」', 'SF   Ultra Shinan Mahjong'],
+        ['プロ野球スター', 'SF   Pro Yakyū Star'],
+        ['シェラザード伝説', 'GB   Scheherazade Densetsu']
+      ]
+      notices.forEach(([jp, en], i) => {
+        const y = 2.328 - i * .477
+        panel(0, y, front + .021, 1.987, .215, sign(jp, white, ink, 9.24))
+        panel(0, y - .174, front + .021, 1.987, .132, sign(en, white, brand, 15.05))
+      })
+    }
+  }
+
+  // For stands without a clear elevation, use the modular panels visible
+  // at Banpresto and Bottom Up. Only the printed matter is attributable.
+  function partitions(p, height, trim, cuts, signWidth, signHeight, signX = 0) {
+    const z = front - .065
+    const edges = [-p.w / 2, ...cuts, p.w / 2]
+    for (let i = 1; i < edges.length; i++) {
+      const x = (edges[i - 1] + edges[i]) / 2
+      box(x, height / 2, z, edges[i] - edges[i - 1] - .033, height, .13, '!#eff0f2')
+    }
+    for (const x of edges) box(x, height / 2, z, .035, height, .154, silver)
+    box(0, .095, z, p.w, .19, .169, trim)
+    box(0, height, z, p.w, .047, .176, trim)
+    const y = height + signHeight / 2 + .106
+    for (const side of [-1,1]) box(signX + side * signWidth * .345, height + .057, z, .042, .109, .045, charcoal)
+    box(signX, y, z, signWidth, signHeight, .134, silver)
+    for (const side of [-1,1]) {
+      panel(signX, y, z + side * .074, signWidth - .042, signHeight - .042,
+        header(p.id, (signWidth - .042) / (signHeight - .042)), side < 0 ? Math.PI : 0)
+    }
+    b.wall(z, p.w, height)
+    block(0, z, p.w, .173)
+    shadow(0, z, p.w * 1.1, 1.16)
+  }
+
+  function printPanel(x, y, w, h, art) {
+    box(x, y, front + .021, w + .04, h + .04, .041, silver)
+    panel(x, y, front + .049, w, h, printed(art, w / h))
+  }
+
+  function set(p, i, x, w, y = 1.94, controls = false) {
+    const [id, platform, title] = publisherDisplays[p.id][i]
+    const badge = platform === 'gb' ? 'ゲームボーイ' : platform === 'sfc' ? 'スーパーファミコン' : null
+    const labelY = y + w * .375 + .235
+    panel(x, labelY, front + .024, .938, .166, badge ? sign(badge, ink, white, 5.65) : wordmark(5.65))
+    monitor(x, y, w, id)
+    const labelW = Math.max(1.42, w + .28)
+    panel(x, y - w * .375 - .219, front + .024, labelW, .174, sign(title, white, ink, labelW / .174))
+    if (controls) local(x, 0, -2.429, 0, () => pedestal(platform, id, title, i))
+    station(p, i, x)
+  }
+
+  function victor(p) {
+    partitions(p, 2.99, '#254787', [-3.26, -.38, 1.65, 3.69], 4.09, .69)
+    set(p, 0, -1.82, 1.76, 1.89)
+    panel(-1.82, .714, front + .025, 1.36, .18, sign('ビデオ放映中', ink, white, 7.56))
+    printPanel(-4.342, 1.848, 1.44, 1.42, 'victor-film')
+    printPanel(.638, 1.63, 1.105, 2.06, 'victor-fishing')
+    set(p, 1, 2.67, 1.27, 1.98, true)
+    panel(4.57, 1.945, front + .021, 1.28, .245, sign('ふね太郎', ink, white, 5.22))
+  }
+
+  function mahjong(p) {
+    const koei = p.id === 10
+    const trim = koei ? '#116645' : '#223873'
+    const x = koei ? -.635 : .738
+    partitions(p, koei ? 2.86 : 2.736, trim, koei ? [.548] : [-1.81, -.497, 1.984], koei ? 2.1 : 2.63, .591, x)
+    set(p, 0, x, koei ? 1.33 : 1.484, 1.83)
+    printPanel(koei ? 1.236 : -1.153, 1.827, 1.052, 1.04, koei ? 'koei-listing' : 'athena-listing')
+    panel(x, .855, front + .024, 1.755, .187, sign('ビデオ出展予定', trim, white, 9.38))
+  }
+
+  function gameBank(p) {
+    partitions(p, 2.96, '#292639', [-1.32, 1.32], 3.11, .718)
+    box(0, 1.45, front + .008, 2.575, 2.72, .016, '#383447')
+    printPanel(-1.974, 1.836, 1.033, 1.016, 'hexen-listing')
+    set(p, 0, 0, 1.604, 1.916, true)
+    panel(1.965, 1.899, front + .024, .919, .19, sign('ヘクセン', ink, white, 4.84))
+  }
+
+  function sammy(p) {
+    partitions(p, 3.117, '#167ea6', [-1.632, .695], 2.236, .662)
+    set(p, 0, -.468, 1.239, 1.769, true)
+    printPanel(-.468, 2.839, 1.61, .452, 'twin-head')
+    printPanel(1.743, 1.817, 1.549, 1.34, 'slot-pad')
+    panel(1.743, 1.004, front + .021, 1.57, .143, sign('実戦パチスロコントローラー', ink, white, 10.98))
+  }
+
+  function epoch(p) {
+    partitions(p, 2.83, '#195093', [-1.233, 1.233], 2.693, .72)
+    set(p, 0, 0, 1.412, 1.948, true)
+    printPanel(-1.916, 1.978, 1.141, .508, 'epoch-title')
+  }
+
+  function coconuts(p) {
+    partitions(p, 3.024, '#23716a', [-2.88, -.69, .69, 2.88], 3.735, .673)
+    set(p, 0, -1.785, 1.052, 1.751, true)
+    printPanel(-1.785, 2.735, 1.642, .457, 'pachio-head')
+    printPanel(0, 1.883, 1.195, 1.165, 'puzzle-listing')
+    set(p, 1, 1.785, 1.461)
+  }
+
+  function bandai(p) {
+    partitions(p, 2.82, '#c52029', [-1.806, 0, 1.806], 1.08, 1.08)
+    set(p, 0, -2.7, 1.053, 1.917, true)
+    set(p, 1, .903, 1.053, 1.917, true)
+    set(p, 2, 2.702, 1.053)
+    printPanel(-.903, 1.86, 1.345, 1.641, 'bandai-ad')
+  }
+
+  function enix(p) {
+    partitions(p, 2.947, '#10714d', [-2.221, -.904, .904, 2.221], 2.921, .74)
+    set(p, 0, 0, 1.422, 2.013, true)
+    set(p, 1, -3.201, 1.452)
+    set(p, 2, 3.201, 1.336)
+    panel(-3.201, .873, front + .024, 1.36, .18, sign('ビデオ放映中', ink, white, 7.56))
+    printPanel(-1.564, 1.906, 1.171, 1.426, 'wonder-ad')
+    printPanel(1.564, 1.906, 1.117, 1.101, 'dragon-quest-card')
+  }
+
+  function jwing(p) {
+    partitions(p, 2.803, '#185fa2', [-2.227, -.282, 1.792], 2.575, .647, .754)
+    set(p, 0, .754, 1.061, 1.956, true)
+    printPanel(-1.254, 1.646, 1.675, 2.111, 'mini4-ad')
+  }
+
   function banpresto(p) {
-    // Famimaga 64, 13 December, p. 14. The photo shows one N64 set and
-    // two SFC sets separated by a poster. Desks are below the frame.
-    wall(p, '#e1dde6', 'banpresto', 3.749)
-    fascia('banpresto-jp', .014, 3.285, 4.04, .455)
-    for (const x of [-1.228, .015, 1.165]) box(x, 1.412, front + .018, .027, 2.824, .051, silver)
-    const xs = [-1.84, -.607, 1.815]
-    panel(.594, 1.684, front + .027, .981, 1.29, printed('banpresto-ad', .76))
+    // Famimaga 64, 13 December, p. 14. Five partition bays, with the
+    // narrow sign standing above the rail on two short brackets.
+    const h = 2.79, depth = .09, mid = front - depth / 2
+    const edges = [-p.w / 2, -1.63, -.68, .36, 1.44, p.w / 2]
+    const centers = edges.slice(1).map((right, i) => (edges[i] + right) / 2)
+    for (const [i, x] of centers.entries()) {
+      box(x, h / 2, mid, edges[i + 1] - edges[i] - .024, h, depth, '!#f4f4f6')
+    }
+    for (const x of edges) box(x, h / 2, mid, .026, h, .114, silver)
+    box(0, h, mid, p.w, .025, .115, silver)
+    box(0, .045, mid, p.w, .09, .115, silver)
+    b.wall(mid, p.w, h)
+    block(0, mid, p.w, .15)
+    shadow(0, mid, p.w * 1.14, 1.02)
+    for (const x of [-.68, .36]) box(x, h + .046, mid, .026, .092, .034, charcoal)
+    box(-.16, 3.083, mid, 2.09, .419, .079, silver)
+    box(-.16, 3.083, front, 2.055, .384, .023, glass)
+    panel(-.16, 3.083, front + .018, 1.78, .178, printed('banpresto-jp', 10))
+
+    // The right poster is cut off in the photo. Use the corresponding
+    // illustrations and titles from Banpresto's December ad as stand-ins.
+    for (const [x, game] of [[centers[2], 'knight'], [centers[4], 'dokyu']]) {
+      panel(x, 1.91, front + .014, .754, .97, printed(game + '-art', .754 / .97))
+      panel(x, 1.265, front + .014, .754, .32, printed(game + '-logo', .754 / .32))
+    }
+    const xs = [centers[0], centers[1], centers[3]]
     for (const [i, x] of xs.entries()) {
       const [id, platform, name] = publisherDisplays[p.id][i]
-      monitor(x, 2.03, .931, id)
+      monitor(x, 2.195, [.51, .555, .643][i], id)
       const heading = i ? sign('スーパーファミコン', ink, white, 5.62) : wordmark(5.62)
-      panel(x, 2.64, front + .022, .959, .171, heading)
-      panel(x, 1.499, front + .022, 1.059, .17, sign(name,white,ink,6.23))
+      panel(x, 2.618, front + .022, .59, .105, heading)
+      panel(x, 1.773, front + .022, .704, .113, sign(name,white,ink,6.23))
       if (i) local(x, 0, -2.429, 0, () => pedestal(platform, id, name, i))
       station(p, i, x)
     }
   }
 
-  return {3: tomy, 6: banpresto, 7: human, 8: jaleco, 12: hudson, 13: bottomUp, 20: japanSystem, 23: videoSystem, portable}
+  return {
+    3: tomy, 5: victor, 6: banpresto, 7: human, 8: jaleco, 10: mahjong, 11: catalogueStand,
+    12: hudson, 13: bottomUp, 14: gameBank, 15: sammy, 17: epoch, 18: coconuts,
+    19: bandai, 20: japanSystem, 21: enix, 22: mahjong, 23: videoSystem,
+    24: catalogueStand, 26: jwing, 27: catalogueStand, portable
+  }
 }

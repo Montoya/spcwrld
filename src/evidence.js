@@ -95,7 +95,7 @@ const plus=pageRef('plus',37,'The French report shows the colored fins above the
 const sfc=pageRef('plus',37,'Stools, a continuous rail and two lamps under each colored panel in the Super Famicom area.','fr-sfc')
 const gb=tv(753,'Look along the white strip above the upper monitors. Small Game Boy marks sit between pairs of screens.')
 const preview=tv(628.2,'The placard above the monitor on the right reads “Video playing.” Visitors could watch footage between playable games.')
-const hudson=noa('image1','Floating decorations above the Hudson booth. The virtual hall leaves the mascot figures out.')
+const hudson=noa('image1','Behind the blue SETA sign, white and black Bomberman heads flank the HUDSON lettering. Nintendo described them floating in the air. The reconstruction hangs them from the ceiling just in front of the truss. Their height and rigging are estimates.')
 const plan=pageRef('swguide',8,'The publisher numbers, four zones and station rows come from this foldout. It gives no measurements or game assignments.')
 const finView=pageRef('plus',37,'Each curved panel runs along the row. Two lamps shine through the fabric from below.','fr-sfc')
 const bassReport={...tv(681.5,'The crew filmed Bass Fishing No. 1 at an angle. Play this short television report to see the original cabinet. The virtual screens use the printed gameplay pictures.'),video:'bass-report.mp4',duration:8}
@@ -197,35 +197,35 @@ const collections={
  bass:[bassReport,pageRef('swguide',20,'The guide’s Satellaview feature includes three views of fishing on the right-hand page.'),pageRef('swguide',18,'The catalogue shows the lure and the fish below the surface.'),pageRef('swguide',13,'The guide lists Shigesato Itoi’s bass fishing game for Super Famicom at the lower left.'),pageRef('mex97',30,'A catch in progress, from the Mexican team’s exhibition report.'),pageRef('mex97',31,'This page shows the overhead map and a catch record.'),pageRef('fam12',15,'The results screen appears in the Japanese show report, lower left.'),sfc],
  sfc:[sfc,tv(670,'The camera pans past the Super Famicom signage and individual title cards.'),plus,pageRef('swguide',13,'The eight Super Famicom titles and five Game Boy titles in the Symbolic Zone.')],
  gb:[gb,pageRef('plus',36,'One large Game Boy sign fills the white strip at the centre of the bank. The spacing of the smaller marks on either side is estimated.','fr-gb'),tv(763,'The lower screen is angled upward in its own console.'),tv(769.4,'The camera shows the wired controller used to try Game Boy Gallery.'),pageRef('swguide',13,'The lower right of the spread lists the Game Boy games.')],
- 1:[tv(402.4,'SETA’s blue platform, chevron panel, time sheet, stool and angled terminals.'),tv(416.7,'The time trial in progress. The player stands to one side of the large screen.'),pageRef('swguide',22,'The ad invited entrants for 11 a.m. and 1 p.m. Tickets were handed out half an hour before each start.','time-trial'),pageRef('vg02',8,'Another look at the prerelease racing game, published in Germany.'),pageRef('mex97',26,'The cartridge and telephone connection for the shogi demonstration.')],
+ 1:[pageRef('swguide',17,'Page 31 distinguishes Saikyō Habu Shōgi from the modem game Morita Shogi 64. Only the listing is reproduced for Habu.'),tv(402.4,'SETA’s blue platform, chevron panel, time sheet, stool and angled terminals.'),tv(416.7,'The time trial in progress. The player stands to one side of the large screen.'),pageRef('swguide',22,'The ad invited entrants for 11 a.m. and 1 p.m. Tickets were handed out half an hour before each start.','time-trial'),pageRef('vg02',8,'Another look at the prerelease racing game, published in Germany.'),pageRef('mex97',26,'The cartridge and telephone connection for the shogi demonstration.')],
  2:[tv(454.7,'Konami’s lit white fascia and high row of monitors.'),tv(218,'The lettering followed the curve of the fascia.'),pageRef('swguide',4,'The official guide promoted Konami’s games together.'),pageRef('vg01',33,'The German magazine tried the soccer game on the floor.')],
  3:[pageRef('plus',44,'The French preview of the provisional Macross game.'),pageRef('vg02',14,'A second report from Germany includes an image from the Macross preview.')],
  4:[noa(11,'A baseball image spans four monitors, with a separate hardware stand in front.'),pageRef('plus',42,'The sports game presented by Imagineer alongside the baseball game.'),pageRef('plus',43,'The French report on the racing preview.'),cabinets],
- 5:[pageRef('nms53',56,'The British pull-out devoted half a page to Mission: Impossible.'),pageRef('mex97',29,'The Mexican report identifies the publisher and shows several locations.')],
- 6:[pageRef('fam12',14,'The lower left photograph shows Banpresto’s stand. The report confirms a Super Robot Spirits video even though the guide printed a placeholder.'),pageRef('mex97',33,'The lower part of the page features Dragon Knight 4.')],
+ 5:[pageRef('swguide',8,'The left page supplies the fishing advertisement on the reconstructed wall.'),pageRef('nms53',56,'The British pull-out devoted half a page to Mission: Impossible.'),pageRef('mex97',29,'The Mexican report identifies the publisher and shows several locations.')],
+ 6:[pageRef('fam12',14,'The lower left photograph shows Banpresto’s stand. The report confirms a Super Robot Spirits video even though the guide printed a placeholder.'),pageRef('mex97',33,'The final paragraph names both Dragon Knight 4 and Dōkyūsei 2 at Banpresto.')],
  7:[pageRef('mex97',30,'An early racing screenshot in the report, printed even though the guide lacked a picture.'),pageRef('vg01',31,'The lower right photograph shows a large image of Human Grand Prix and a smaller racing display on its left.')],
  8:[tv(374,'Jaleco’s sign beside the main thoroughfare, opposite Hudson.'),pageRef('mex97',36,'Two handheld puzzle screens in the Tetris Plus report.')],
  9:[pageRef('plus',36,'Foliage around the large video screen, a suspended white Turok cube and the event notice on the floor.','fr-acclaim'),pageRef('edge',7,'The white sloping kiosks on the left were used to play Turok. On the right is a Nintendo upright.','edge-pods'),pageRef('swguide',10,'The ad promises eight playable stations, a 60-inch monitor and three daily events.'),pageRef('vg01',29,'The German team also photographed the jungle booth.'),pageRef('plus',36,'The complete French page shows Turok and the Game Boy bank.')],
  10:[pageRef('fam12',15,'The top left of the Japanese report shows the provisional mahjong game.')],
  11:[pageRef('mex97',32,'The Mexican team reported three Capcom titles for Super Famicom.')],
- 12:[hudson,pageRef('fam13',5,'The lower strip of this Bomberman B-Daman ad supplies Hudson’s December 1996 wordmark.'),pageRef('fam11',47,'The advance list at booth 12 specifies video for Soccer 64 and Power League 64. Dual Heroes was still undecided.'),pageRef('mex97',28,'The Mexican team reports that they could not find the announced Power League 64 display.'),tv(382.6,'Hudson’s stage and decorations across the aisle from Jaleco.'),pageRef('nms53',45,'At the bottom right, a visitor tries the Dual Heroes station.')],
- 13:[pageRef('vg02',14,'The German report includes a screenshot of the sumo preview.')],
+ 12:[hudson,pageRef('plus',37,'Look above SETA in the upper photograph. The white Bomberman head is on the left of Hudson’s sign and the black one on the right. The mounting points are out of view.'),pageRef('mex97',26,'The report shows two early wrestling scenes below Dual Heroes.'),pageRef('fam13',5,'The lower strip of this Bomberman B-Daman ad supplies Hudson’s December 1996 wordmark.'),pageRef('fam11',47,'The advance list at booth 12 specifies video for Soccer 64 and Power League 64. Dual Heroes was still undecided.'),pageRef('mex97',28,'The opening paragraph describes Bomberman 64 clips. The reporters could not find Power League 64.'),tv(382.6,'Hudson’s stage and decorations across the aisle from Jaleco.'),pageRef('nms53',45,'At the bottom right, a visitor tries the Dual Heroes station.')],
+ 13:[pageRef('mex97',34,'The report describes both multiplayer titles below the Dōkyūsei 2 pictures.'),pageRef('vg02',14,'The German report includes a screenshot of the sumo preview.')],
  14:[pageRef('fam11',47,'The pink プレイOK label under the GameBank heading marks Hexen as playable in the advance programme.'),
    pageRef('joy',31,'Two- and four-player views appear at the top of this report. The unobstructed picture at bottom left supplies one of the images on the GameBank monitor.'),
    pageRef('mex97',28,'Hexen appears below Blade & Barrel in this show report.'),pageRef('mex97',29,'More images continue at the top of the following page.')],
- 15:[pageRef('swguide',19,'The dedicated slot-machine controller is pictured in the peripherals section.'),pageRef('mex97',34,'The Mexican team included the slot machine demo in its Super Famicom coverage.')],
+ 15:[pageRef('fam12',97,'The illustrated title strip supplies the sign above the monitor.'),pageRef('swguide',19,'The dedicated slot-machine controller is pictured in the peripherals section.'),pageRef('mex97',34,'The Mexican team included the slot machine demo in its Super Famicom coverage.')],
  16:[awards,pageRef('fam12',92,'The Japanese preview shows a two-player match and the decorated Super Game Boy frame. The top right image resembles the upper monitor in Compile’s photograph.'),pageRef('mex97',36,'Two views of the handheld puzzle game appear near the foot of the page.'),pageRef('cc61',13,'The events calendar lists the three dates in November, Makuhari Messe and opening hours.'),pageRef('cc63',31,'The middle column describes the small team of Compile Supporters Association members who helped run the booth.'),pageRef('cc61',48,'The company mark at the foot of this cover supplies the lettering above the booth.')],
  17:[pageRef('vg02',13,'Screens from the German team’s look at Doraemon.'),pageRef('mex97',30,'The same project photographed in the Mexican report.')],
  18:[pageRef('fam11',94,'The stamp at the top right identifies this as a Space World exhibit. The page covers the four games in the collection.'),pageRef('mex97',34,'A different Coconuts Japan title, the baseball puzzle game, appears in this report.')],
  19:[pageRef('fam10',2,'Bandai advertised Detective Conan and Crayon Shin-chan together. The square Bandai mark is at the bottom right.'),pageRef('mex97',37,'The Game Boy roundup includes the Bandai titles.')],
  20:[pageRef('fam13',58,'The December advertisement shows the publisher mark below the two planned Nintendo 64 games.'),pageRef('swguide',21,'Japan System Supply promoted its two forthcoming Nintendo 64 previews.'),pageRef('mex97',29,'Several pictures from the demonstrations.')],
  21:[wonderAd,troubleListing,troubleReport,pageRef('vg02',13,'The German reporters discuss Wonder Project J2 and Trouble Makers.'),pageRef('mex97',28,'The Mexican report describes the two projects at Enix.')],
- 22:[pageRef('fam11',49,'The Japanese preview identifies booth 22 and marks the proposed display as video.'),pageRef('mex97',30,'The team lists this title among the games they had difficulty locating.')],
- 23:[pageRef('nms53',57,'The lower half of the page shows the Sonic Wings Assault preview.'),pageRef('vg02',14,'The German edition also printed a view of the aircraft.')],
- 24:[pageRef('fam11',2,'The Shining Scorpion advertisement supplies the ASCII mark near the foot of the page.'),pageRef('mex97',33,'The racing, tuning and shop screens in this report document the Super Famicom demo.')],
+ 22:[pageRef('fam11',49,'The lower right entry identifies booth 22 and marks the planned screening in green. Two early images appear to the left.'),pageRef('swguide',16,'Athena’s only catalogue listing appears in the middle column of page 28, third row.'),pageRef('swguide',8,'Find Athena (アテナ) at booth 22 on the right page, between Enix and Video System.'),pageRef('mex97',30,'The team lists this title among the games they had difficulty locating.')],
+ 23:[pageRef('swguide',19,'The first two items on page 34 are Video System’s shooting and mahjong video listings. The television report confirms the aircraft game.'),pageRef('nms53',57,'The lower half of the page shows the Sonic Wings Assault preview.'),pageRef('vg02',14,'The German edition also printed a view of the aircraft.')],
+ 24:[pageRef('mex97',32,'The report counts five Super Famicom games at ASCII.'),pageRef('fam11',2,'The Shining Scorpion advertisement supplies the ASCII mark near the foot of the page.'),pageRef('mex97',33,'The racing, tuning and shop screens in this report document the Super Famicom demo.')],
  25:[noa(14,'Two large monitors, a smaller one below and the title board above. The title screen was visible on all three at this moment.'),pageRef('vg01',31,'The German photo catches the wall playing the helicopter footage.'),pageRef('mex97',28,'Multiple pictures from the split-screen demonstration.')],
  26:[pageRef('swguide',14,'The right-hand page is J-Wing’s Mini 4 Boy advertisement. The small blue logotype at the bottom appears on this stand.'),pageRef('mex97',36,'Mini 4 Boy appears beside the other Game Boy titles.')],
- 27:[pageRef('mex97',34,'The last paragraph of the Super Famicom section lists Culture Brain’s games.')]
+ 27:[pageRef('mex97',37,'The last lines of the handheld roundup name both Culture Brain games.'),pageRef('mex97',34,'The last paragraph of the Super Famicom section lists Culture Brain’s games.')]
 }
 // Keep each frame with the station it documents. A source caption can
 // identify features that are outside the frame or still uncertain.
@@ -284,7 +284,7 @@ collections[6].push(
  pageRef('fam14',106,'The picture in the upper left supplies the single image on the Super Robot Spirits monitor.'))
 collections[20].unshift(
  stadium(385.38,'Blue Japanese lettering over the yellow Japan System Supply wall.'),
- stadium(387.7,'The sloping monitors sit below the wall displays. The panel on the far left shows the Chameleon Twist name.'),
+ stadium(387.7,'The Chalvo sign separates the Game Boy screens above the sloping desks. The far left panel carries the Chameleon Twist name.'),
  stadium(389.1,'Three sets on the wall show the Chameleon Twist title together, viewed at a steep angle.'))
 collections[23].unshift(
  stadium(322.94,'Two monitors show the Sonic Wings Assault title under the Japanese Video System sign.'),
@@ -349,8 +349,8 @@ export function cutTimes(r){
 // A booth can contain unrelated games. Keep the surrounding architecture
 // as context, and attach reports about individual titles only to their CRT.
 const boothContext={
- 1:[],2:['day-454.7','day-218.0','swguide-4'],3:['stadium-277.2','stadium-276.4','nico-201.03'],
- 4:[],5:[],6:['fam12-14'],12:['stadium-343.6','hudson-front','stadium-349.93','image1','day-382.6'],
+ 1:['swguide-17'],2:['day-454.7','day-218.0','swguide-4'],3:['stadium-277.2','stadium-276.4','nico-201.03'],
+ 4:[],5:[],6:['fam12-14'],12:['stadium-343.6','hudson-front','stadium-349.93','image1','plus37','day-382.6'],
  20:['stadium-385.38','stadium-387.7','fam13-58','swguide-21'],
  21:['fam11-108','vg02-13','mex97-28'],25:['stadium-364.2','fam13-109','14']
 }
@@ -419,7 +419,7 @@ export function evidenceFor(t){
  }
  if(t.id===20){
    items.push({...pageRef('fam13',58,'The round blue publisher badge in the December advertisement.'),id:'jss-print',sign:'jss',redraw:'jss'})
-   if(t.platform==='gb')items.push({...pageRef('chalvo',2,'The title from the Japanese packaging supplies the lettering above the two Game Boy desks.'),id:'chalvo-word',sign:'chalvo-word',redraw:'chalvo-word'})
+   if(t.platform==='gb')items.push({...pageRef('chalvo',2,'The title from the Japanese packaging supplies the lettering between the two Game Boy desks.'),id:'chalvo-word',sign:'chalvo-word',redraw:'chalvo-word'})
  }
  if(chapter==='mother'||chapter==='zelda'||chapter==='promo')items.push(nextReport)
  if(chapter==='zelda'||chapter==='yoshi'||chapter==='star'||t.still==='17-wild'){

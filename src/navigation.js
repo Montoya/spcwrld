@@ -9,7 +9,7 @@ export const places=[
  ['Symbolic Zone',[-28,-19,0,.08],'SF'],
  ['Publisher booths',[31,6,0,.11],'EX'],
  ['Video previews',[17.66,14.44,Math.PI,.03],'V'],
- ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?1.504:p.id===16?3.87:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===7?3.68:[8,12,20,25].includes(p.id)?3.51:2.48),p.id===16?.322:p.id===20?Math.PI+.116:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.136:p.id===25?.153:p.id===12?.209:p.id===7?.239:p.id===8?.163:.111],String(p.id).padStart(2,'0')]),
+ ...booths.map(p=>[p.name,[p.x+(p.id===2?-p.w/8:p.id===3?-1.03:p.id===20?2.8:p.id===16?3.87:p.id===27?-1.21:0),p.z+p.dir*(p.id<=4?3.83:p.id===16?3.82:p.id===7?3.68:[8,12,20,25].includes(p.id)?3.51:2.48),p.id===16?.322:p.id===20?Math.PI-.28:p.dir===1?0:Math.PI,p.id===4?.214:p.id===9?.225:p.id===16?.136:p.id===25?.153:p.id===12?.209:p.id===7?.239:p.id===8?.163:.111],String(p.id).padStart(2,'0')]),
  ['Mario Kart 64',[14.78,35.53,Math.PI,-.078],'MK'],
  ['Star Fox 64',[6.14,23.29,0,-.078],'SF'],
  ['Blast Corps',[32.68,23.29,0,-.078],'BC'],

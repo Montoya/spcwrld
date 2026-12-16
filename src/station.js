@@ -3,10 +3,22 @@ import {sequenceFor} from './paper.js'
 // A visitor inspects one screen at a time. Shared stalls and Nintendo banks
 // still have an overall description for the map and the architecture.
 const stationNotes = {
+  'swguide-16-eltale1': 'The guide and Club Nintendo México preserve two early landscapes. We placed the RPG outside the baseball display. The photograph leaves this part of the stand out of view.',
+  'mex97-34-puzzle1': 'The guide left the picture box blank. The Mexican report shows two teams matching pieces shaped like baseball equipment.',
+  '13-gege': 'The handheld roundup names this game alongside Conan and Shin-chan. Its placement here at Bandai is estimated. The guide also lists it in the Symbolic Zone.',
+  '13-quest': 'The guide lists Dragon Quest III under Enix and in the Symbolic Zone. The screen here illustrates the publisher listing. Its position is an estimate.',
+  'swguide-16-trouble1': 'The report confirms a video presentation. This screen repeats Nintendo’s preview as an interpretation of the Enix listing. Its original location is unknown.',
+  '19-shoot': 'The two filmed screens show Sonic Wings Assault. The card between them reproduces the four-player mahjong listing. Its video presentation remains unconfirmed.',
+  '13-pin': 'Capcom showed Pinocchio alongside Street Fighter Zero 2 and Maui Mallard. The Symbolic Zone had a separate listing.',
+  'mex97-26-wrestling1': 'The wrestling stills come from the February show report. The reporters also saw Bomberman 64 clips. The notice here marks that screening while the footage remains missing.',
+  'swguide-19-vscollection1': 'Club Nintendo México describes four short games for up to four players. The screen image comes from the official guide.',
+  'swguide-19-sugoroku1': 'The report uses the name Sugoroku Wars. This display follows the Japanese title and picture printed in the guide.',
+  'swguide-16-chinese1': 'The guide pictures Super Chinese Fighter GB. Three other listings have blank picture boxes, so the central board gives their names in print.',
+  'swguide-16-minigb1': 'Compare the Game Boy track with the Super Famicom racer a few panels away. Club Nintendo México covers the two editions separately.',
   '16-nintama': 'Culture Brain listed the third Nintama game on page 29. Compare the small image in the November guide with the February retail release playing here.',
   '17-seta': 'The guide lists the same golf game here and in the Nintendo 64 Zone. “St Andrews” is our short label for the Japanese title. We estimated the position of the two monitors beside the contest platform.',
   '17-hex': 'Compare the split-screen images in Joypad with the pictures in Famimaga 64. These period images stand in for the missing show footage. The optional gameplay comparison uses a later release.',
-  '17-shogi': 'This cartridge had a built-in modem. Players could connect a phone line and face a distant shogi opponent.',
+  '17-shogi': 'Morita’s built-in modem let players face a distant opponent by telephone. The nearby card reproduces a separate listing for Saikyō Habu Shōgi. Its display is unconfirmed.',
   '17-ika': 'The guide and a Japanese magazine preserve images of SETA’s Go board. It was one of two strategy games at this end of the stand.',
   '17-wild': 'The guide shows the helicopter’s instrument panel. Compare those gauges with the magazine stills and the later overseas recording.',
   '17-konb': 'The exhibition guide lists this baseball game alongside Konami’s soccer, mahjong and Goemon projects. The early pictures show the series moving to a 3D field.',
@@ -22,7 +34,7 @@ const stationNotes = {
   'swguide-18-soccer1': 'The Hudson listing uses the working title Soccer 64. The images below come from the printed exhibition guide.',
   'swguide-18-shin1': 'Bandai’s full-page advertisement paired this handheld collection with its detective adventure. Both were on the December release schedule.',
   '17-cav': 'The catalogue and the publisher’s advertisement preserve this early Japan System Supply project. Its exact position on the wall is an estimate.',
-  'swguide-18-chalvo1': 'The broadcast shows two angled Game Boy units under the Chalvo 55 sign. The source carousel includes the printed packaging and manual.',
+  'swguide-18-chalvo1': 'The broadcast shows two angled Game Boy units with the Chalvo 55 sign between them. The source carousel includes the printed packaging and manual.',
   'swguide-17-snoopy1': 'The camera pans beneath the blue KEMCO sign to a pair of Game Boy screens. A December magazine preview supplies more views of Snoopy’s journey.'
 }
 export function stationNote(t) {

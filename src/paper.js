@@ -3,6 +3,7 @@
 // A single verified image remains stationary until more evidence is found.
 const strip=(name,n)=>Array.from({length:n},(_,i)=>name+(i+1))
 export const printSets=[
+ strip('mex97-26-wrestling',2),
  ['17-ika',...strip('fam13-126-ika',3)],
  ['17-shogi','mex97-26-shogi1','fam11-43-shogi1'],
  ['17-wild',...strip('fam11-43-wild',3),...strip('mex97-24-wild',5),'sw96-3-wild1'],
@@ -10,6 +11,7 @@ export const printSets=[
  ['17-tom',...strip('plus-44-tom',3),'vg02-14-tom1','sw96-9-tom1','fam11-49-tom1'],
  ['17-tomgb',...strip('fam13-111-tomgb',6)],
  ['16-jleague',...strip('plus-42-jleague',5)],
+ ['swguide-16-eltale1','mex97-23-eltale1'],
  ['16-mrc','plus-43-mrc2','plus-43-mrc3','plus-43-mrc4','mex97-23-mrc1','mex97-23-mrc2'],
  ['18-mission',...strip('fam11-50-mission',3),...strip('nms53-56-mission',4),...strip('mex97-29-mission',3)],
  ['18-fish',...strip('fam13-126-fish',4)],
@@ -45,7 +47,7 @@ export const printSets=[
  ['13-kirby','swguide-18-kirby1',...strip('mex97-35-kirby',4),'fam12-15-kirby1','swguide-19-kirby2'],
  ['13-dk','swguide-15-dk1',...strip('fam11-93-dk',5),'mex97-36-dk1'],
  ['13-bgb','swguide-18-bgb1','mex97-37-bgb1',...strip('fam13-108-bgb',5)],
- ['13-gege','fam12-3-gege1','swguide-18-gege1','fam12-3-gege2']
+ ['13-gege','fam12-3-gege1','swguide-18-gege1','fam12-3-gege2','mex97-37-gege1']
 ]
 const sets=new Map()
 for(const set of printSets)for(const id of set)sets.set(id,set)

@@ -32,32 +32,34 @@ export const publisherDisplays={
  1:[['17-ika','n64','Ikazuchi no Gotoku'],['17-shogi','n64','Morita Shogi 64'],[530,'n64','Rev Limit'],['17-seta','n64','St Andrews'],['17-wild','n64','Wild Choppers']],
  2:[['17-konb','n64','Powerful Pro Yakyuu 4'],[358,'n64','Perfect Striker','soccer'],[450,'n64','Mahjong Master'],['17-goemon','video','Goemon 5']],
  3:[['17-tom','video','Macross'],['17-tomgb','gb','Midori no Makibaō'],['fam13-111-tomgb2','gb','Midori no Makibaō']],
- 4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','video','Multi Racing Championship']],
+ 4:[['16-jleague','n64','J.League Dynamite Soccer 64'],[433,'n64','Pro Yakyuu King','baseball'],['16-mrc','video','Multi Racing Championship'],['swguide-16-eltale1','n64','Mahō Seiki Eltale']],
  5:[['18-mission','video','Mission: Impossible'],['18-fish','sfc','Fune Tarō']],
  6:[['fam14-106-spirits1','video','Super Robot Spirits'],['18-knight','sfc','Dragon Knight 4'],['swguide-18-dokyu1','sfc','Dōkyūsei 2']],
  7:[['vg01-31-human1','n64','Human Grand Prix']],
  8:[['17-jal','gb','Tetris Plus']],
  9:[...[539.35,539.75,540.5,541,541.5,542,542.5,543].map(id=>[id,'n64','Turok']),[540,'video','Turok','turok']],
  10:[['17-koei','video','Mahjong 64']],
- 11:[['16-street','sfc','Street Fighter Zero 2'],['16-sfc2','sfc','Donald Duck in Maui Mallard']],
- 12:[['18-bomb2','sfc','Super Bomberman 5'],[527,'n64','Dual Heroes'],['swguide-18-soccer1','video','Soccer 64']],
- 13:[[536,'video','64 Ōzumō','sumo']],
+ 11:[['16-street','sfc','Street Fighter Zero 2'],['16-sfc2','sfc','Donald Duck in Maui Mallard'],['fam11-88-pin2','sfc','Pinocchio']],
+ 12:[[527,'n64','Dual Heroes'],['18-bomb2','sfc','Super Bomberman 5'],['swguide-18-soccer1','video','Soccer 64'],['mex97-26-wrestling1','video','Pro Wrestling Game']],
+ 13:[[536,'video','64 Ōzumō','sumo'],['swguide-19-sugoroku1','sfc','Sugoroku Ginga Senki'],['swguide-19-vscollection1','sfc','VS Collection']],
  14:[['17-hex','n64','Hexen']],
  15:[['17-sam','sfc','Jissen Pachi-Slot Twin']],
  16:['fam12-92-puyo2','fam12-92-puyo3','fam12-92-puyo4','fam12-92-puyo5','17-compile','fam12-92-puyo6','fam12-92-puyo1','fam12-92-puyo8']
    .map(id=>[id,'gb','Pocket Puyo Puyo Tsū']),
  17:[['16-dora','n64','Doraemon']],
- 18:[['17-coco','gb','Pachio-kun Game Gallery']],
- 19:[['18-conan','gb','Detective Conan'],['swguide-18-shin1','gb','Crayon Shin-chan']],
+ 18:[['17-coco','gb','Pachio-kun Game Gallery'],['mex97-34-puzzle1','sfc','Pro Yakyū Nettō Puzzle Stadium']],
+ 19:[['18-conan','gb','Detective Conan'],['swguide-18-shin1','gb','Crayon Shin-chan'],['mex97-37-gege1','gb','GeGeGe no Kitarō']],
  20:[['17-cham','video','Chameleon Twist'],['17-cav','video','Cavalry Battle 3000'],
      ['swguide-18-chalvo1','gb','Chalvo 55'],['chalvo-2-chalvo2','gb','Chalvo 55']],
- 21:[[389,'n64','Wonder Project J2','wonder']],
+ 21:[[389,'n64','Wonder Project J2','wonder'],['swguide-16-trouble1','video','Trouble Makers'],['fam12-4-quest2','sfc','Dragon Quest III']],
  22:[['16-ima-mah','video','Pro Mahjong Kiwame 64']],
  23:[['19-shoot','video','3D Shooting'],['nms53-57-shoot1','video','3D Shooting']],
- 24:[['16-mini2','sfc','Shining Scorpion']],
+ 24:[['swguide-16-gunple1','sfc','Gunple'],['swguide-16-darklaw1','sfc','Dark Law'],
+     ['16-mini2','sfc','Shining Scorpion'],['swguide-16-miland1','sfc','Milandra'],
+     ['swguide-16-piki1','sfc','Pikiinya'],['swguide-16-minigb1','gb','Mini 4WD GB Let’s & Go!!']],
  25:[[549,'video','Blade & Barrel','blade'],[552,'video','Blade & Barrel'],['swguide-17-snoopy1','gb','Snoopy no Hajimete no Otsukai'],['fam13-109-snoopy2','gb','Snoopy no Hajimete no Otsukai']],
  26:[['17-jwing','gb','Mini 4 Boy']],
- 27:[['16-nintama','sfc','Nintama Rantarō 3']]
+ 27:[['16-nintama','sfc','Nintama Rantarō 3'],['swguide-16-chinese1','gb','Super Chinese Fighter GB']]
 }
 // Other tubes at the same stops, with distinct footage or phase offsets.
 export const partnerScreens={
@@ -103,7 +105,7 @@ for (const key of ['kart','star','blast','soccer','wonder','golf','baseball']){
 }
 for(const [key,ids] of Object.entries({
  stage:[stageStill], star:[165], blast:[270], soccer:[358], wonder:[389], baseball:[433], golf:['17-seta'], mahjong:[450],
- shadows:[465,cornerPreviews[0]], bond:[491,cornerPreviews[1]], yoshi:[499,cornerPreviews[2]], kirby:[514,cornerPreviews[3]], trouble:[519], dual:[524],
+ shadows:[465,cornerPreviews[0]], bond:[491,cornerPreviews[1]], yoshi:[499,cornerPreviews[2]], kirby:[514,cornerPreviews[3]], trouble:[519,'swguide-16-trouble1'], dual:[524],
  rev:[529], timetrial:[530], sumo:[535], turok:[539,...publisherDisplays[9].map(d=>d[0])],
  goemon:[545,'17-goemon'], blade:[550,kemcoStill], mother:[560], zelda:[562], promo:[565],
  bomb:['13-bomb','18-bomb2'], gallery:['13-gallery']

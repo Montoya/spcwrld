@@ -29,13 +29,13 @@ export async function indexCheck(browser, base) {
         i => i.getBoundingClientRect().top > innerHeight || i.naturalWidth
       )
     )
-    assert.equal(await items.count(), 68)
+    assert.equal(await items.count(), 79)
     await snap('all')
     for (const [system, n] of [
-      ['n64', 39],
-      ['sfc', 15],
-      ['gb', 14],
-      ['all', 68],
+      ['n64', 41],
+      ['sfc', 22],
+      ['gb', 16],
+      ['all', 79],
     ]) {
       await press('[data-system=' + system + ']')
       assert.equal(await items.count(), n)
@@ -54,7 +54,7 @@ export async function indexCheck(browser, base) {
     await snap('playable')
     await press('[data-system=all]')
     await format.selectOption('all')
-    assert.equal(await items.count(),68)
+    assert.equal(await items.count(),79)
     const input = page.locator('input[type=search]')
     await input.pressSequentially('moth')
     assert.equal(await items.count(), 1)
@@ -213,7 +213,7 @@ export async function indexCheck(browser, base) {
     assert.match(await page.locator('#bar a').getAttribute('href'),/19961128\?start=76$/)
     await press('#leave')
     await atGate()
-    console.log(mobile ? 'Mobile' : 'Desktop', '68 games, map links, corner, tournament photos, clip and broadcast cue OK')
+    console.log(mobile ? 'Mobile' : 'Desktop', '79 games, map links, corner, tournament photos, clip and broadcast cue OK')
     await page.close()
   }
   assert.deepEqual(errors, [])
