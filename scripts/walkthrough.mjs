@@ -126,7 +126,7 @@ export async function walkthrough(browser,url){
        return {position:pos.toArray(),current:current?.displayTitle||current?.title,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls}
     }`})
  })
- await page.goto(url)
+ await page.goto(new URL('#entrance',url).href)
  await page.waitForFunction(()=>!!window.auditVisit)
  await page.waitForLoadState('networkidle')
  // Look back along each fascia at both exposed edges, including seams

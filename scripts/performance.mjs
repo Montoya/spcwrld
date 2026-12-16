@@ -86,7 +86,7 @@ export async function performanceCheck(browser) {
       await client.send('Network.enable')
       await client.send('Network.emulateNetworkConditions',{offline:false,latency:80,downloadThroughput:1250000,uploadThroughput:500000})
     }
-    await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000})
+    await page.goto(new URL('#entrance',base).href,{waitUntil:'domcontentloaded',timeout:60000})
     await page.waitForFunction(()=>window.trial.ready)
     // networkidle can fire early while the first scene is still being built.
     await page.waitForTimeout(1400)

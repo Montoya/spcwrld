@@ -8,7 +8,7 @@ export async function shareImage(browser, base) {
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   page.on('response', r => { if (r.status() >= 400) errors.push(r.url()) })
-  await page.goto(new URL('.', base).href)
+  await page.goto(new URL('./#entrance', base).href)
   await page.locator('#load').waitFor({ state: 'hidden' })
   await page.keyboard.press('i')
   await page.locator('#viewTip').waitFor({ state: 'hidden' })

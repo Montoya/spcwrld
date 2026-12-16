@@ -19,7 +19,7 @@ export async function marksCheck(browser, base) {
     await page.route('https://**/*', r => r.abort())
     const press = selector => page.locator(selector)[mobile ? 'tap' : 'click']()
     const snap = name => page.screenshot({ path: '/tmp/sw-brand-view-' + name + '-' + viewport.width + '.jpg', quality: 93 })
-    await page.goto(base)
+    await page.goto(new URL('#entrance',base).href)
     await page.locator('#load').waitFor({ state: 'hidden' })
     for (const { id, name } of booths) {
       const record = signSource(id)

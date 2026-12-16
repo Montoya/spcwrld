@@ -25,7 +25,7 @@ export async function approachCheck(browser,base){
    await gate
    await route.continue()
  })
- await page.goto(base)
+ await page.goto(new URL('#entrance',base).href)
  await page.waitForFunction(()=>!!window.eye)
  const video=page.locator('.crt-video')
  assert.equal(await video.count(),1)

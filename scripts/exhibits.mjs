@@ -57,7 +57,7 @@ export async function exhibits(browser, base, online = false) {
       await page.waitForFunction((name) => document.querySelector('#action span').textContent === name, title)
       await page.waitForTimeout(300)
     }
-    await page.goto(base)
+    await page.goto(new URL('#entrance',base).href)
     await page.waitForFunction(() => window.eye && document.querySelector('#load').hidden)
     await page.waitForLoadState('networkidle')
     assert.equal(requests.length, 0, 'No YouTube connection on arrival')

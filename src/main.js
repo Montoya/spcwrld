@@ -113,6 +113,7 @@ function resize(){
 const requestedPose=()=>directory.find(game=>location.hash==='#game/'+game.slug)?.pose||arrival(location.hash)
 visit(requestedPose());resize()
 window.addEventListener('hashchange',()=>{
+ if(dialog.open&&dialog.classList.contains('welcome'))close()
  if(!watching&&!dialog.open){
    if(location.hash==='#games')openGames()
    else visit(requestedPose())
@@ -457,17 +458,31 @@ function unavailable(){
  hud.classList.add('captured','walking')
  lookTip('Mouse lock unavailable here. Move to look. Press ESC to stop.')
 }
+function captureMouse(){
+ if(locked()||fallbackLook||pendingLock)return
+ canvas.focus({preventScroll:true})
+ pendingLock=true
+ if(!canvas.requestPointerLock){unavailable();return}
+ try{canvas.requestPointerLock()?.catch(unavailable)}catch{unavailable()}
+}
+// Keep the lock request in the Start gesture, just like a click in the hall.
+function welcome(){
+ show(`<h2><img src="./signs/spaceworld96.svg" alt="Nintendo 64 Space World ’96" width="358" height="84"></h2>
+ <div class="eyebrow">Makuhari Messe · Nov 22–24, 1996</div>
+ <p>This is a virtual re-creation of the Space World '96 expo. It was built from videos, magazine clippings, and eyewitness accounts of the show. You can walk around and experience it like you were there! You can also interact with each game to learn more information about it and see the source material.</p>
+ <div class="welcome-actions"><strong>Let's-a go!</strong><button class="btn primary" id="start" autofocus>Start <span aria-hidden="true">▶</span></button></div>`,'welcome')
+ $('#start').onclick=e=>{
+   close()
+   if(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(pointer:fine)').matches))captureMouse()
+   tv.activate()
+ }
+}
 canvas.onpointerdown=e=>{
  if(e.button!==0||watching||dialog.open||drag)return
  tv.activate()
  if(e.pointerType==='mouse'){
    if(quiet){interfaceMode(false);return}
-   if(locked()||fallbackLook||pendingLock)return
-   canvas.focus({preventScroll:true})
-   pendingLock=true
-   if(!canvas.requestPointerLock){unavailable();return}
-   // Request capture on press, before release or any mouse movement.
-   try{canvas.requestPointerLock()?.catch(unavailable)}catch{unavailable()}
+   captureMouse()
    return
  }
  $('#swipe').hidden=true
@@ -585,3 +600,4 @@ frame(prev)
 $('#load').hidden=true
 renderer.setAnimationLoop(frame)
 if(location.hash==='#games')openGames()
+else if(!location.hash)welcome()

@@ -83,13 +83,23 @@ try{
  await page.waitForLoadState('networkidle')
  await page.waitForTimeout(520)
  assert.equal(await page.locator('#aim').count(),0)
- await capture('arrival')
+ await capture('welcome')
  const locked=()=>document.pointerLockElement===document.getElementById('world')
  const releaseMouse=async()=>{
    await page.keyboard.press('Escape')
    await page.waitForFunction(()=>!document.pointerLockElement,null,{timeout:4000})
    assert.ok(await page.locator('#lockTip').isHidden())
  }
+ const start=page.getByRole('button',{name:'Start',exact:true})
+ if(mobile)await start.tap()
+ else await start.click()
+ assert.equal(await page.locator('#dialog').isVisible(),false)
+ if(mobile)assert.equal(await page.evaluate(locked),false)
+ else{
+   await page.waitForFunction(locked)
+   await releaseMouse()
+ }
+ await capture('arrival')
  const mouseLook=async(dx,dy)=>{
    await page.locator('#world').click()
    await page.waitForFunction(locked)

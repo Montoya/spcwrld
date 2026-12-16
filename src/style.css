@@ -21,7 +21,7 @@ svg{width:21px;height:21px;stroke-width:2.1;flex-shrink:0}
 header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(var(--pad),env(safe-area-inset-top));left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))}
 .brand{filter:drop-shadow(0 3px 4px #040920a1);max-width:calc(100% - 204px)}
 .brand h1{line-height:0}
-.brand img,#load img{height:auto;display:block;filter:drop-shadow(1px 0 #fffef6) drop-shadow(-1px 0 #fffef6) drop-shadow(0 1px #fffef6) drop-shadow(0 -1px #fffef6)}
+.brand img,#load img,.welcome img{height:auto;display:block;filter:drop-shadow(1px 0 #fffef6) drop-shadow(-1px 0 #fffef6) drop-shadow(0 1px #fffef6) drop-shadow(0 -1px #fffef6)}
 .brand img{width:clamp(203px,16vw,274px);max-width:100%}
 #load img{width:min(76vw,410px)}
 em,.date span{color:var(--gold)}
@@ -53,6 +53,16 @@ kbd{font:500 13px var(--mono);text-align:center;min-width:23px;line-height:22px;
 dialog{color:inherit;background:#10192b;max-width:min(92vw,590px);width:100%;max-height:90dvh;overflow:auto;border:var(--border);border-radius:21px;box-shadow:0 25px 100px #0007;padding:0;scrollbar-width:thin;scrollbar-color:#65759a #12192e}
 dialog::backdrop{background:#050a1cb5;backdrop-filter:blur(6px)}
 main{padding:clamp(20px,3vw,36px)}
+body:has(.welcome[open]) #hud,.welcome .close{display:none}
+.welcome::backdrop{background:#050a1c77;backdrop-filter:blur(3px)}
+.welcome h2{margin:0}
+.welcome img{width:min(100%,358px);margin:auto}
+.welcome .eyebrow{text-align:center;margin:14px 0 22px;font-size:clamp(10px,2.7vw,12px)}
+.welcome-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.welcome-actions strong{font:italic 900 clamp(24px,5vw,32px) Barlow,sans-serif;letter-spacing:-.035em}
+.welcome-actions #start{min-width:38%;font-size:19px}
+.welcome-actions #start:hover{background:#ffe875}
+#start span{font-size:13px}
 .close{float:right;position:sticky;margin:17px 17px 0 0;top:17px;z-index:2;width:36px;height:36px}
 .eyebrow,small{font:500 12px var(--mono);color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
 h2{font-size:clamp(28px,4vw,44px);font-weight:900;font-style:italic;letter-spacing:-.035em;margin:8px 22px 19px 0;line-height:1.03}
