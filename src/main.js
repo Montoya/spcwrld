@@ -251,7 +251,7 @@ function inspect(){
    const individual=!!source?.primary
    const type=individual?(source.label||'Later gameplay recording'):source?.credit?(source.stills?'Promo and '+source.stills.length+' stills':'Silent promo'):chapter?(which?'TV report':'Preview tape'):length===1?'Printed still':length+' printed frames'
    const seconds=chapter?reels[cue].excerpt[0]:null
-   const credit=source?.credit?link(recordingURL(source),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
+   const credit=cue==='mother'?link(sources.tv[1]+'?start=642',sources.tv[0])+link(source.url,source.credit):source?.credit?link(recordingURL(source),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
    const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
    if(source?.source==='stadium'){
@@ -260,8 +260,8 @@ function inspect(){
      detail+='<p class="note">The CRT plays '+cutTimes(source)+' from this recording'+(source.narrated?' with its original narration':'')+'. The exact game build shown here in 1996 is unverified.</p>'
    }else if(chapter){
      actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
-     const note=cue==='mother'?'This transfer has a blank audio track. The CRT plays the promo at the recorded speed, then holds five pictures from Famimaga 64. The TV report in the gallery and theater includes sound.':cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':which?'The CRT retains the Japanese TV commentary. Watch the full segment in the theater.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
-     detail+='<p class="note">'+note+'</p>'
+     const note=cue==='mother'?null:cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':which?'The CRT retains the Japanese TV commentary. Watch the full segment in the theater.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
+     if(note)detail+='<p class="note">'+note+'</p>'
    }else{
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
    }

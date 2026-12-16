@@ -19,7 +19,7 @@
   "turok": {"fps":10,"runs":[[539.25,40]],"title":"Turok","from":538.74,"to":543.26,"excerpt":[538.74,543.26]},
   "goemon": {"fps":8,"runs":[[543.8,35]],"title":"Goemon 5","from":543.72,"to":548.15,"excerpt":[543.72,548.15]},
   "blade": {"fps":8,"runs":[[549.03,40]],"title":"Blade & Barrel","from":549,"to":554.06,"excerpt":[549,554.06]},
-  "mother": {"source":"mother96","url":"https://mother4ever.net/videos-mother3/","credit":"MOTHER Forever · N64 1996","reportStart":627,"silent":true,"fps":20,"runs":[[0.06,37]],"title":"Mother 3","from":0,"to":1.935,"excerpt":[0,1.93],"stills":["fam12-15-mother3","fam12-15-mother4","fam12-15-mother5","fam12-15-mother2","fam12-15-mother1"]},
+  "mother": {"source":"mother96","url":"https://mother4ever.net/videos-mother3/","credit":"MOTHER Forever · N64 1996","reportStart":627,"silent":true,"fps":10,"runs":[[0,100]],"title":"Mother 3","from":0,"to":9.97,"excerpt":[0,9.97]},
   "zelda": {"source":"zelda96","url":"https://archive.org/details/1996-11-zelda-64-shoshinkai-1996-build","credit":"Hard4Games · November 1996","reportStart":636,"silent":true,"fps":16,"runs":[[0,135]],"title":"Zelda 64","from":0,"to":8.467,"excerpt":[0,8.46]},
   "timetrial": {"narrated":true,"source":"tv","fps":8,"runs":[[427.9,80]],"title":"Rev Limit · time trial","from":427.8,"to":438.4,"excerpt":[427.8,438.4]},
   "bomb": {"source":"tv","fps":24,"runs":[[719.27,75]],"title":"Super Bomberman 5","from":719.22,"to":722.45,"excerpt":[719.22,722.45],"narrated":true},

@@ -10,7 +10,7 @@ Walk between **27 publisher booths** and look at **79 games** across Nintendo 64
 
 ## Where to start
 
-- Visit [Mother 3](https://spaceworld.homerow.club/#game/mother-3) to see four shots in under two seconds. In [Zelda 64](https://spaceworld.homerow.club/#game/zelda-64), watch the chest in the final second. The scene never made it into *Ocarina of Time*.
+- Visit [Mother 3](https://spaceworld.homerow.club/#game/mother-3) to see the band and flying snake from Japanese television alongside four promo shots in a single slow-motion loop. In [Zelda 64](https://spaceworld.homerow.club/#game/zelda-64), watch the chest in the final second. The scene never made it into *Ocarina of Time*.
 - Look up at the [Mario Kart tournament](https://spaceworld.homerow.club/#tournament) and compare the overhead signs with the opening of [64 Mario Stadium](https://archive.org/details/64-19961128?start=76).
 - At [SETA’s golf station](https://spaceworld.homerow.club/#seta-golf), compare the abbreviated name with the catalogue and the final Japanese release. At [Kirby’s Air Ride](https://spaceworld.homerow.club/#game/kirbys-air-ride), follow the story of a project that never shipped on the N64.
 

@@ -386,14 +386,8 @@ try{
      await page.waitForFunction(id=>[...document.querySelectorAll('.crt-video')].some(v=>v.src.endsWith('/'+id+'.mp4')&&v.currentTime>.05&&!v.paused),id)
      await capture(id+'-clip')
      const film=page.locator('video[title="'+title+'"].crt-video')
-     if(id==='mother'){
-       await page.waitForFunction(()=>document.querySelector('.crt-video[title="Mother 3"]')?.ended)
-       await page.waitForTimeout(450)
-       await capture('mother-print')
-     }else{
-       assert.equal(await film.evaluate(v=>v.muted),true)
-       assert.equal(await film.evaluate(v=>v.videoWidth/v.videoHeight),4/3)
-     }
+     assert.equal(await film.evaluate(v=>v.loop&&v.muted),true)
+     assert.equal(await film.evaluate(v=>v.videoWidth/v.videoHeight),4/3)
      await page.locator('#action').click()
      assert.equal(await page.locator('#dialog h2').innerText(),title)
      await page.locator('#dialog .original[data-movie]').click()

@@ -165,7 +165,13 @@ const collections={
  soccer:[pageRef('vg01',33,'A hands-on report from the show, including the different camera angles.'),tv(454.7,'Konami’s own booth was across the aisle from Nintendo’s stations.'),pageRef('fg',26,'The opening photograph shows the soccer game on a row of CRTs.')],
  golf:[pageRef('swguide',12,'The top center listing describes the St Andrews demo in Nintendo’s own zone.'),rows,pageRef('vg01',31,'The report places golf among the titles at SETA’s stand.')],
  wonder:[wonderAd,pageRef('nms53',44,'The British coverage includes a player at the Wonder Project station.'),pageRef('vg02',13,'The German report illustrates this game alongside Konami’s soccer game.'),rows],
- mother:[floorPreviews,previewFilm('mother',560,'Four quick cuts at the recorded speed. The transfer’s audio track is blank. The television report includes the presenters’ voices.',1.9),pageRef('fam12',15,'Five scenes on this page supply the stills between passes of the short promotional film.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
+ mother:[
+   {id:'mother-edit',poster:560,video:'mother.mp4',demo:true,duration:10,
+    name:'Game Catalogue II + MOTHER Forever',date:'1996',ref:'½× · ⅓× · ⅕× · ¼×',url:tvURL+'?start=642',
+    caption:'This silent edit opens with the band and flying snake from the TV report, followed by four promo shots. The next two clips are the originals.'},
+   floorPreviews,
+   {...previewFilm('mother',560,'Four quick cuts at the recorded speed. The transfer’s audio track is blank. The television report includes the presenters’ voices.',1.9),demo:false},
+   pageRef('fam12',15,'Five scenes from Mother 3 in Famimaga 64.'),tv(634.5,'The same three machines are visible on a CRT below the video sign.'),pageRef('vg01',30,'The German report pairs the three machines with a crowd inside the hall in the game.'),pageRef('egm',3,'Look at the far right of the top strip for the room full of people.'),pageRef('egm',9,'The American magazine also printed the shot of the three machines.')],
  zelda:[
    previewFilm('zelda',562,'Look for the two icons in the upper right, then the chest at the end. The next source shows what the TV crew saw in the hall.',8.5),
    floorPreviews,

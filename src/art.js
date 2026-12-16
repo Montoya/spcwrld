@@ -52,6 +52,25 @@ export function sign(str,bg=white,fg=ink,aspect=5,italic=false){
  label(c,str,w/2,h*.48,h*.85,fg,w*.91,italic?'italic 900':'900')
  },true)
 }
+// Canvas signs live outside the DOM translation observer. Repaint the same
+// texture when the visitor switches languages so existing batches stay valid.
+const previewSigns=new Map()
+let translateTitle=text=>text
+export function translatePreviewSigns(translate){
+ translateTitle=translate
+ for(const redraw of previewSigns.values())redraw()
+}
+export function previewTitle(title){
+ const mat=paint('preview-title:'+title,1094,144,(c,w,h)=>{
+   const draw=()=>{
+     rect(c,white,0,0,w,h)
+     label(c,translateTitle(title),w/2,h*.48,h*.85,'#23242d',w*.91)
+   }
+   draw()
+   previewSigns.set(title,()=>{draw();mat.map.needsUpdate=true})
+ },true)
+ return mat
+}
 // Text transcribed from the five Game Boy listings in the foldout, p. 23.
 // The information cards on the back wall are visible at 12:33 in the TV report.
 const portableLabels={

@@ -251,3 +251,13 @@ test('Hudson pairs the two views across SETA',()=>{
  const gallery=evidenceFor({id:12,still:'18-bomb2'})
  for(const id of ['image1','plus37'])assert.match(gallery.find(item=>item.id===id).caption,/Bomberman/)
 })
+
+test('Mother 3 opens with the CRT edit and keeps both gallery recordings separate',()=>{
+ const clips=evidenceFor({key:'reel',chapter:'mother',still:560}).slice(0,3)
+ assert.equal(reels.mother.stills,undefined)
+ const files=clips.map(item=>(item.demo?'demos/':'references/')+item.video)
+ assert.deepEqual(files,['demos/mother.mp4','references/floor-previews.mp4','references/mother.mp4'])
+ assert.notEqual(sha(files[0]),sha(files[2]))
+ assert.ok(bytes(files[1]).includes('soun'))
+ assert.equal(Number((reelSize('mother')/reels.mother.fps).toFixed(1)),clips[0].duration)
+})

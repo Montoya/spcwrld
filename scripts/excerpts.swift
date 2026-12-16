@@ -26,7 +26,9 @@ let fm = FileManager.default
 try fm.createDirectory(at: directory, withIntermediateDirectories: true)
 let selected = CommandLine.arguments.dropFirst(3)
 for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name) {
-    let entry = reels[name]!
+    var entry = reels[name]!
+    // The CRT timeline is a separate edit built by scripts/mother.mjs.
+    if name == "mother" { entry = Entry(source:"mother96", excerpt:[0,1.93], silent:true) }
     // scripts/broadcast.mjs and scripts/retail.mjs handle these transfers.
     if entry.source == "stadium" || ["vgl","vgl-sfc","tetris"].contains(entry.input ?? "") { continue }
     var media: AVAsset = inputs[entry.source == "tv" ? 1 : 0]
@@ -98,7 +100,7 @@ for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name
         fatalError("Unexpected track count or duration in \(name)")
     }
     let size = try await picture[0].load(.naturalSize)
-    let folder = ["bass-report","floor-previews"].contains(name) ? URL(fileURLWithPath:"public/references") : directory
+    let folder = ["bass-report","floor-previews","mother"].contains(name) ? URL(fileURLWithPath:"public/references") : directory
     let output = folder.appendingPathComponent(name+".mp4")
     let data = try Data(contentsOf: temp)
     try data.write(to: output, options: .atomic)

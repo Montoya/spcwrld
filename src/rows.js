@@ -4,7 +4,7 @@ import {rowAssignments,titleFor,cornerPreviews} from './displays.js'
 import {portablePairs,olderBanks} from './paper.js'
 import {wordmark,railCard,transfer,printed} from './graphics.js'
 import {feature,chapters} from './archive.js'
-import {sign,white,ink,portableCard} from './art.js'
+import {sign,white,ink,portableCard,previewTitle} from './art.js'
 const pi=Math.PI,half=pi/2
 const bend=.116,diameter=.052
 const postBase=new CylinderGeometry(.47,.5,1,40)
@@ -63,11 +63,11 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
    const game=feature(key),title=titleFor(id)||game.title
    const info={...(isSfc&&title==='Bass Fishing No. 1'?feature('bass'):game),title,still:id,platform,...stream(id)}
    if(info.chapter==='mother'){
-     info.jp='マザー3   /   EarthBound 64'
+     info.jp='Video preview'
      info.refs=['m96','tv','fam','motherTV','next','rediscovery','timeline','vg','egm']
      info.text='Look for the stage, a desert chase, a forest path and three towering machines. These four shots flash by in under two seconds. A crew also filmed a crowded room on a CRT between the racing games. The Nintendo 64 version of Mother 3 was later cancelled.'
    }else if(info.chapter==='zelda'){
-     info.jp='ゼルダの伝説64'
+     info.jp='Video preview'
      info.refs=['z96','zManual','zCompare','report','tv','fam','next','nms','vg2']
      info.text='Look at the top right during the skeleton fight. The preview has just two icons, a bomb counter at 99 and a sword. The 1998 game added an action prompt and three item slots for the C buttons. Compare the two layouts in the gallery.'
    }else if(info.chapter==='trouble'){
@@ -100,7 +100,10 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      else panel(.13,2.441,.748,1.178,.143,wordmark(8.2))
    }
    box(0,2.264,.735,1.045,.159,.078,edge)
-   panel(0,2.262,.777,1.039,.146,sign(video?'ビデオ放映中':title,white,video?'#23242d':ink,7.6,!video))
+   const plaque=info.chapter==='mother'||info.chapter==='zelda'
+     ? previewTitle(title)
+     : sign(video?'ビデオ放映中':title,white,video?'#23242d':ink,7.6,!video)
+   panel(0,2.262,.777,1.039,.146,plaque)
    if(isSfc){
      box(.353,1.116,.665,.596,.107,.01,white)
      panel(.353,1.116,.673,.555,.0917,transfer('sfc'))
