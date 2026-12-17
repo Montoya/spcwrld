@@ -24,7 +24,7 @@ const stationNotes = {
   '17-konb': 'The exhibition guide lists this baseball game alongside Konami’s soccer, mahjong and Goemon projects. The early pictures show the series moving to a 3D field.',
   '17-goemon': 'The guide and Famimaga 64 identify Goemon 5 as a video exhibit. The covered console is an estimate based on other stations. The original playback equipment is unknown.',
   '17-tomgb': 'The television camera caught two high Game Boy monitors and two angled desks beneath TOMY’s light box. We use the Japanese retail game to show the race in motion.',
-  '16-mrc': 'Club Nintendo México saw the racer on video at Imagineer. The console under glass is an estimate. The screens use the period pictures until we can identify the film.',
+  '16-mrc': 'Club Nintendo México saw the racer on video at Imagineer. The console under glass is an estimate. The booth screens show AI reconstructions of six period screenshots. Some details are estimates.',
   '16-jleague': 'Imagineer’s football game shared a stand with baseball and motor racing. The guide and French preview show this early visit to a J.League pitch.',
   '13-mini': 'The 1996 guide places this Super Famicom game here at ASCII and in the Symbolic Zone. The retail clip follows a walk through town. The magazine photographs show the workshop and races.',
   '18-fish': 'Victor’s catalogue listing shows this Super Famicom fishing game. Compare the small printed scenes with the later recording.',

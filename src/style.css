@@ -58,8 +58,7 @@ body:has(.welcome[open]) #hud,.welcome .close{display:none}
 .welcome h2{margin:0}
 .welcome img{width:min(100%,358px);margin:auto}
 .welcome .eyebrow{text-align:center;margin:14px 0 22px;font-size:clamp(10px,2.7vw,12px)}
-.welcome-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
-.welcome-actions strong{font:italic 900 clamp(24px,5vw,32px) Barlow,sans-serif;letter-spacing:-.035em}
+.welcome-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
 .welcome-actions #start{min-width:38%;font-size:19px}
 .welcome-actions #start:hover{background:#ffe875}
 #start span{font-size:13px}
@@ -438,12 +437,13 @@ figure+.row, figure+.note{margin-top:0}
 #hud.captured #hints{display:none}
 
 .language-picker{display:flex;align-items:center;gap:7px;width:fit-content;margin:12px 0 16px}
-.welcome .language-picker{margin-inline:auto}
-.welcome .eyebrow:has(+.language-picker){margin-bottom:10px}
+.welcome-actions .language-picker{margin:0;max-width:56%}
+.welcome-actions .language-picker select{field-sizing:content;min-width:0;flex:1 1 auto}
+.welcome-actions .language-picker span{font-size:24px;line-height:1}
 .language-picker select{font:inherit;font-size:15px;color:#f1f5ff;color-scheme:dark;background:#1a2942;border:var(--border);padding:6px 10px;border-radius:8px;cursor:pointer}
 .language-picker select:focus-visible{outline:3px solid #43c2ff;outline-offset:3px}
 html:not(:lang(en)) :is(dialog,#bar,#action){overflow-wrap:anywhere}
-html:not(:lang(en)) :is(.welcome-actions,#bar div,.archive-strip){flex-wrap:wrap}
+html:not(:lang(en)) :is(#bar div,.archive-strip){flex-wrap:wrap}
 html:not(:lang(en)) :is(.eyebrow,.archive-label,small){letter-spacing:normal;text-transform:none}
 html:not(:lang(en)) .catalogue-search select{flex-basis:42%}
 html:not(:lang(en)) #hints{max-width:calc(100vw - 440px);white-space:normal}
@@ -469,5 +469,5 @@ html[dir=rtl] .close{float:left;margin-left:17px;margin-right:0}
 html[dir=rtl] .exhibit h2{margin-inline:0 28px}
 html[dir=rtl] .quick-program .list button::after{transform:rotate(-135deg)}
 html[dir=rtl] #action svg{transform:scaleX(-1)}
-html:is([dir=rtl],:lang(hi)) :is(h2,.welcome-actions strong){letter-spacing:normal;line-height:1.28;font-style:normal}
+html:is([dir=rtl],:lang(hi)) h2{letter-spacing:normal;line-height:1.28;font-style:normal}
 html:is([dir=rtl],:lang(hi)) :is(.catalogue-grid small,.eyebrow,.archive-label,.date){letter-spacing:normal;line-height:1.45}

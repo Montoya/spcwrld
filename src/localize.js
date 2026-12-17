@@ -64,7 +64,7 @@ export async function initLanguage() {
   window.addEventListener('languagechange',()=>{ if (!preference) apply() })
 }
 
-export function languagePicker(container) {
+export function languagePicker() {
   const label = document.createElement('label')
   label.className = 'language-picker'
   label.innerHTML = '<span aria-hidden="true">🌐</span><select aria-label="Language"></select>'
@@ -83,5 +83,5 @@ export function languagePicker(container) {
     try { localStorage.setItem(storageKey,preference) } catch { /* Use this selection for the tab */ }
     await apply()
   }
-  container.after(label)
+  return label
 }

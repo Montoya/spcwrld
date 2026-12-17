@@ -7,7 +7,7 @@ const half=Math.PI/2
 
 // These exceptions to the common stand follow photographs. The miniature
 // control layouts, rigging and measurements are approximate.
-export function exhibitionStands(b,kit,surface,stream,halo){
+export function exhibitionStands(b,kit,surface,stream,halo,glass){
  const {box,pole,round,rod,local,block,stop,panel,shadow}=b
  function stool(x,z,y=.52){
  pole(x,.04,z,.49,.064,'#848e9b')
@@ -16,7 +16,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
  pole(x,y+.044,z,.461,.046,'#fcf2d6')
  shadow(x,z,.86,.86)
  }
- function counter(x,y,z,id,w=1,platform='n64'){
+ function counter(x,y,z,id,w=1,platform='n64',face){
  // Keep the contact shadow on the floor, outside the raised CRT's frame.
  shadow(x,z,w*2.1,2)
  local(x,y,z,0,()=>{
@@ -29,7 +29,7 @@ export function exhibitionStands(b,kit,surface,stream,halo){
   local(0,0,0,0,()=>{
    round(0,0,-.27,w*1.25,w*1.01,.505,dark?'#1b1d25':'#c9cbd2')
    box(0,0,-.011,w*1.047,w*.796,.048,'#262837')
-   surface(0,0,.016,w,id)
+   surface(0,0,.016,w,id,{face})
    for(const s of [-1,1])for(let i=0;i<7;i++)box(s*w*.43+i*.011-.035,-w*.445,-.013,.006,.054,.014,'#656b77')
   },1,-.735)
   const lip=w*.38
@@ -128,9 +128,10 @@ export function exhibitionStands(b,kit,surface,stream,halo){
   const [id,platform,title]=publisherDisplays[1][i]
   round(a,1.572,-2.384,1.526,3.11,.71,'#d3cfc7')
   box(a,2.155,-2.034,1.13,.897,.082,'#22212e')
-  surface(a,2.156,-1.986,1.042,setaUpper[i])
+  const face=i<2?glass:undefined // Ikazuchi and Morita, both screens per station
+  surface(a,2.156,-1.986,1.042,setaUpper[i],{face})
   panel(a,1.613,-1.982,1.187,.181,sign(title,white,ink,6.25))
-  counter(a,1.11,-1.294,id,.822,platform)
+  counter(a,1.11,-1.294,id,.822,platform,face)
   exhibit(p,i,a,-.44)
  }
  // The guide lists a second shogi title. Put its catalogue card over the

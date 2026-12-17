@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {pathFor} from './displays.js'
+import {cabinetPicture} from './displays.js'
 import {device} from './quality.js'
 export const ink='#122665', white='#fffcee', red='#ee3035', yellow='#ffca16', blue='#1252ce', green='#13ab6d'
 export const colors=[red,yellow,green,blue]
@@ -177,7 +177,7 @@ export function radial(kind){
  if(kind==='halo')m.blending=T.AdditiveBlending
  return m
 }
-// Documentary images only. Keep the screen dark if a local image fails.
+// Keep the screen dark if a local image fails.
 export function still(id,url,defer=false){
  const key='document:'+id
  if(!cache.has(key))cache.set(key,new T.MeshBasicMaterial({color:0x111217}))
@@ -199,7 +199,7 @@ export function requestStill(m,id,url){
  if(m.map)return
  m.map=t;m.color.set(0xffffff);m.needsUpdate=true
  }
- img.src=url||pathFor(id)
+ img.src=url||cabinetPicture(id)
 }
 // Structural signs observed in the Japanese broadcast. None of these
 // painted panels is used for a CRT picture.

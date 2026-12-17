@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {tubeFace,tubePicture} from './tube.js'
 import {publisherWalls} from './publisher-walls.js'
 import {exhibitionStands} from './stands.js'
 import {buildRows} from './rows.js'
@@ -98,10 +99,12 @@ export function createWorld(){
  })
  }
  }
- function surface(x,y,z,width,id){
+ const glass=tubeFace()
+ function surface(x,y,z,width,id,{tubesPerSide=1,face}={}){
    const p=point(x,y,z+.005)
-   const material=still(id,undefined,true)
-   panel(x,y,z,width,width*.75,material)
+   const material=tubePicture(still(id,undefined,true),reelFor(id),tubesPerSide)
+   if(face)item(face,x,y,z,width,width*.75,width,material)
+   else panel(x,y,z,width,width*.75,material)
    screens.push({p,n:point(x,y,z+1.005).sub(p),id,width,material,...stream(id)})
  }
  function stream(id){
@@ -109,12 +112,12 @@ export function createWorld(){
    if(!chapters[chapter])return {}
    return {chapter,clip:chapters[chapter][3]??0}
  }
- function crt(x,y,z,width,id){
+ function crt(x,y,z,width,id,face){
  // Deep dark CRT cases with rounded mouldings and an inset four-to-three tube.
  const h=width*.75
  round(x,y,z-width*.38,width*1.23,h*1.32,width*.73,'#232329')
  round(x,y,z-width*.018,width*1.081,h*1.125,width*.072,'#101018')
- surface(x,y,z+.031,width,id)
+ surface(x,y,z+.031,width,id,{face})
  for(let i=0;i<6;i++)box(x+width*.566,y+h*(i*.05-.16),z-.008,width*.048,.011,.025,'#090914')
  box(x+width*.46,y-h*.583,z-.006,.031,.013,.02,'!#85e87a')
  }
@@ -215,7 +218,7 @@ export function createWorld(){
  }
  })
  }
- const stands=exhibitionStands(b,kit,surface,stream,halo)
+ const stands=exhibitionStands(b,kit,surface,stream,halo,glass)
  const walls=publisherWalls(b,kit,surface,stream,stands.counter,pedestal,riggingKit,hanger)
  function publisher(p){
  const {id,w,x,z,dir}=p
@@ -269,7 +272,7 @@ export function createWorld(){
  const front=-1.51+.66/2,picture=front+.028,bezel=picture+.026
  box(0,(5.27+1.276)/2,-1.51,5.76,5.27-1.276,.66,'#1b2343')
  box(0,.638,-1.51,5.76,1.276,.66,'#d04928')
- surface(0,3.056,picture,4.48,idImage)
+ surface(0,3.056,picture,4.48,idImage,{tubesPerSide:2})
  // The thin dividers meet at the middle and terminate at the frame.
  // Avoid overlapping coplanar faces over the moving picture.
  for(const s of [-1,1]){
@@ -288,7 +291,7 @@ export function createWorld(){
    box(a,4.216,-2.252,2.982,2.19,.242,'!#f7f5ed')
    panel(a,4.216,-2.12,2.604,1.636,printed('imagineer',2.604/1.636,'#f7f5ed'))
  }
- crt(a,1.86,-2.037,1.26,idImage)
+ crt(a,1.86,-2.037,1.26,idImage,glass)
  panel(a,1.025,-1.691,1.59,.143,sign(title,white,ink,8,true))
  if(i===3)panel(a,2.81,-2.63,1.698,.21,sign('魔法聖紀エルテイル',white,ink,8.09))
  }

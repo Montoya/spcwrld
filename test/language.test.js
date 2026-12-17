@@ -27,7 +27,7 @@ test('language preferences respect order, script, region and manual selection',(
 test('every language covers the welcome, releases, floor notes and archive',()=>{
   const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8')
   const intro=main.split('function welcome(){')[1].match(/<p>(.*?)<\/p>/)[1]
-  const required=new Set([intro,"Let's-a go!",'Start','Floor map','Language','Game index','Sources and further reading'])
+  const required=new Set([intro,'Start','Floor map','Language','Game index','Sources and further reading'])
   const subjects=loadFloor().targets.map(target=>target.info).concat([{key:'hall'},{key:'catalogue'}])
   for(const subject of subjects){
     required.add(stationNote(subject))

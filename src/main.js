@@ -1,3 +1,4 @@
+import {reconstructed} from './reconstructions.js'
 import './style.css'
 import {initLanguage,languagePicker} from './localize.js'
 import * as T from 'three'
@@ -209,7 +210,7 @@ function help(){
  <p>${link(import.meta.env.BASE_URL+'NOTICE.txt','License scope and third-party notices')}</p>
  ${comparison('hall')}${refs(Object.keys(sources))}
  <div class="references">${films.filter(f=>f.type!=='Reading').map(f=>link(f.url||'https://www.youtube.com/watch?v='+f.id,f.name)).join('')}</div>`)
- languagePicker($('main h2'))
+ $('main h2').after(languagePicker())
  $('#narration').onchange=e=>{narration=e.target.checked}
  $('#tour').onclick=openMap;$('#visitStage').onclick=()=>go(2);$('#visitPress').onclick=()=>go(40)
 }
@@ -254,6 +255,7 @@ function inspect(){
    const credit=cue==='mother'?link(sources.tv[1]+'?start=642',sources.tv[0])+link(source.url,source.credit):source?.credit?link(recordingURL(source),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
    const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
+   const hasRedraw=sequenceFor(t.still).some(id=>reconstructed.has(id))
    if(source?.source==='stadium'){
      detail+='<p class="note">This CRT plays '+cutTimes(source)+' from the 28 November broadcast with its original TV audio. The voices belong to the program. The theater shows the full episode.</p>'
    }else if(individual){
@@ -262,9 +264,10 @@ function inspect(){
      actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
      const note=cue==='mother'?null:cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':which?'The CRT retains the Japanese TV commentary. Watch the full segment in the theater.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
      if(note)detail+='<p class="note">'+note+'</p>'
-   }else{
+   }else if(!hasRedraw){
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
    }
+   if(hasRedraw&&gameID!=='16-mrc')detail+='<p class="note">This display includes AI reconstructions of printed screenshots. Some details are estimates.</p>'
    if(retail){
      detail+='<p class="note">On request, this CRT plays '+link(watchURL(retail),retail.author+'’s recording')+' of the Japanese Game Boy release on YouTube. Choose 1996 stills to return to the printed images.</p>'
    }
@@ -472,9 +475,9 @@ function captureMouse(){
 function welcome(){
  show(`<h2><img src="./signs/spaceworld96.svg" alt="Nintendo 64 Space World ’96" width="358" height="84"></h2>
  <div class="eyebrow">Makuhari Messe · Nov 22–24, 1996</div>
- <p>This is a virtual re-creation of the Space World '96 expo. It was built from videos, magazine clippings, and eyewitness accounts of the show. You can walk around and experience it like you were there! You can also interact with each game to learn more information about it and see the source material.</p>
- <div class="welcome-actions"><strong>Let's-a go!</strong><button class="btn primary" id="start" autofocus>Start <span aria-hidden="true">▶</span></button></div>`,'welcome')
- languagePicker($('.welcome .eyebrow'))
+ <p>This is a virtual re-creation of the Space World '96 expo in Japan. It was built from videos, magazine clippings, and eyewitness accounts of the show. You can walk around and experience it like you were there! You can also interact with each game to learn more information about it and see the source material.</p>
+ <div class="welcome-actions"><button class="btn primary" id="start" autofocus>Start <span aria-hidden="true">▶</span></button></div>`,'welcome')
+ $('.welcome-actions').prepend(languagePicker())
  $('#start').onclick=e=>{
    close()
    if(e.pointerType==='mouse'||(!e.pointerType&&matchMedia('(pointer:fine)').matches))captureMouse()

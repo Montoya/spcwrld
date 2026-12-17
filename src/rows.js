@@ -100,9 +100,7 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
      else panel(.13,2.441,.748,1.178,.143,wordmark(8.2))
    }
    box(0,2.264,.735,1.045,.159,.078,edge)
-   const plaque=info.chapter==='mother'||info.chapter==='zelda'
-     ? previewTitle(title)
-     : sign(video?'ビデオ放映中':title,white,video?'#23242d':ink,7.6,!video)
+   const plaque=video?previewTitle(title):sign(title,white,ink,7.6,true)
    panel(0,2.262,.777,1.039,.146,plaque)
    if(isSfc){
      box(.353,1.116,.665,.596,.107,.01,white)
@@ -140,9 +138,10 @@ export function buildRows(b,stands,crt,surface,stream,pedestal,halo,plant){
        crt(mid,1.702,.751,1.059,still)
        if(i%2===0)panel(x+bay,2.387,.699,1.15,.166,wordmark(6.92))
        box(mid,2.212,.743,1.038,.121,.079,edge)
-       panel(mid,2.212,.785,.892,.113,sign('ビデオ放映中',white,'#23242d',7.6))
+       const title=chapters[media.chapter][0]
+       panel(mid,2.212,.785,.892,.113,previewTitle(title))
        panel(mid+.321,1.015,.517,.596,.107,wordmark())
-       stop(mid,1.05,{...feature('corner'),still,title:chapters[media.chapter][0],
+       stop(mid,1.05,{...feature('corner'),still,title,
          platform:'video',...media},4.45)
      }
      for(const side of [-1,1]){
