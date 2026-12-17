@@ -203,9 +203,13 @@ try{
  const game=await page.context().newCDPSession(page)
  const touch=(type,touchPoints)=>game.send('Input.dispatchTouchEvent',{type,touchPoints})
  const finger={x:pad.x+pad.width/2,y:pad.y+3}
- await touch('touchStart',[finger])
+ await touch('touchStart',[{x:finger.x,y:pad.y+pad.height/2}])
+ await page.waitForTimeout(800)
+ assert.equal(await page.evaluate(()=>getSelection().isCollapsed),true)
+ await touch('touchMove',[finger])
  await page.locator('#action').waitFor({state:'visible'})
  await touch('touchEnd',[])
+ await page.waitForFunction(()=>!document.querySelector('#stick div').style.transform)
  assert.match(await page.locator('#action').innerText(),/64DD/)
  console.log('Touch walk reached the 64DD')
  }else{

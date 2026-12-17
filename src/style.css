@@ -16,7 +16,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #43c2ff;outline-offset:3p
 svg{width:21px;height:21px;stroke-width:2.1;flex-shrink:0}
 #world,#hud,#load,#theater{position:fixed;inset:0;width:100%;height:100%}
 #world{display:block;outline:0;touch-action:none}
-#hud{pointer-events:none;user-select:none;background:linear-gradient(#060a1dd4,transparent 22%,transparent 78%,#02071b8a)}
+#hud{pointer-events:none;-webkit-user-select:none;user-select:none;background:linear-gradient(#060a1dd4,transparent 22%,transparent 78%,#02071b8a)}
 #hud button,#stick{pointer-events:auto}
 header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:max(var(--pad),env(safe-area-inset-top));left:max(var(--pad),env(safe-area-inset-left));right:max(var(--pad),env(safe-area-inset-right))}
 .brand{filter:drop-shadow(0 3px 4px #040920a1);max-width:calc(100% - 204px)}
@@ -47,8 +47,14 @@ kbd{font:500 13px var(--mono);text-align:center;min-width:23px;line-height:22px;
 #action kbd{background:var(--gold);color:#131727}
 #action:hover{background:#15294b}
 #stick,#swipe{display:none}
+#stick,#stick div{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #stick{width:124px;height:124px;left:max(28px,env(safe-area-inset-left));bottom:max(33px,env(safe-area-inset-bottom));touch-action:none;background:#0e152b44;border:2px solid #ffffff77;border-radius:50%;box-shadow:inset 0 0 30px #0b103455}
-#stick div{background:#f5f6ff77;border:2px solid #ffffffe0;box-shadow:0 2px 10px #0003;width:51px;height:51px;border-radius:50%}
+#stick div{
+ width:51px;height:51px;border-radius:50%;border:2px solid #a9b4cc66;
+ background:repeating-radial-gradient(circle,transparent 0 4px,#fff9 5.5px,#27304b55 7px,transparent 7.5px) padding-box,
+  linear-gradient(#f5f6ffaa,#d7dcf277);
+ box-shadow:inset 0 -2px 3px #20294444,0 2px 10px #0003
+}
 #swipe{right:24px;align-items:center;gap:8px;padding:10px;border-radius:12px;font-weight:700;font-size:14px}
 dialog{color:inherit;background:#10192b;max-width:min(92vw,590px);width:100%;max-height:90dvh;overflow:auto;border:var(--border);border-radius:21px;box-shadow:0 25px 100px #0007;padding:0;scrollbar-width:thin;scrollbar-color:#65759a #12192e}
 dialog::backdrop{background:#050a1cb5;backdrop-filter:blur(6px)}

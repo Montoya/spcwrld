@@ -523,7 +523,9 @@ document.addEventListener('pointerlockchange',()=>{
  }
 })
 document.addEventListener('pointerlockerror',unavailable)
+stick.oncontextmenu=e=>e.preventDefault()
 stick.onpointerdown=e=>{
+ e.preventDefault()
  if(thumb!==null)return
  tv.activate();thumb=e.pointerId;stick.setPointerCapture(thumb);stick.onpointermove(e)
 }
