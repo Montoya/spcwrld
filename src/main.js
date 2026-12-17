@@ -1,4 +1,3 @@
-import {reconstructed} from './reconstructions.js'
 import './style.css'
 import {initLanguage,languagePicker} from './localize.js'
 import * as T from 'three'
@@ -255,7 +254,6 @@ function inspect(){
    const credit=cue==='mother'?link(sources.tv[1]+'?start=642',sources.tv[0])+link(source.url,source.credit):source?.credit?link(recordingURL(source),source.credit):chapter?link(clips[which][1]+'?start='+Math.floor(seconds),clips[which][2]+' · '+stamp(seconds)):link(still.url,still.name+' · '+still.ref)
    const pages=print.slice(individual?0:1).map(item=>link(item.url,item.name+' · '+item.ref)).join('')
    detail+='<figure><img width="152" src="'+pathFor(t.still)+'" alt="Archival frame of '+headline+'"><figcaption><small>'+type+'</small><p>'+headline+'</p>'+credit+'</figcaption></figure>'
-   const hasRedraw=sequenceFor(t.still).some(id=>reconstructed.has(id))
    if(source?.source==='stadium'){
      detail+='<p class="note">This CRT plays '+cutTimes(source)+' from the 28 November broadcast with its original TV audio. The voices belong to the program. The theater shows the full episode.</p>'
    }else if(individual){
@@ -264,10 +262,9 @@ function inspect(){
      actions+='<button class="btn '+(actions?'':'primary')+'" id="screening">Watch in the theater</button>'
      const note=cue==='mother'?null:cue==='zelda'?'This 8.5-second transfer has no audio. For the broadcast with sound, watch the Japanese report in the theater.':which?'The CRT retains the Japanese TV commentary. Watch the full segment in the theater.':'The footage comes from a Japanese preview tape. The exact feed at this station is unknown.'
      if(note)detail+='<p class="note">'+note+'</p>'
-   }else if(!hasRedraw){
+   }else{
      detail+='<p class="note">'+(length>1?'This screen cycles through period screenshots. The sequence and timing are reconstructed.':'Only one verified picture is available for this screen. It stays still.')+'</p>'
    }
-   if(hasRedraw&&gameID!=='16-mrc')detail+='<p class="note">This display includes AI reconstructions of printed screenshots. Some details are estimates.</p>'
    if(retail){
      detail+='<p class="note">On request, this CRT plays '+link(watchURL(retail),retail.author+'’s recording')+' of the Japanese Game Boy release on YouTube. Choose 1996 stills to return to the printed images.</p>'
    }

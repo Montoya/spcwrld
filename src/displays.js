@@ -1,4 +1,3 @@
-import {reconstructed} from './reconstructions.js'
 import reels from './reels.json' with {type:'json'}
 import {sequenceFor,olderBanks,portablePairs} from './paper.js'
 // Each entry identifies one documentary still. Numbers are VHS timecodes in
@@ -72,13 +71,9 @@ export const partnerScreens={
 // Keep the order of four consecutive excerpts on Nintendo's November tape.
 export const cornerPreviews=[477,492,505.4,515]
 export const hudsonUpper=['tv-bomb-56','fam11-86-train3','mex97-31-bida1','fam11-86-train5','tv-bomb-65']
-export const twistWall=['mex97-29-cham1','17-cham','mex97-29-cham2']
+export const twistWall=['mex97-29-cham1','17-cham','nms53-54-cham1']
 export const fileFor=id=>(typeof id==='number'?'vhs-':/^\d+-/.test(id)?'guide-':'')+id+'.jpg'
 export const pathFor=id=>(import.meta.env?.BASE_URL||'./')+'screens/'+fileFor(id)
-// Keep the source viewer and credits on the unaltered print extracts.
-export const cabinetPicture=id=>reconstructed.has(id)
- ? (import.meta.env?.BASE_URL||'./')+'reconstructions/'+fileFor(id)
- : pathFor(id)
 export const stageStill=85,kemcoStill=553,humanStill='vg01-31-human2'
 export const setaUpper=['fam13-126-ika1','mex97-26-shogi1',null,410,'mex97-24-wild2']
 export const uprightBank=[

@@ -1,4 +1,3 @@
-import {reconstructed} from '../src/reconstructions.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
@@ -6,7 +5,7 @@ import {readFileSync,existsSync} from 'node:fs'
 import {publisherMarks,signFile} from '../src/graphics.js'
 import {booths,stadiumCue,stadiumExcerpt} from '../src/archive.js'
 import {logoList} from '../scripts/catalogue.mjs'
-import {allStills,reelFor,fileFor,cabinetPicture,titleFor,stations,setaUpper,filmCuts} from '../src/displays.js'
+import {allStills,reelFor,fileFor,pathFor,titleFor,stations,setaUpper,filmCuts} from '../src/displays.js'
 import {comparisonsFor} from '../src/recordings.js'
 import {shopChapters,shopEnds,shopFilm,shopURL,films} from '../src/archive.js'
 import {sequenceFor,printFrame,printSets,portablePairs} from '../src/paper.js'
@@ -37,13 +36,11 @@ test('link previews use the published entrance image at its actual size',()=>{
  assert.deepEqual(size,[1200,630])
  assert.deepEqual(size,[Number(meta['og:image:width']),Number(meta['og:image:height'])])
 })
-test('Cabinets use reconstructed frames while the archive keeps the scans',()=>{
- for(const id of reconstructed){
-   const source=imageURL({poster:id})
-   assert.equal(source,'./screens/'+fileFor(id))
-   assert.notEqual(sha(cabinetPicture(id)),sha(source))
+test('printed frames use the same original scans as the archive',()=>{
+ for(const id of printSets.flat()){
+   assert.equal(pathFor(id),'./screens/'+fileFor(id))
+   assert.equal(pathFor(id),imageURL({poster:id}))
  }
- assert.equal(cabinetPicture('16-jleague'),imageURL({poster:'16-jleague'}))
 })
 test('every documentary image is available and all starting pictures are distinct',()=>{
  const primary=new Set(allStills)

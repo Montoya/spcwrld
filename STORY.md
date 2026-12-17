@@ -142,13 +142,17 @@ For some other games, I could only find images in magazines of what was shown, a
 
 ![A blue and yellow car alongside a red car in the original Club Nintendo México scan](public/screens/mex97-23-mrc2.jpg)
 
-This didn’t look great when displayed alongside the video clips throughout the space. A tiny photo from an old magazine scanned at medium quality really couldn’t be expected to do much better! So, as much as this project is about accuracy, I decided to take some artistic license and ask Codex to generate new images based on the scans wherever the existing images were too grainy, blurry, or incomplete. Here’s the new image for this example:
+Now imagine walking up to a TV and seeing this image blown up to fill the screen. It looked pretty bad! So I asked Codex to use image generation to take its best guess at what the screenshot looked like before it was printed in a magazine. I was so happy with how the 6 screenshots of Multi Racing Championship came out that I had it do the same thing for another 66 screenshots.
 
-![The reconstructed race with a speedometer reading 190](public/reconstructions/mex97-23-mrc2.jpg)
+Here’s the AI-generated version of the screenshot above. See if you can tell me how fast the car is going.
 
-The bottom of the speedometer is cut off in the scan. If you want to know how fast the car was going, I wouldn’t cite my website as proof that it was going 190 km/h.
+![Discarded AI reconstruction of Multi Racing Championship showing a speed of 190](article-images/multi-racing-ai-example.png)
 
-This isn’t perfect, but I was happy enough with the results for Multi Racing Championship that I had Codex do this for another 66 screenshots. While they aren’t totally accurate, I kept the scans so you can [compare them to the source material for yourself](SCREENSHOTS.md).
+190 km/h, right? Now scroll back up and take a look at the original scan. The bottom of the speedometer is cut off. Where did that number come from?
+
+Well, that’s the problem. I went through the images and found way too many inaccuracies. And here I was spending all this time trying to figure out if there were TVs on the other side of a row of cabinets, only to turn around and make stuff up to put on the TVs!
+
+So I took all 72 of the AI-generated screenshots out of the virtual show and went back to the original scans. As bad as some of them look, I’d much rather show you exactly what I found.
 
 ## Now let’s make the picture quality worse
 
