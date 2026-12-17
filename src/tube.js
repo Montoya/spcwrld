@@ -22,7 +22,8 @@ export function tubeFace(){
 const filmedScreens=new Set(['bomb','gallery','mother','sumo96'])
 export function tubePicture(material,chapter,tubesPerSide=1){
  if(!filmedScreens.has(chapter)){
-   material.defines={...material.defines,TUBE_GRID:tubesPerSide.toFixed(1)}
+   material.defines={...material.defines,TUBE_GRID:tubesPerSide.toFixed(1),
+     TUBE_CURVE:chapter==='stage'?0.006:0.032}
    material.onBeforeCompile=tubeShader
  }
  return material
@@ -38,12 +39,12 @@ function tubeShader(shader){
  shader.fragmentShader='varying vec3 tube;\nuniform mat3 mapTransform;\n'+shader.fragmentShader
    .replace('#include <map_fragment>',`
      #ifdef USE_MAP
-       // Imagineer's four tubes share a frame. Bend each quadrant around
+       // The stage and Imagineer each share a frame. Bend each quadrant around
        // its own center, then map it back into the same part of the reel.
        vec2 gridUV = tube.xy * TUBE_GRID;
        vec2 cell = min(floor(gridUV), vec2(TUBE_GRID - 1.0));
        vec2 p = (gridUV - cell) * 2.0 - 1.0;
-       vec2 bent = p * (1.0 - tube.z * 0.032 * (1.0 - p.yx * p.yx));
+       vec2 bent = p * (1.0 - tube.z * TUBE_CURVE * (1.0 - p.yx * p.yx));
        vec2 pictureUV = 0.5 + 0.5 * bent;
        vec2 frameUV = (cell + pictureUV) / TUBE_GRID;
        vec2 sampleUV = (mapTransform * vec3(frameUV, 1.0)).xy;

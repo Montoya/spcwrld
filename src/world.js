@@ -203,9 +203,11 @@ export function createWorld(){
  function rig(x,z){
  const base=z>18?1.14:0
  local(x,base,z,half,()=>{
- box(0,8.25,0,13.2,3.4,.23,ink)
+ // Leave the center open so a solid backing can't fight the print at long range.
  for(const s of [-1,1]){
- panel(0,8.25,s*.123,13,3.24,banner(),s===1?0:pi)
+ box(0,8.25+s*1.66,0,13.2,.08,.23,ink)
+ box(s*6.55,8.25,0,.1,3.24,.23,ink)
+ panel(0,8.25,s*.115,13,3.24,banner(),s===1?0:pi)
  hanger(s*5.7,9.88,.05,dark,base)
  box(s*5.7,10.45,0,.094,.056,.41,steel)
  }
@@ -333,7 +335,7 @@ export function createWorld(){
  box(0,.404,4.56,22.983,.787,.031,'#1c397c')
  box(0,4.35,.5,11.61,6.72,.45,charcoal)
  panel(0,4.35,.74,11.2,6.3,sign('',charcoal))
- surface(0,4.35,.75,8.4,stageStill)
+ surface(0,4.35,.75,8.4,stageStill,{tubesPerSide:2})
  truss(0,9.25,0,24)
  panel(0,8.34,.56,14,1.25,banner('stage'))
  for(let i=-5;i<=5;i++){

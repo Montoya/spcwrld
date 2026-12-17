@@ -266,3 +266,10 @@ test('the map and the scene keep hardware stops intact',()=>{
  }
  assert.ok(floor.scene.children.some(x=>x.geometry?.name==='Suspended controller shell'&&x.geometry.index.count/3>50000))
 })
+
+test('the stage filters four quadrants with gentler curvature than cabinet CRTs',()=>{
+ const stage=screens.find(s=>s.chapter==='stage').material.defines
+ const cabinet=screens.find(s=>s.material.defines?.TUBE_GRID==='1.0').material.defines
+ assert.equal(stage.TUBE_GRID,'2.0')
+ assert.ok(stage.TUBE_CURVE>0&&stage.TUBE_CURVE<cabinet.TUBE_CURVE)
+})
