@@ -1,5 +1,5 @@
 import { hudsonBalloons } from './hudson.js'
-import { paint, sign, white, ink } from './art.js'
+import { paint, sign, titleCard, white, ink } from './art.js'
 import { printed, wordmark, transfer, header } from './graphics.js'
 import { partnerScreens, publisherDisplays, twistWall, hudsonUpper, humanStill } from './displays.js'
 
@@ -273,7 +273,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     box(0, .992, -.843, .936, .046, .684, white)
     box(0, .057, -.843, .916, .114, .663, charcoal)
     kit.display(0, 1.032, -.842, false, false)
-    panel(0, .801, -.518, .779, .158, sign('ビデオ放映中', white, ink, 4.93))
+    panel(0, .801, -.518, .779, .158, titleCard(publisherDisplays[p.id][0][2], white, ink, 4.93))
     shadow(0, -.843, 1.928, 1.716)
     station(p, 0, 0)
     // Leave the photographed sumo bay intact. The SFC positions are inferred.
@@ -413,7 +413,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     panel(x, labelY, front + .024, .938, .166, badge ? sign(badge, ink, white, 5.65) : wordmark(5.65))
     monitor(x, y, w, id)
     const labelW = Math.max(1.42, w + .28)
-    panel(x, y - w * .375 - .219, front + .024, labelW, .174, sign(title, white, ink, labelW / .174))
+    panel(x, y - w * .375 - .219, front + .024, labelW, .174, titleCard(title, white, ink, labelW / .174))
     if (controls) local(x, 0, -2.429, 0, () => pedestal(platform, id, title, i))
     station(p, i, x)
   }
@@ -421,7 +421,6 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
   function victor(p) {
     partitions(p, 2.99, '#254787', [-3.26, -.38, 1.65, 3.69], 4.09, .69)
     set(p, 0, -1.82, 1.76, 1.89)
-    panel(-1.82, .714, front + .025, 1.36, .18, sign('ビデオ放映中', ink, white, 7.56))
     printPanel(-4.342, 1.848, 1.44, 1.42, 'victor-film')
     printPanel(.638, 1.63, 1.105, 2.06, 'victor-fishing')
     set(p, 1, 2.67, 1.27, 1.98, true)
@@ -481,7 +480,6 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
     set(p, 0, 0, 1.422, 2.013, true)
     set(p, 1, -3.201, 1.452)
     set(p, 2, 3.201, 1.336)
-    panel(-3.201, .873, front + .024, 1.36, .18, sign('ビデオ放映中', ink, white, 7.56))
     printPanel(-1.564, 1.906, 1.171, 1.426, 'wonder-ad')
     printPanel(1.564, 1.906, 1.117, 1.101, 'dragon-quest-card')
   }
@@ -524,7 +522,7 @@ export function publisherWalls(b, kit, surface, stream, counter, pedestal, { tru
       monitor(x, 2.195, [.51, .555, .643][i], id)
       const heading = i ? sign('スーパーファミコン', ink, white, 5.62) : wordmark(5.62)
       panel(x, 2.618, front + .022, .59, .105, heading)
-      panel(x, 1.773, front + .022, .704, .113, sign(name,white,ink,6.23))
+      panel(x, 1.773, front + .022, .704, .113, titleCard(name,white,ink,6.23))
       if (i) local(x, 0, -2.429, 0, () => pedestal(platform, id, name, i))
       station(p, i, x)
     }

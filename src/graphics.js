@@ -1,4 +1,4 @@
-import {paint,white,ink,sign} from './art.js'
+import {paint,white,ink,titleCard} from './art.js'
 
 // Scans of PRINTED signs and catalogue listings. See scripts/graphics.json
 // for page, rotation and crop. Never used to generate gameplay imagery.
@@ -159,5 +159,5 @@ export function header(id,ratio){
 const titles={kart:'kart',baseball:'baseball',soccer:'perfect'}
 export function railCard(key,title){
  if(titles[key])return printed(titles[key],1.72,key==='soccer'?'#111014':white)
- return sign(title,white,ink,2.6,true)
+ return titleCard(title,white,ink,2.6,true)
 }

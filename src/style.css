@@ -426,14 +426,21 @@ figure+.row, figure+.note{margin-top:0}
 .stream-notice{position:absolute;bottom:100%;left:0;width:100%;font-size:clamp(12px,2.2cqw,15px);color:#ecf2ff;background:#0b1023df;padding:8px 12px;line-height:1.3;text-align:center}
 .stream-notice button{text-decoration:underline;text-underline-offset:3px;color:#ffda39}
 @media(max-height:450px){.stream-notice{bottom:auto;top:0}}
-#lockTip{
+#lockTip,#padTip{
  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
  pointer-events:none;padding:14px 21px;border:var(--border);border-radius:13px;
  background:#070d1deb;box-shadow:0 5px 26px #0003;font-size:clamp(16px,1.34vw,21px);font-weight:700;
  width:max-content;max-width:90vw;text-align:center;animation:lock-note 2.3s both
 }
+#padTip{
+ inset:auto 0 max(94px,calc(env(safe-area-inset-bottom) + 76px));margin:auto;
+ transform:none;color:white;font-size:16px;padding:10px 16px
+}
+body:has(dialog[open]) #padTip{bottom:max(14px,env(safe-area-inset-bottom))}
+.gamepad #action kbd,.gamepad #leave kbd{display:inline-block}
+.gamepad #swipe{display:none}
 @keyframes lock-note{0%,78%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion: reduce){#lockTip{animation:none}}
+@media(prefers-reduced-motion: reduce){#lockTip,#padTip{animation:none}}
 #hud.captured #hints{display:none}
 
 .language-picker{display:flex;align-items:center;gap:7px;width:fit-content;margin:12px 0 16px}

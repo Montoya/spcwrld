@@ -1,3 +1,4 @@
+import {gamepadReader} from './gamepad.js'
 import './style.css'
 import {initLanguage,languagePicker} from './localize.js'
 import * as T from 'three'
@@ -561,9 +562,75 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
 const down=(...codes)=>Number(codes.some(c=>keys.has(c)))
-function walk(dt){
+const readPad=gamepadReader()
+const hints=$('#hints')
+const defaultHints=[...hints.children]
+let padMoving=false,padIndex,padTimer
+function padChanged(pad,message){
+ padIndex=pad?.index??null
+ padMoving=false
+ readPad(null)
+ document.body.classList.toggle('gamepad',!!pad)
+ $('#action kbd').textContent=pad?'A':'E'
+ $('#leave kbd').textContent=pad?'B':'Esc'
+ if($('#start span'))$('#start span').textContent=pad?'Ⓐ':'▶'
+ if(pad){
+   hud.classList.remove('walking')
+   hints.innerHTML='<span><kbd>L</kbd> Move</span>'+
+     (pad.axes.length>=4?'<span><kbd>R</kbd> Look</span>':'')+
+     '<span><kbd>A</kbd> Interact</span><span><kbd>B</kbd> Back</span>'
+ }else hints.replaceChildren(...defaultHints)
+ const tip=$('#padTip')
+ clearTimeout(padTimer)
+ tip.hidePopover?.()
+ tip.textContent=message
+ tip.hidden=false
+ tip.showPopover?.()
+ padTimer=setTimeout(()=>{tip.hidePopover?.();tip.hidden=true},2300)
+}
+function pollPad(){
+ let pad
+ try{
+   const pads=navigator.getGamepads?.()
+   pad=pads?.find(p=>p?.connected&&p.index===padIndex)??pads?.find(p=>p?.connected)
+ }catch{
+   // Embedded pages can be denied access by Permissions Policy.
+   return null
+ }
+ // The first poll runs after the welcome dialog enters the top layer.
+ if(padIndex===undefined&&!pad)padIndex=null
+ if((pad?.index??null)!==padIndex){
+   padChanged(pad,!pad?'Gamepad disconnected':padIndex===undefined?'Gamepad detected':'Gamepad connected')
+ }
+ const input=readPad(pad)
+ if(!input||document.hidden||!document.hasFocus())return null
+ if(input.back){
+   if($('#viewer').open)$('#viewer').close()
+   else if(dialog.open)close()
+   else if(watching)stand()
+   else if(quiet)interfaceMode(false)
+   else release()
+   return null
+ }
+ if(input.pressed){
+   if($('#viewer').open)return null
+   if(dialog.open){
+     if(dialog.classList.contains('welcome')){close();tv.activate()}
+     else (main.querySelector('#sit')||main.querySelector('[data-film]'))?.click()
+   }else if(watching)$('#projection #next')?.click()
+   else inspect()
+   return null
+ }
+ return input
+}
+function walk(dt,pad){
+ const moving=!!(pad&&(pad.x||pad.z||pad.lookX||pad.lookY))
+ if(moving&&!padMoving)tv.activate()
+ padMoving=moving
+ if(pad)turn(pad.lookX,pad.lookY,dt*1.88)
  yaw+=dt*1.88*(down('ArrowLeft')-down('ArrowRight'))
- const x=down('KeyD')-down('KeyA')+joy.x,z=down('KeyS','ArrowDown')-down('KeyW','ArrowUp')+joy.y
+ const x=down('KeyD')-down('KeyA')+joy.x+(pad?.x??0)
+ const z=down('KeyS','ArrowDown')-down('KeyW','ArrowUp')+joy.y+(pad?.z??0)
  if(!x&&!z)return
  hud.classList.add('walking')
  const d=dt*(down('ShiftLeft','ShiftRight')?fastSpeed:walkSpeed)/Math.max(1,Math.hypot(x,z))
@@ -572,13 +639,13 @@ function walk(dt){
  if(clear(pos.x,pos.z+dz,obstacles))pos.z+=dz
 }
 let prev=performance.now(),lastMap=''
-function frame(now){
+function frame(now,pad){
  const dt=Math.min(.065,(now-prev)/1000);prev=now
  if(budget.observe(now,watching||dialog.open||document.hidden))resize()
  if(watching&&!redraw)return
  redraw=false
  if(!watching&&!dialog.open){
- walk(dt)
+ walk(dt,pad)
  const mapKey=[pos.x,pos.z,yaw].join(',')
  if(lastMap!==mapKey){
  drawMini(mini,pos.x,pos.z,yaw)
@@ -602,6 +669,6 @@ function frame(now){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tv.update(false,true)})
 frame(prev)
 $('#load').hidden=true
-renderer.setAnimationLoop(frame)
+renderer.setAnimationLoop(now=>frame(now,pollPad()))
 if(location.hash==='#games')openGames()
 else if(!location.hash)welcome()

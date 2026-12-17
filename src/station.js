@@ -40,7 +40,7 @@ const stationNotes = {
 export function stationNote(t) {
   if (t.upright) return 'The television crew filmed an upright with the console under a curved cover and a tethered controller to the right. The number and order of these kiosks are estimates.'
   if (t.key === 'reel' && !['promo','trouble','zelda','mother'].includes(t.chapter))
-    return 'The sign above the monitor reads “Video playing.” This excerpt is from the preview shown in the gallery. The precise order of films in the hall is unknown.'
+    return 'The TV footage shows “Video playing” above the monitor. Here the card names the game. This excerpt is from the preview shown in the gallery. The precise order of films in the hall is unknown.'
   if (t.id === 2 && t.chapter === 'mahjong') return 'Konami showed Mahjong Master under its curved white sign. The Japanese preview tape preserves a hand in progress.'
   return (t.id && stationNotes[sequenceFor(t.still)[0]]) || t.text || ''
 }

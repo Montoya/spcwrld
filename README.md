@@ -56,6 +56,8 @@ This independent educational project is unaffiliated with Nintendo and the other
 | Watch a program | Approach a seat, choose a row and start a program. | Tap a program to start in row A. |
 | Sound, help and interface | V toggles sound, H opens the guide, F requests full screen and I hides the interface. | Use the toolbar. Tap to restore the interface. |
 
+**Gamepad** — Press a button to wake the controller. Move with the left stick and look with the right stick. Button 0 (A / ×) starts the visit, inspects a display or confirms a screening. Button 1 (B / ○) backs out. A single stick controls movement only. The D-pad is ignored.
+
 Sound is enabled by default. A browser may wait for your first interaction. The closest screen you face plays its own soundtrack, including commentary on the broadcast excerpts. Playback levels are matched across the hall so voices stay at a similar volume when you move between screens. Open **Visitor guide → Hall sound** to turn off sound for narrated clips. This mutes their entire recorded mix for the visit. Other CRTs, the crowd, the gallery and the theater are independent.
 
 The [64DD photo cube](https://spaceworld.homerow.club/#64dd) rotates from the start. It shows three photos from *Club Nintendo México*, repeated on opposite faces. Open the exhibit to compare the two 1996 film clips or choose **Try the photo cube**. Your photo stays in this tab until you select **Restore show photos** or reload.
@@ -91,6 +93,7 @@ The Node suite builds the floor, checks the game links and media, and walks the 
 
 ```sh
 npm run smoke
+npm run smoke -- --gamepad
 npm run smoke -- --index
 npm run smoke -- --history --all
 npm run smoke -- --marks

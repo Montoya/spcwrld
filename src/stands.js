@@ -1,4 +1,4 @@
-import {sign,white,ink,blue,yellow,red,rankings,timeTrial} from './art.js'
+import {sign,titleCard,white,ink,blue,yellow,red,rankings,timeTrial} from './art.js'
 import {printed,wordmark,transfer} from './graphics.js'
 import {BoxGeometry,PlaneGeometry} from 'three'
 import {plants} from './plants.js'
@@ -130,7 +130,7 @@ export function exhibitionStands(b,kit,surface,stream,halo,glass){
   box(a,2.155,-2.034,1.13,.897,.082,'#22212e')
   const face=i<2?glass:undefined // Ikazuchi and Morita, both screens per station
   surface(a,2.156,-1.986,1.042,setaUpper[i],{face})
-  panel(a,1.613,-1.982,1.187,.181,sign(title,white,ink,6.25))
+  panel(a,1.613,-1.982,1.187,.181,titleCard(title,white,ink,6.25))
   counter(a,1.11,-1.294,id,.822,platform,face)
   exhibit(p,i,a,-.44)
  }
@@ -270,8 +270,8 @@ export function exhibitionStands(b,kit,surface,stream,halo,glass){
    box(a,1.394,-1.752,2.04,2.789,.495,'#e7e7e3')
    box(a,1.991,-1.497,1.237,1.019,.083,'#171b25')
    surface(a,1.991,-1.444,1.143,id)
-   panel(a,2.645,-1.474,1.502,.189,sign(title,white,ink,7))
-   panel(a,1.323,-1.498,1.246,.16,platform==='video'?sign('ビデオ放映中',white,ink,7.8):wordmark(7.8))
+   panel(a,2.645,-1.474,1.502,.189,titleCard(title,white,ink,7))
+   panel(a,1.323,-1.498,1.246,.16,wordmark(7.8))
    // The guide identifies Goemon as a film. Keep its covered hardware
    // display without a controller, and make the inference clear in the note.
    local(a,0,-2.133,0,()=>{

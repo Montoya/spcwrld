@@ -7,7 +7,7 @@ import {rooms,seating,pressRoom} from './theater.js'
 import {tournamentGate} from './tournament.js'
 import {builder} from './model.js'
 import {rigging} from './rigging.js'
-import {colors,ink,white,red,blue,yellow,green,driveBackdrop,sign,check,banner,still,radial} from './art.js'
+import {colors,ink,white,red,blue,yellow,green,driveBackdrop,sign,titleCard,directionSign,check,banner,still,radial} from './art.js'
 import {booths,feature,chapters} from './archive.js'
 import {uprightBank,publisherDisplays,kemcoStill,stageStill,reelFor} from './displays.js'
 import {printed,header,transfer} from './graphics.js'
@@ -135,7 +135,7 @@ export function createWorld(){
  kit.gb(0,1.124,1.54,index,screen.material)
  }else if(platform==='sfc')kit.sfc()
  else kit.display(0,1.01,1.461,label==='Star Fox 64'||label==='Blast Corps',platform!=='video')
- if(platform==='video')panel(0,.788,1.878,.563,.11,sign('ビデオ放映中',white,ink,5.12))
+ if(platform==='video')panel(0,.788,1.878,.563,.11,titleCard(label,white,ink,5.12))
  if(card&&platform==='n64'){
    // Nintendo's Mario Kart photo shows a portrait-format illustrated
    // card behind each cover. Mount the matching Nov. 1996 guide listing.
@@ -182,7 +182,7 @@ export function createWorld(){
      kit.upright()
      crt(0,1.943,.252,.75,id)
      const info={...feature(key),still:id,platform:'n64',upright:true,...stream(id)}
-     panel(0,2.505,.173,.855,.138,sign(info.title,charcoal,white,5.7))
+     panel(0,2.505,.173,.855,.138,titleCard(info.title,charcoal,white,5.7))
      block(0,.168,1.253,1.115)
      stop(.08,.732,info,3.49)
    })
@@ -294,7 +294,7 @@ export function createWorld(){
    panel(a,4.216,-2.12,2.604,1.636,printed('imagineer',2.604/1.636,'#f7f5ed'))
  }
  crt(a,1.86,-2.037,1.26,idImage,glass)
- panel(a,1.025,-1.691,1.59,.143,sign(title,white,ink,8,true))
+ panel(a,1.025,-1.691,1.59,.143,titleCard(title,white,ink,8,true))
  if(i===3)panel(a,2.81,-2.63,1.698,.21,sign('魔法聖紀エルテイル',white,ink,8.09))
  }
  // Club Nintendo México, pp. 21–22, identifies a film at Imagineer.
@@ -382,14 +382,14 @@ export function createWorld(){
  local(x,0,z,a,()=>{
  for(const s of [-1,1])hanger(s*3.8,5.38,.043,steel)
  box(0,4.9,0,9,1.06,.18,dark)
- panel(0,4.9,.1,8.9,.97,sign(front,ink,white,9))
- panel(0,4.9,-.1,8.9,.97,sign(back,ink,white,9),pi)
+ panel(0,4.9,.1,8.9,.97,front)
+ panel(0,4.9,-.1,8.9,.97,back,pi)
  for(let i=0;i<4;i++)box(-3.36+2.24*i,4.35,0,2.24,.09,.15,'!'+colors[i])
  })
  }
- directory(27,13,0,'↑   PUBLISHER BOOTHS    01 – 27','NINTENDO 64 ZONE    ↑')
- directory(-28,9,0,'↑   GAME BOY    /    SUPER FAMICOM','EVENT THEATER    ↑')
- directory(-11,-19,half,'↑   SYMBOLIC ZONE','PUBLISHER BOOTHS    ↑')
+ directory(27,13,0,directionSign('Publisher booths','↑   ','    01 – 27'),directionSign('Nintendo 64 Zone','','    ↑'))
+ directory(-28,9,0,sign('↑   GAME BOY    /    SUPER FAMICOM',ink,white,9),directionSign('Event theater','','    ↑'))
+ directory(-11,-19,half,directionSign('Symbolic Zone','↑   '),directionSign('Publisher booths','','    ↑'))
  // Soft light around lamps on a single camera-facing instanced plane.
  const glow=radial('halo')
  glow.onBeforeCompile=shader=>{

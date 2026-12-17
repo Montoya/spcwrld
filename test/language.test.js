@@ -74,3 +74,40 @@ test('every language covers the welcome, releases, floor notes and archive',()=>
     assert.equal(t('Unlisted text'),'Unlisted text')
   }
 })
+
+test('CRT cards use Japanese show names only in Japanese, while directions follow the locale',async()=>{
+  const {signText,japaneseTitles}=await import('../src/sign-text.js')
+  const {lineup}=await import('../src/lineup.js')
+  for(const {name} of lineup(loadFloor())){
+    assert.ok(japaneseTitles[name],name)
+    for(const locale of Object.keys(languages))
+      assert.equal(signText('title',name,locale),locale==='ja'?japaneseTitles[name]:name)
+  }
+  assert.equal(signText('title','Blast Corps','ja'),'ブラストドーザー')
+  assert.equal(signText('title','Zelda 64','ja'),'ゼルダ64')
+  assert.equal(signText('direction','Symbolic Zone','ja'),'シンボリックゾーン')
+  assert.equal(signText('direction','Publisher booths','fr',translator('fr',{'Publisher booths':'Stands des éditeurs'})),'Stands des éditeurs')
+})
+
+test('a visible preview card changes language in place and a deferred sign picks up the latest locale',async()=>{
+  const {titleCard,directionSign,translateSigns}=await import('../src/art.js')
+  const drawn=[]
+  const context={scale(){},fillRect(){},fillText(text){drawn.push(text.replace(/[\u2068\u2069]/g,''))}}
+  globalThis.document={createElement:()=>({getContext:()=>context})}
+  try{
+    const card=titleCard('Zelda 64',undefined,undefined,7.61)
+    const board=directionSign('Publisher booths','↑ ',' 01 – 27')
+    translateSigns('ja',key=>key)
+    card.onBeforeRender()
+    assert.equal(drawn.at(-1),'ゼルダ64')
+    const version=card.map.version
+    translateSigns('fr',()=>'Stands des éditeurs')
+    assert.equal(drawn.at(-1),'Zelda 64')
+    assert.ok(card.map.version>version)
+    board.onBeforeRender()
+    assert.equal(drawn.at(-1),'↑ Stands des éditeurs 01 – 27')
+  }finally{
+    translateSigns('en',key=>key)
+    delete globalThis.document
+  }
+})

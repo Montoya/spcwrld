@@ -10,7 +10,10 @@ const details=process.argv.includes('--details')
 const errors=[]
 const deadline=setTimeout(()=>{console.error('Timed out during a browser check');process.exit(1)},210000)
 try{
- if(process.argv.includes('--languages')){
+ if(process.argv.includes('--gamepad')){
+   const {gamepadCheck}=await import('./gamepad-check.mjs')
+   await gamepadCheck(browser,base)
+ }else if(process.argv.includes('--languages')){
    const {localizationCheck}=await import('./localization-check.mjs')
    await localizationCheck(browser,base)
  }else if(process.argv.includes('--share')){

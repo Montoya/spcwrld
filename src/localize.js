@@ -1,4 +1,4 @@
-import {translatePreviewSigns} from './art.js'
+import {translateSigns} from './art.js'
 import {languages, chooseLanguage, direction, translator} from './language.js'
 
 const bundles = import.meta.glob('./locales/*.json', {import:'default'})
@@ -47,7 +47,7 @@ async function apply() {
   translate = translator(locale,messages)
   document.documentElement.lang = locale
   document.documentElement.dir = direction(locale)
-  translatePreviewSigns(translate)
+  translateSigns(locale,translate)
   localize(document.body)
 }
 

@@ -1,3 +1,4 @@
+import {signText} from './sign-text.js'
 import * as T from 'three'
 import {pathFor} from './displays.js'
 import {device} from './quality.js'
@@ -52,25 +53,33 @@ export function sign(str,bg=white,fg=ink,aspect=5,italic=false){
  label(c,str,w/2,h*.48,h*.85,fg,w*.91,italic?'italic 900':'900')
  },true)
 }
-// Canvas signs live outside the DOM translation observer. Repaint the same
-// texture when the visitor switches languages so existing batches stay valid.
-const previewSigns=new Map()
-let translateTitle=text=>text
-export function translatePreviewSigns(translate){
- translateTitle=translate
- for(const redraw of previewSigns.values())redraw()
+// Repaint only visitor-facing labels. Archival artwork and bilingual signs
+// stay fixed. Deferred canvases read the current language on first render.
+const liveSigns=new Set()
+let locale='en',translate=text=>text
+export function translateSigns(language,t){
+ locale=language
+ translate=t
+ for(const redraw of liveSigns)redraw()
 }
-export function previewTitle(title){
- const mat=paint('preview-title:'+title,1094,144,(c,w,h)=>{
+function liveSign(kind,key,bg,fg,aspect,italic,prefix='',suffix=''){
+ const id=JSON.stringify([kind,key,bg,fg,aspect,italic,prefix,suffix])
+ const mat=paint(id,Math.round(144*aspect),144,(c,w,h)=>{
    const draw=()=>{
-     rect(c,white,0,0,w,h)
-     label(c,translateTitle(title),w/2,h*.48,h*.85,'#23242d',w*.91)
+     rect(c,bg,0,0,w,h)
+     const text=signText(kind,key,locale,translate)
+     c.direction='ltr'
+     label(c,prefix+'\u2068'+text+'\u2069'+suffix,w/2,h*.48,h*.85,fg,w*.91,italic?'italic 900':'900')
    }
    draw()
-   previewSigns.set(title,()=>{draw();mat.map.needsUpdate=true})
+   liveSigns.add(()=>{draw();mat.map.needsUpdate=true})
  },true)
  return mat
 }
+export const titleCard=(title,bg=white,fg='#23242d',aspect=7.6,italic=false)=>
+ liveSign('title',title,bg,fg,aspect,italic)
+export const directionSign=(key,prefix='',suffix='')=>
+ liveSign('direction',key,ink,white,9,false,prefix,suffix)
 // Text transcribed from the five Game Boy listings in the foldout, p. 23.
 // The information cards on the back wall are visible at 12:33 in the TV report.
 const portableLabels={
