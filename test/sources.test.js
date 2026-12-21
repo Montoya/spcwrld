@@ -267,3 +267,17 @@ test('Mother 3 opens with the CRT edit and keeps both gallery recordings separat
  assert.ok(bytes(files[1]).includes('soun'))
  assert.equal(Number((reelSize('mother')/reels.mother.fps).toFixed(1)),clips[0].duration)
 })
+
+test('Bottom Up pairs both retail loops with the November guide',()=>{
+ for(const [key,duration] of [['sugoroku',9.6],['vscollection',20]]){
+   const still='swguide-19-'+key+'1'
+   assert.equal(reelFor(still),key)
+   const gallery=evidenceFor({id:13,still})
+   assert.equal(gallery[0].video,key+'.mp4')
+   assert.equal(gallery[0].duration,duration)
+   assert.ok(gallery.some(item=>item.id==='swguide-19'))
+ }
+ const vs=reels.vscollection
+ assert.deepEqual(filmCuts(vs).map(([a,b])=>b-a),[5,5,5,5])
+ assert.deepEqual(vs.runs,filmCuts(vs).map(([a,b])=>[a,(b-a)*vs.fps]))
+})

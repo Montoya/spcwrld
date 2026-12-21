@@ -11,7 +11,7 @@ const stationNotes = {
   '19-shoot': 'The two filmed screens show Sonic Wings Assault. The card between them reproduces the four-player mahjong listing. Its video presentation remains unconfirmed.',
   '13-pin': 'Capcom showed Pinocchio alongside Street Fighter Zero 2 and Maui Mallard. The Symbolic Zone had a separate listing.',
   'mex97-26-wrestling1': 'The wrestling stills come from the February show report. The reporters also saw Bomberman 64 clips. The notice here marks that screening while the footage remains missing.',
-  'swguide-19-vscollection1': 'Club Nintendo México describes four short games for up to four players. The screen image comes from the official guide.',
+  'swguide-19-vscollection1': 'Club Nintendo México describes four games for up to four players. The loop shows all four on the Japanese retail cartridge.',
   'swguide-19-sugoroku1': 'The report uses the name Sugoroku Wars. This display follows the Japanese title and picture printed in the guide.',
   'swguide-16-chinese1': 'The guide pictures Super Chinese Fighter GB. Three other listings have blank picture boxes, so the central board gives their names in print.',
   'swguide-16-minigb1': 'Compare the Game Boy track with the Super Famicom racer a few panels away. Club Nintendo México covers the two editions separately.',

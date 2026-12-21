@@ -29,8 +29,8 @@ for name in reels.keys.sorted() where selected.isEmpty || selected.contains(name
     var entry = reels[name]!
     // The CRT timeline is a separate edit built by scripts/mother.mjs.
     if name == "mother" { entry = Entry(source:"mother96", excerpt:[0,1.93], silent:true) }
-    // scripts/broadcast.mjs and scripts/retail.mjs handle these transfers.
-    if entry.source == "stadium" || ["vgl","vgl-sfc","tetris"].contains(entry.input ?? "") { continue }
+    // scripts/broadcast.mjs, scripts/retail.mjs and scripts/vscollection.mjs handle these transfers.
+    if entry.source == "stadium" || ["vgl","vgl-sfc","tetris","vs-review"].contains(entry.input ?? "") { continue }
     var media: AVAsset = inputs[entry.source == "tv" ? 1 : 0]
     let clean = entry.source == "zelda96" || entry.source == "mother96"
     let wide = entry.source == "zelda96"
