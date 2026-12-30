@@ -2,6 +2,7 @@ import {translateSigns} from './art.js'
 import {languages, chooseLanguage, direction, translator} from './language.js'
 
 const bundles = import.meta.glob('./locales/*.json', {import:'default'})
+let exhibitionBundles = {}
 const storageKey = 'spaceworld.language'
 let preference = ''
 try { preference = localStorage.getItem(storageKey) || '' } catch { /* Private storage disabled */ }
@@ -40,7 +41,11 @@ async function apply() {
   let locale = chooseLanguage(navigator.languages || [navigator.language], preference)
   let messages = {}
   if (locale !== 'en') {
-    try { messages = await bundles['./locales/'+locale+'.json']() }
+    try {
+      const path = './locales/'+locale+'.json'
+      const [base, extra] = await Promise.all([bundles[path](), exhibitionBundles[path]?.()])
+      messages = extra ? {...base, ...extra} : base
+    }
     catch (error) { console.warn('Unable to load language file',error); locale = 'en' }
   }
   if (request !== revision) return
@@ -51,7 +56,8 @@ async function apply() {
   localize(document.body)
 }
 
-export async function initLanguage() {
+export async function initLanguage(additions = {}) {
+  exhibitionBundles = additions
   await apply()
   // The gallery, projection, HUD and dialogs update independently.
   new MutationObserver(records => {

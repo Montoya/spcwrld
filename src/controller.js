@@ -183,12 +183,12 @@ const inset=new T.TorusGeometry(.273,.006,8,64)
 const badge=new T.PlaneGeometry(.853,.225,8,10)
 const points=badge.attributes.position
 for(let i=0;i<points.count;i++)points.setZ(i,.094*smooth(1.3+points.getY(i),.76,1.42))
-export function controller({item,local,round,box,lod}){
+export function controller({item,local,round,box,lod},shellColor=padColor){
  return function pad(x,y,z,scale,tilt=0,rumble=false){
    const big=scale>1
    function full(parts){
      const disc=(a,b,c,d,h,col)=>item(parts.disc,a,b,c,d,d,h,col)
-     item(parts.body,0,0,0,1,1,1,big?caseColor:padColor)
+     item(parts.body,0,0,0,1,1,1,big?caseColor:shellColor)
      round(0,.85,-.318,1.055,1.02,.29,'#a1a3ae')
      round(0,.051,-.326,.415,.495,.23,'#676873',-.35)
      if(rumble){
@@ -219,7 +219,7 @@ export function controller({item,local,round,box,lod}){
    local(x,y,z,0,()=>{
      if(big)lod(35,()=>full(large),()=>full(small))
      else lod(12,()=>full(small),()=>{
-       item(silhouette,0,0,0,1,1,1,padColor)
+       item(silhouette,0,0,0,1,1,1,shellColor)
        for(const roll of [0,Math.PI/2])box(crossX,crossY,.3,.205,.65,.09,gray,0,0,roll)
        item(small.disc,stickX,stickY,.229,.792,.792,.12,dark)
        for(const [u,v,r,col] of controls)item(small.disc,X(u),Y(v),.312,r,r,.091,col)

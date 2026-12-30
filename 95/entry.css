@@ -1,0 +1,30 @@
+body:has(dialog.welcome[open]) #hud,.welcome #close{display:none}
+dialog.welcome{width:min(92vw,590px);max-height:90dvh}
+.welcome::backdrop{background:#050a1c77;backdrop-filter:blur(3px)}
+.welcome .identity{width:max-content;max-width:100%;margin:9px auto 20px;padding:0}
+.welcome .identity strong{font-size:min(9vw,52px)}
+.welcome .identity:before{top:-2%;left:-2%;height:100%}
+.welcome .identity:after{top:-9%;width:10px;height:10px}
+.welcome small{text-align:center;font-size:clamp(10px,2.7vw,12px);margin-bottom:22px}
+.welcome p{font-size:17px;line-height:1.48;margin:10px 0}
+.welcome .choices{justify-content:space-between;margin-top:24px}
+.language-picker{display:flex;align-items:center;gap:7px;width:fit-content;margin:12px 0 16px}
+.language-picker select{font-size:15px;color-scheme:dark;min-width:0;cursor:pointer}
+.welcome .language-picker{margin:0;max-width:56%}
+.welcome .language-picker select{field-sizing:content;flex:1 1 auto}
+.welcome .language-picker span{font-size:24px;line-height:1}
+.welcome #start{min-width:38%;font-size:19px;padding:12px 16px}
+.welcome #start span{font-size:13px}
+@media(max-width:600px),(max-height:500px){
+ .welcome main{padding:18px}
+ .welcome p{font-size:16px;line-height:1.4}
+ .welcome .choices,.welcome small{margin-block:16px 0}
+ .welcome #start{font-size:17px;padding:11px 14px}
+}
+@media(max-height:400px){
+ .welcome main{padding:12px 18px}
+ .welcome .identity{margin:4px auto 11px}
+ .welcome .identity strong{font-size:min(9vw,34px)}
+ .welcome p,.welcome .choices,.welcome small{margin:7px 0 0}
+ .welcome p{font-size:15px}
+}

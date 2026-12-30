@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1732">
+  <title>Famicom Space World ’95 · Makuhari Messe</title>
+  <meta name="description" content="Walk the two halls of Nintendo’s 1995 Shoshinkai in Chiba, explore the software catalogue and take a seat for the opening address.">
+</head>
+<body>
+  <canvas id="world" tabindex="0" aria-label="3D exhibition. Use WASD to walk, drag to look, E to inspect and M for map."></canvas>
+  <div id="hud">
+    <header>
+      <div class="identity" dir="ltr" translate="no">
+        <strong>SPACE WORLD <em>’95</em></strong>
+        <span>MAKUHARI MESSE &nbsp; / &nbsp; NOV 24–26</span>
+      </div>
+      <nav aria-label="Visit">
+        <button id="map" title="Floor map (M)"><i data-lucide="map"></i><span>Floor map</span></button>
+        <button id="guide" title="Show guide (G)"><i data-lucide="book-open"></i><span>Show guide</span></button>
+        <button id="sound" title="Trade show ambience (V)" aria-pressed="true"><i data-lucide="volume-2"></i></button>
+        <button id="full" title="Full screen"><i data-lucide="maximize"></i></button>
+        <button id="help" title="Visitor controls (H)"><i data-lucide="circle-question-mark"></i></button>
+      </nav>
+    </header>
+    <div id="reticle"></div>
+    <button id="mini" title="Open floor map"><span id="radar"></span><span id="where"></span></button>
+    <div id="stick" hidden><b></b></div>
+    <button id="action" hidden><kbd>E</kbd><span></span><i data-lucide="chevron-right"></i></button>
+    <div id="hint"><span><kbd>WASD</kbd> Walk</span><span><i data-lucide="mouse"></i> Drag to look</span><span><kbd>E</kbd> Inspect</span></div>
+  </div>
+  <button id="restore" hidden>Show controls</button>
+  <dialog aria-labelledby="title">
+    <button id="close" aria-label="Return to floor"><i data-lucide="x"></i></button>
+    <main></main>
+  </dialog>
+  <div id="cinema" hidden>
+    <div id="projection"></div>
+    <div id="bar">
+      <label>Row <select id="row" aria-label="Seating row"></select></label>
+      <button id="program">Program</button>
+      <a id="watch" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+      <button id="leave">Stand up</button>
+    </div>
+  </div>
+  <div id="loading"><b>SPACE WORLD <em>’95</em></b><span>Opening the exhibition halls…</span></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -33,6 +33,10 @@ export function youtubePlayer(film, title) {
   const params = new URLSearchParams({ autoplay: 1, playsinline: 1, rel: 0 })
   if (film.start) params.set('start', Math.floor(film.start))
   if (film.end) params.set('end', Math.floor(film.end))
+  if (film.captions) {
+    params.set('cc_lang_pref', film.captions)
+    params.set('cc_load_policy', '1')
+  }
   frame.title = title
   frame.referrerPolicy = 'strict-origin-when-cross-origin'
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
